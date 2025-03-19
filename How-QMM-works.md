@@ -113,7 +113,7 @@ Once the game engine is known, QMM will attempt load the mod file. The config fi
 
 If the user specifies a mod filename with an absolute path, QMM will attempt to load that filename exactly, and fail if unable to. If the user specifies a mod filename with a relative path, QMM will attempt to load that filename at the following locations:
 - [filename]
-- [qmm_dir]/[filename>
+- [qmm_dir]/[filename]
 - [exe_dir]/[mod_dir]/[filename]
 - ./[mod_dir]/[filename]
 
