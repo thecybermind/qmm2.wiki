@@ -3,3 +3,4 @@
 It hooks communication between the server engine and the game logic (the mod). It allows for plugins to be loaded in-between which can add or change functionality without having to change the mod itself.
 
 * [Game support list](https://github.com/thecybermind/qmm2/wiki/Game-support)
+* [How QMM works](https://github.com/thecybermind/qmm2/wiki/How-QMM-works)
