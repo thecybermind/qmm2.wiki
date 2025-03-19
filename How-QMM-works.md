@@ -72,7 +72,7 @@ In each of the non-`_Post` hook functions, a plugin can choose to set the "QMM r
 The result values control how QMM handles the return value, and controls the function call flow:
 - QMM_ERROR - This indicates that something bad happened. QMM will output an ERROR diagnostic, but will continue.
 - QMM_IGNORED - This indicates that QMM should ignore the return value and provide no special handling. This is the usual return value for most calls.
-- QMM_OVERRIDE - This indicates that QMM should store this return value and use it as the actual value to return to the original caller (engine or mod). Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE.
-- QMM_SUPERCEDE - This indicates that QMM should store this return value and use it as the actual value to return to the original caller (engine or mod). Also, the original function will NOT be called. Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE.
+- QMM_OVERRIDE - This indicates that QMM should store the return value and use it as the actual value to return to the original caller (engine or mod). Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE.
+- QMM_SUPERCEDE - This indicates that QMM should store the return value and use it as the actual value to return to the original caller (engine or mod). Also, the original function will NOT be called. Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE.
 
 There is no default result, and a plugin must set a result before returning.
