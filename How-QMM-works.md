@@ -1,7 +1,9 @@
-id Tech 3 games work by having a closed-source game engine, generally with an open-source game logic DLL. This is how the modding community generally exists for many of these games.
+# Background
+id Tech 3 games work by having a closed-source game engine (yes, most of these have since been released), generally with an open-source game logic DLL. This is how the modding community generally existed/exists for many of these games.
 
 You can change the client and server game logic, compile the DLLs, put them inside a new folder like "mycoolmod", zip it up and release it. Other people can play it by putting the folder into their game directory (e.g. "C:\Program Files (x86)\Quake 3 Arena\") and load "mycoolmod" as the mod to play.
 
+# QMM
 QMM works by sitting on the server (so no client downloads/changes needed), and it is designed to be loaded as the mod DLL, and then it loads the actual mod DLL provided by the mod author.
 
 So every time the engine calls into the mod, it actually calls QMM. This call is then routed to all the plugins, so they can do stuff, then after every plugin is called, the original mod is called. Then, plugins are called again, with a "Post" version of the function. Finally, the execution path is returned to the engine.
@@ -38,6 +40,35 @@ In order for the general QMM hooking flow (plugin, original, plugin post) to con
 
 Both an `import` and `export` struct are generated where each function pointer is a lambda which calls the main `syscall` or `vmMain` function with a custom enum for each game that corresponds to the function call, similar to the existing `G_x` and `GAME_x` macros used by `vmMain` games. This way, plugins don't have to have two very different methods for handling calls, and most of the existing QMM code is used without much change. Since most plugins would be compiled separately for each engine so that each game's 
 
-Also, when plugins are loaded, they are given function pointers to the real `syscall` and `vmMain` functions, so that they can get information from the engine or mod. For GetGameAPI games, stub `syscall` and `vmMain` functions are used which simply take the same enum and route it to the corresponding function from the original `import` and `export` structs.
+Also, when plugins are loaded, they are given function pointers to the real `syscall` and `vmMain` functions, so that they can get information from the engine or mod. For GetGameAPI games, stub `syscall` and `vmMain` functions are used which simply take the `cmd` they were called with and route to the corresponding function from the original `import` and `export` structs.
 
+# Plugins
+Plugins are DLLs that are specially designed to be loaded by QMM as plugins. They expose functions called `QMM_Query`, `QMM_Attach`, `QMM_Detach`, `QMM_vmMain`, `QMM_vmMain_Post`, `QMM_syscall`, and `QMM_syscall_Post`.
+- The first function called is `QMM_Query`, where a plugin returns a struct of information (name, description, version, plugin interface version, etc) back to QMM, which decides to continue to load the plugin based on the interface version.
+- Then, `QMM_Attach` is called where QMM provides various pointers:
+    - Engine's `syscall` pointer
+    - Mod's `vmMain` pointer
+    - `presult` pointer, which points to a variable where a plugin can set the "QMM result" (more on this later)
+    - Pointer to a struct of function pointers, where each function is a "helper" function provided by QMM that plugins can use
+    - `vmbase`, which is the base address of the QVM memory block that should be added to pointers passed to `syscall` (or returned from `vmMain`) - this is 0 for DLL mods. The macros `GETPTR(ptr, type)` and `SETPTR(ptr, type)` can help to work with these pointers.
+- `QMM_Attach` has a bool return value. It should return 0 to indicate failure, and that QMM should cancel loading the plugin, or any other value to indicate success, and QMM will continue loading the plugin.
+- The final function called is `QMM_Detach`. This will only be called if `QMM_Attach` was called, and simply allows a plugin a chance to perform some cleanup if necessary.
+- The remaining hook functions are called whenever there is communication between the engine and mod:
+    - `QMM_vmMain` - called in each plugin BEFORE the mod's `vmMain` is called by the engine
+    - `QMM_vmMain_Post` - called in each plugin AFTER the mod's `vmMain` is called by the engine
+    - `QMM_syscall` - called in each plugin BEFORE the engine's `syscall` is called by the mod
+    - `QMM_syscall_Post` - called in each plugin AFTER the mod's `syscall` is called by the engine
 
+In each of the non-`_Post` hook functions, a plugin can choose to set the "QMM result" before returning. There are also some macros to facilitate this:
+- `QMM_RET_ERROR(x)` - sets the QMM result to QMM_ERROR and returns `x`
+- `QMM_RET_IGNORED(x)` - sets the QMM result to QMM_IGNORED and returns `x`
+- `QMM_RET_OVERRIDE(x)` - sets the QMM result to QMM_OVERRIDE and returns `x`
+- `QMM_RET_SUPERCEDE(x)` - sets the QMM result to QMM_SUPERCEDE and returns `x`
+
+The result values control how QMM handles the return value, and controls the function call flow:
+- QMM_ERROR - This indicates that something bad happened. QMM will output an ERROR diagnostic, but will continue.
+- QMM_IGNORED - This indicates that QMM should ignore the return value and provide no special handling. This is the usual return value for most calls.
+- QMM_OVERRIDE - This indicates that QMM should store this return value and use it as the actual value to return to the original caller (engine or mod). Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE.
+- QMM_SUPERCEDE - This indicates that QMM should store this return value and use it as the actual value to return to the original caller (engine or mod). Also, the original function will NOT be called. Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE.
+
+There is no default result, and a plugin must set a result before returning.
