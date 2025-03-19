@@ -38,9 +38,11 @@ The `GetGameAPI` system generally works as follows:
 
 In order for the general QMM hooking flow (plugin, original, plugin post) to continue working without much changes, the game-specific handling for GetGameAPI engines has to do a bit more work.
 
-Both an `import` and `export` struct are generated where each function pointer is a lambda which calls the main `syscall` or `vmMain` function with a custom enum for each game that corresponds to the function call, similar to the existing `G_x` and `GAME_x` macros used by `vmMain` games. This way, plugins don't have to have two very different methods for handling calls, and most of the existing QMM code is used without much change. Since most plugins would be compiled separately for each engine so that each game's 
+Both an `import` and `export` struct are generated where each function pointer is a lambda which calls the main `syscall` or `vmMain` function with a custom enum for each game that corresponds to the function call, similar to the existing `G_x` and `GAME_x` macros used by `vmMain` games. This way, plugins don't have to have two very different methods for handling calls, and most of the existing QMM code is used without much change.
 
 Also, when plugins are loaded, they are given function pointers to the real `syscall` and `vmMain` functions, so that they can get information from the engine or mod. For GetGameAPI games, stub `syscall` and `vmMain` functions are used which simply take the `cmd` they were called with and route to the corresponding function from the original `import` and `export` structs.
+
+Finally, plugins are typically compiled with separate binaries for each supported game (unlike QMM's universal binary), so it is relatively simple to add support for GetGameAPI-based games.
 
 # Plugins
 Plugins are DLLs that are specially designed to be loaded by QMM as plugins.
@@ -76,3 +78,6 @@ The result values control how QMM handles the return value, and controls the fun
 - QMM_SUPERCEDE - This indicates that QMM should store the return value and use it as the actual value to return to the original caller (engine or mod). Also, the original function will NOT be called. Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE, but if *any* plugin sets QMM_SUPERCEDE, the original function will not be called.
 
 There is no default result, and a plugin must set a result before returning.
+
+# Engine Auto-detection
+<Todo>
