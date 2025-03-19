@@ -9,10 +9,10 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | ----------- | ----------- | ----------- | ----------- |
 | Quake 3 Arena | qagamex86.dll | qagamei386.so | vm/qagame.qvm |
 | Return to Castle Wolfenstein (Multiplayer) | qagame_mp_x86.dll | qagame.mp.i386.so |   |
-| Return to Castle Wolfenstein: Enemy Territory | qagame_mp_x86.dll | qagame.mp.i386.so |   |
-| Return to Castle Wolfenstein (Singleplayer | qagamex86.dll | qagamei386.so |   |
-| Jedi Knight 2 | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm |
-| Jedi Academy | jampgamex86.dll | jampgamei386.so |  |
+| Wolfenstein: Enemy Territory | qagame_mp_x86.dll | qagame.mp.i386.so |   |
+| Return to Castle Wolfenstein (Singleplayer) | qagamex86.dll | qagamei386.so |   |
+| Jedi Knight 2: Jedi Outcast | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm |
+| Jedi Knight: Jedi Academy | jampgamex86.dll | jampgamei386.so |  |
 
 ### Installation Steps:
 1. Locate the mod file (listed above) in the mod directory and rename it to `qmm_<name>`
