@@ -44,7 +44,7 @@ Also, when plugins are loaded, they are given function pointers to the real `sys
 
 # Plugins
 Plugins are DLLs that are specially designed to be loaded by QMM as plugins. They expose functions called `QMM_Query`, `QMM_Attach`, `QMM_Detach`, `QMM_vmMain`, `QMM_vmMain_Post`, `QMM_syscall`, and `QMM_syscall_Post`.
-- The first function called is `QMM_Query`, where a plugin returns a struct of information (name, description, version, plugin interface version, etc) back to QMM, which decides to continue to load the plugin based on the interface version.
+- The first function called is `QMM_Query`, where a plugin returns a struct of information (name, description, version, plugin interface version, etc) back to QMM, which decides to continue loading the plugin or not based on the interface version.
 - Then, `QMM_Attach` is called where QMM provides various pointers:
     - Engine's `syscall` pointer
     - Mod's `vmMain` pointer
