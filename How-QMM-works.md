@@ -88,10 +88,10 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 
 `dllEntry`-based games:
 | Game | Short code | Windows DLL | Linux SO | QVM file | Exe hints |
-| ----------- | ----------- | ----------- | ----------- | ----------- |
+| ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Return to Castle Wolfenstein (Singleplayer) | RTCWSP | qagamex86.dll | qagamei386.so | | "sp" |
-| Star Trek Voyager: Elite Force (Multiplayer) | STVOYMP | qagamex86.dll | qagamei386.so | | "stvoy" |
-| Quake 3 Arena | qagamex86.dll | qagamei386.so | Q3A | vm/qagame.qvm | "q3ded", "quake3" |
+| Star Trek Voyager: Elite Force (Multiplayer) | STVOYMP | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "stvoy" |
+| Quake 3 Arena | Q3A | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "q3ded", "quake3" |
 | Wolfenstein: Enemy Territory | WET | qagame_mp_x86.dll | qagame.mp.i386.so | | "et" |
 | Return to Castle Wolfenstein (Multiplayer) | RTCWMP | qagame_mp_x86.dll | qagame.mp.i386.so | | "mp" |
 | Jedi Knight 2: Jedi Outcast (Multiplayer) | JK2MP | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm | "jk2" |
@@ -100,7 +100,7 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 `GetGameAPI`-based games:
 | Game | Short code | Windows DLL | Linux SO | Exe hints |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Medal of Honor: Allied Assault | MOHAA | game.x86.dll | game.i386.so | "" |
+| Medal of Honor: Allied Assault | MOHAA | game.x86.dll | game.i386.so |  |
 | Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | efgamex86.dll | efgamei386.dll | "stvoy" |
 | Star Trek: Elite Force II | gamex86.dll | STEF2 | rf2gamei386.so | "ef" |
 
@@ -112,19 +112,19 @@ If the user does not specify an engine in the config file, QMM will begin the au
 Once the game engine is known, QMM will attempt load the mod file. The config file has a `mod` option where the user can specify the name of the mod DLL/SO/QVM file. The default value for this option is "auto", which will attempt to use auto-detection.
 
 If the user specifies a mod filename with an absolute path, QMM will attempt to load that filename exactly, and fail if unable to. If the user specifies a mod filename with a relative path, QMM will attempt to load that filename at the following locations:
-- <filename>
-- <qmm_dir>/<filename>
-- <exe_dir>/<mod_dir>/<filename>
-- ./<mod_dir>/<filename>
+- [filename]
+- [qmm_dir]/[filename>
+- [exe_dir]/[mod_dir]/[filename]
+- ./[mod_dir]/[filename]
 
 If any of these are successful, the mod is loaded. Otherwise, QMM fails.
 
 If the "auto" option is used, QMM will get the default mod DLL/SO and QVM names for the current game from the game engine tables (see previous section). It will then attempt to load the mod with the following list:
-- <qvm filename>
-- <qmm_dir>/qmm_<dll filename>
-- <exe_dir>/<mod_dir>/qmm_<dll filename>
-- <exe_dir>/<mod_dir>/<dll filename>
-- ./<mod_dir>/qmm_<dll filename>
+- [qvm filename]
+- [qmm_dir]/qmm_[dll filename]
+- [exe_dir]/[mod_dir]/qmm_[dll filename]
+- [exe_dir]/[mod_dir]/[dll filename]
+- ./[<mod_dir]/qmm_[dll filename]
 
 If any of these succeeds, the mod is loaded and QMM continues to load plugins.
 
