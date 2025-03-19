@@ -4,9 +4,9 @@
 | Quake 3 Arena | Q3A | vmMain | yes | |
 | Return to Castle Wolfenstein (SP) | RTCWSP | vmMain | no | |
 | Return to Castle Wolfenstein (MP) | RTCWMP | vmMain | no | |
-| Star Wars Jedi Knight II: Jedi Outcast (MP) | JK2 | vmMain | yes | re-coded to JK2MP soon |
-| Star Wars Jedi Knight: Jedi Academy (MP) | JA | vmMain | no | re-coded to JAMP soon |
-| Wolfenstein: Enemy Territory | RTCWET | vmMain | no | re-coded to WET soon |
+| Star Wars Jedi Knight II: Jedi Outcast (MP) | JK2MP | vmMain | yes | |
+| Star Wars Jedi Knight: Jedi Academy (MP) | JAMP | vmMain | no | |
+| Wolfenstein: Enemy Territory | WET | vmMain | no | |
 
 ## Experimental support
 ### Have game
