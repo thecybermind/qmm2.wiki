@@ -43,7 +43,10 @@ Both an `import` and `export` struct are generated where each function pointer i
 Also, when plugins are loaded, they are given function pointers to the real `syscall` and `vmMain` functions, so that they can get information from the engine or mod. For GetGameAPI games, stub `syscall` and `vmMain` functions are used which simply take the `cmd` they were called with and route to the corresponding function from the original `import` and `export` structs.
 
 # Plugins
-Plugins are DLLs that are specially designed to be loaded by QMM as plugins. They expose functions called `QMM_Query`, `QMM_Attach`, `QMM_Detach`, `QMM_vmMain`, `QMM_vmMain_Post`, `QMM_syscall`, and `QMM_syscall_Post`.
+Plugins are DLLs that are specially designed to be loaded by QMM as plugins.
+
+## Overview
+Each plugin exposes functions called `QMM_Query`, `QMM_Attach`, `QMM_Detach`, `QMM_vmMain`, `QMM_vmMain_Post`, `QMM_syscall`, and `QMM_syscall_Post`.
 - The first function called is `QMM_Query`, where a plugin returns a struct of information (name, description, version, plugin interface version, etc) back to QMM, which decides to continue loading the plugin or not based on the interface version.
 - Then, `QMM_Attach` is called where QMM provides various pointers:
     - Engine's `syscall` pointer
@@ -59,6 +62,7 @@ Plugins are DLLs that are specially designed to be loaded by QMM as plugins. The
     - `QMM_syscall` - called in each plugin BEFORE the engine's `syscall` is called by the mod
     - `QMM_syscall_Post` - called in each plugin AFTER the mod's `syscall` is called by the engine
 
+## QMM Result
 In each of the non-`_Post` hook functions, a plugin can choose to set the "QMM result" before returning. There are also some macros to facilitate this:
 - `QMM_RET_ERROR(x)` - sets the QMM result to QMM_ERROR and returns `x`
 - `QMM_RET_IGNORED(x)` - sets the QMM result to QMM_IGNORED and returns `x`
