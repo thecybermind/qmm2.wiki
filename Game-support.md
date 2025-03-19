@@ -28,9 +28,9 @@ OpenMOHAA exists, but no data/pk3
 ## No support
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | GetGameAPI | no | |
-| Star Wars Jedi Knight: Jedi Academy (SP) | JASP | GetGameAPI | no | |
-| Soldier of Fortune II: Double Helix | SOF2 | vmMain | yes | |
+| Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | GetGameAPI | no | Soon™ |
+| Star Wars Jedi Knight: Jedi Academy (SP) | JASP | GetGameAPI | no | Soon™ |
+| Soldier of Fortune II: Double Helix | SOF2 | vmMain | yes | Soon™ |
 
 ## No existing SDK/source
 | Game | QMM code | API type | QVM support | Notes |
