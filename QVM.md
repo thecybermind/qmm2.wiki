@@ -1,5 +1,5 @@
 # QVM
-A QVM file is mod designed to run in the *Quake* *V*irtual *M*achine.
+A QVM file is mod designed to run in the *Q*uake *V*irtual *M*achine.
 
 It is a binary bytecode format that is created by the id-provided q3asm assembler, after being compiled by the q3lcc compiler, which is a modified version of the public lcc compiler.
 
@@ -19,7 +19,7 @@ The format of the QVM file itself is relative simple. It starts with a header th
 | dataoffset | 4 | offset into file where data segment starts |
 | datalen | 4 | length of the initialized-data part of the data segment |
 | litlen | 4 | length of the literal-data part of the data segment (this is for string literals) |
-| bsslen | 4 | amount of uninitialized-data space required when the QVM is loaded into memory - this is not stored in the file |
+| bsslen | 4 | amount of uninitialized-data space required when the QVM is loaded into memory (this is not stored in the file) |
 
 The code segment contains sequential 1-byte opcodes and their associated parameters, with no padding. The following opcodes contain parameters, which are the bytes immediately following the opcode:
 
@@ -60,26 +60,39 @@ The total size will generally be determined from the following calculation:
 
     header->numops * sizeof(qvmop_t) + header->datalen + header->litlen + header->bsslen + stacksize
 
-Since the OP_CALL, OP_JUMP, etc. instructions operate by moving a specific number of instructions, rather than bytes, in memory, the simplest way to handle the code segment is to have each instruction take the same space, even if the opcode doesn't actually use a param. So in our case, we treat an instruction in memory as a simple struct of opcode and param that is always the same size:
+Since the OP_CALL, OP_JUMP, etc. instructions operate by moving a specific number of *instructions*, rather than bytes, forward or backward in memory, the simplest way to handle the code segment is to have each instruction take the same space, even if the opcode doesn't actually use a param. So in our case, we treat an instruction in memory as a simple struct of opcode and param that is always the same size:
 
     struct qvmop_t {
         int op;
         int param;
     };
 
-The code segment is then accessed using a qvmop_t*, so pointer arithmetic makes jumping and incrementing simple. Therefore, you can load the code segment into memory by looping through each byte of the code segment in the file and copying it to each qvmop_t->op, followed by a 4 or 1 byte param in the file (based on the above Parameter Size table) being copied into that qvmop_t->param.
+The code segment is then accessed using a qvmop_t*, so pointer arithmetic makes jumping and incrementing simple. Now with that out of the way, you can load the code segment into memory by looping through each byte of the code segment in the file and copying it to each qvmop_t->op, followed by a 4 or 1 byte param in the file (based on the above Parameter Size table) being copied into the associated qvmop_t->param.
 
 The data segment is copied directly from the file's data segment into memory, for a total length of header->datalen + header->litlen (the bss segment is not actually in the file since it is all uninitialized anyway).
 
 The stack segment (the final segment) stays empty for now.
 
 ### Executing the QVM
-In order to execute the QVM, we should go over how it is laid out in memory:
+Before we begin, we should go over once again how it is laid out in memory:
 
 | Segment | Size | Notes |
 | --- | --- | --- |
 | Code | header->numops * sizeof(qvmop_t) | Never changes once loaded |
 | Data (initialized) | header->datalen | All initialized global/static variables |
 | Data (literal) | header->litlen | All string literals from source |
-| Data (bss) | header->bsslen | All uninitialized global/static variables|
-| Stack segment | stacksize (1MB default) | 
+| Data (bss) | header->bsslen | All uninitialized global/static variables |
+| Stack segment | stacksize (1MB default) |
+
+The stack segment itself is really in two parts: the argument stack, and the operation stack. The argument stack is used for passing arguments to functions, as well as storing function-local variables. The operation stack is used for all math, comparison, branching, etc. operations. Both of these stacks are simply ints, and as such a single push/pop will be a 4 byte change.
+
+The argument stack is managed primarily by OP_ENTER and OP_LEAVE, the first and last instructions inside a function. OP_ENTER will grow the argument stack by its *param* and store the current instruction pointer on the top. OP_LEAVE will pull the return instruction pointer from the top and shrink the argument stack by the same amount (also stored in its *param*). The new argument stack space from OP_ENTER will be enough to store the function's local variables, the max amount of arguments needed when calling other functions, and 2 additional values (one of which is where the return instruction pointer is stored).
+
+Before execution begins, the argument stack is grown and the vmMain arguments are placed on the stack, along with a sentinel return instruction pointer.
+Execution begins at the start of the code segment, which should be vmMain's OP_ENTER if compiled correctly. When the mod needs to call the engine's syscall, a negative instruction pointer is loaded onto the stack with OP_CONST and then followed by OP_CALL. OP_CALL handles negative instruction pointers specially, and knows to call syscall. Otherwise, they jump to the given instruction pointer.
+
+Once vmMain's OP_LEAVE is executed, the sentinel instruction pointer is loaded, and the interpreter knows to end execution.
+
+You can view src/qvm.cpp to see how QMM implements the QVM, and it is fairly heavily-commented. The file is loaded into memory in `qvm_load`, and the execution is in `qvm_exec`. If you have any questions, please feel free to reach out via email or open a [Discussion](https://github.com/thecybermind/qmm2/discussions).
+
+
