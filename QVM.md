@@ -48,8 +48,7 @@ The code segment contains sequential 1-byte opcodes and their associated paramet
 | OP_BLOCK_COPY| 4 |
 | OP_ARG | 1 |
 
-## VM notes
-### Loading the file
+## Loading the file
 Loading the QVM file into memory is relatively straight-forward:
 1. Calculate total size of memory needed and allocate
 2. Copy code segment into memory
@@ -67,13 +66,17 @@ Since the OP_CALL, OP_JUMP, etc. instructions operate by moving a specific numbe
         int param;
     };
 
-The code segment is then accessed using a qvmop_t*, so pointer arithmetic makes jumping and incrementing simple. Now with that out of the way, you can load the code segment into memory by looping through each byte of the code segment in the file and copying it to each qvmop_t->op, followed by a 4 or 1 byte param in the file (based on the above Parameter Size table) being copied into the associated qvmop_t->param.
+The code segment is then accessed using a qvmop_t*, so pointer arithmetic makes jumping and incrementing simple.
 
+### Copy code segment into memory
+Now with that out of the way, you can load the code segment into memory by looping through each byte of the code segment in the file and copying it to each qvmop_t->op, followed by a 4 or 1 byte param in the file (based on the above Parameter Size table) being copied into the associated qvmop_t->param.
+
+### Copy data segment into memory
 The data segment is copied directly from the file's data segment into memory, for a total length of header->datalen + header->litlen (the bss segment is not actually in the file since it is all uninitialized anyway).
 
-The stack segment (the final segment) stays empty for now.
+The stack segment (the final memory segment) stays empty for now.
 
-### Executing the QVM
+## Executing the QVM
 Before we begin, we should go over once again how it is laid out in memory:
 
 | Segment | Size | Notes |
