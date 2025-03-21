@@ -7,6 +7,15 @@ A QVM mod can only utilize external functions that are specifically provided by 
 
 I have written a small basic disassembler for QVM files called `qvmops`, which can be found [here](https://github.com/thecybermind/qvmops).
 
+Currently, the only QVM-enabled engines that QMM supports are:
+- Quake 3 Arena
+- Jedi Knight 2: Jedi Outcast
+- Star Trek Voyager: Elite Force (Multiplayer)
+
+Other games that use QVM that are not supported by QMM:
+- Soldier of Fortune II: Double Helix
+- Probably others that I don't know
+
 ## File Format
 The format of the QVM file itself is relative simple. It starts with a header that looks like:
 
