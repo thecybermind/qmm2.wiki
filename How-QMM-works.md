@@ -21,7 +21,7 @@ QMM was originally written when 1 (vmMain) was the primary system for multiplaye
 The `vmMain` system generally works as follows:
 - The engine call functionality is handled by a function pointer (`syscall`) which is given to the mod. The arguments to this `syscall` are an int `cmd` which determines what particular engine function the mod wants to call, followed by `cmd`-specific arguments.
 - The `syscall` pointer is passed to DLL mods as the sole argument to a `dllEntry` function, which generally just stores this pointer in a global
-- For QVM (**Q**uake **V**irtual **M**achine) mods, see [the QVM page (coming soon)](#coming-soon).
+- For QVM (**Q**uake **V**irtual **M**achine) mods, see [the QVM page](https://github.com/thecybermind/qmm2/wiki/QVM).
 - After the engine calls `dllEntry`, it then looks for a function in the DLL called `vmMain`. This acts similarly to `syscall`, with a `cmd` argument followed by `cmd`-specific arguments.
 - The first `cmd` sent to vmMain is `GAME_INIT`, which tells the mod to begin initialization.
 - The last `cmd` sent to vmMain is `GAME_SHUTDOWN`, which tells the mod that the server is shutting down, or the map is ending, and it should unload resources.
