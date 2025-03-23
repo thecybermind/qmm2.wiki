@@ -27,6 +27,7 @@ OpenMOHAA exists, but no data/pk3
 ## No support
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
+| Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | vmMain + GetGameAPI (!) | no | Discussion coming soon |
 | Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | GetGameAPI | no | Soon™ |
 | Star Wars Jedi Knight: Jedi Academy (SP) | JASP | GetGameAPI | no | Soon™ |
 | Soldier of Fortune II: Double Helix | SOF2 | vmMain | yes | Soon™ |
