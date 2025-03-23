@@ -7,7 +7,7 @@
 | Star Wars Jedi Knight II: Jedi Outcast (MP) | JK2MP | vmMain | yes | |
 | Star Wars Jedi Knight: Jedi Academy (MP) | JAMP | vmMain | no | |
 | Wolfenstein: Enemy Territory | WET | vmMain | no | |
-| Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | GetGameAPI | no | |
+| Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | vmMain | yes | |
 | Star Trek: Elite Force II | STEF2 | GetGameAPI | no | |
 
 ## Experimental support
