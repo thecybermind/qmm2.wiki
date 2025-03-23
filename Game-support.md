@@ -8,7 +8,7 @@
 | Star Wars Jedi Knight: Jedi Academy (MP) | JAMP | vmMain | no | |
 | Wolfenstein: Enemy Territory | WET | vmMain | no | |
 | Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | GetGameAPI | no | |
-| Star Trek: Elite Force II | STEF2 | GetGameAPI | no | done, untested |
+| Star Trek: Elite Force II | STEF2 | GetGameAPI | no | |
 
 ## Experimental support
 ### Have game
