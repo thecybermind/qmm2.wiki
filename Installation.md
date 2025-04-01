@@ -15,6 +15,7 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | Jedi Knight: Jedi Academy | jampgamex86.dll | jampgamei386.so |  |
 | Star Trek Voyager: Elite Force (Holomatch) | qagamex86.dll | qagamei386.so | vm/qagame.qvm |
 | Star Trek: Elite Force II | gamex86.dll | gamei386.so |  |
+| Medal of Honor: Allied Assault | gamex86.dll | gamei386.so |  |
 
 ### Installation Steps:
 1. Locate the mod file (listed above) in the mod directory and rename it to `qmm_<name>`
@@ -42,6 +43,7 @@ The QMM config contains several options:
     "JAMP" = Jedi Knight: Jedi Academy  
     "STVOYHM" = Star Trek Voyager: Elite Force (Holomatch)  
     "STEF2" = Star Trek: Elite Force II  
+    "MOHAA" = Medal of Honor: Allied Assault  
  
 - `mod` - path to mod file. specify "auto" to attempt to automatically determine mod filename based on the game engine. default = "auto"
 
