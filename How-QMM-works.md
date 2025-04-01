@@ -90,19 +90,20 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 | Game | Short code | Windows DLL | Linux SO | QVM file | Exe hints |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Return to Castle Wolfenstein (Singleplayer) | RTCWSP | qagamex86.dll | qagamei386.so | | "sp" |
-| Star Trek Voyager: Elite Force (Multiplayer) | STVOYMP | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "stvoy" |
+| Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "stvoy" |
 | Quake 3 Arena | Q3A | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "q3ded", "quake3" |
 | Wolfenstein: Enemy Territory | WET | qagame_mp_x86.dll | qagame.mp.i386.so | | "et" |
 | Return to Castle Wolfenstein (Multiplayer) | RTCWMP | qagame_mp_x86.dll | qagame.mp.i386.so | | "mp" |
 | Jedi Knight 2: Jedi Outcast (Multiplayer) | JK2MP | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm | "jk2" |
-| Jedi Knight: Jedi Academy (Multiplayer) | JAMP | jampgamex86.dll | jampgamei386.so | | "jamp" |
+| Jedi Knight: Jedi Academy (Multiplayer) | JAMP | jampgamex86.dll | jampgamei386.so | | "ja" |
 
 `GetGameAPI`-based games:
 | Game | Short code | Windows DLL | Linux SO | Exe hints |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Medal of Honor: Allied Assault | MOHAA | game.x86.dll | game.i386.so |  |
-| Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | efgamex86.dll | efgamei386.dll | "stvoy" |
-| Star Trek: Elite Force II | gamex86.dll | STEF2 | rf2gamei386.so | "ef" |
+| Medal of Honor: Allied Assault | MOHAA | gamex86.dll | gamei386.so | "mohaa" |
+| Medal of Honor: Spearhead | MOHSH | gamex86.dll | gamei386.so | "spear" |
+| Medal of Honor: Breakthrough | MOHBT | gamex86.dll | gamei386.so | "break" |
+| Star Trek: Elite Force II | STEF2 | gamex86.dll | gamei386.so | "ef" |
 
 If the user specifies an engine in the config file, QMM will go through the appropriate table (based on which function it initially loaded from), and compare the short codes until it finds a match. If a match is found, the engine detection is over. Keep in mind: if the user selects the wrong engine, the game will likely crash shortly, as QMM trusts that the config file was made correctly.
 
