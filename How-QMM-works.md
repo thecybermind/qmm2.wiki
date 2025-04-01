@@ -31,7 +31,7 @@ QMM simply receives these function calls by either side and routes them to plugi
 ## GetGameAPI / import+export
 The `GetGameAPI` system generally works as follows:
 - The engine call functionality is handled by a struct of function pointers (`import`) which is given to the mod. Each function pointer in this struct is a separate engine function.
-- The `import` struct pointer is passed to mods as the sole argument to a `GetGameAPI` function, which generally just stores this pointer, and then generates its own struct of function pointers (`export`) to return back to the engine. If this `GetGameAPI` function returns NULL, the engine will close with an error.
+- The `import` struct pointer is passed to mods as the sole argument to a `GetGameAPI` function, which generally just stores a copy of this struct, and then generates its own struct of function pointers (`export`) to return back to the engine. If this `GetGameAPI` function returns NULL, the engine will close with an error.
 - After the engine calls `GetGameAPI`, it then begins calling functions inside `export` directly.
 - The first `export` called is `Init`, which tells the mod to begin initialization.
 - The last `export` called is `Shutdown`, which tells the mod that the server is shutting down, or the map is ending, and it should unload resources.
