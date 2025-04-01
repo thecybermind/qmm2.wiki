@@ -18,7 +18,7 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | Medal of Honor: Allied Assault | gamex86.dll | gamei386.so |  |
 
 ### Installation Steps:
-1. Locate the mod file (listed above) in the mod directory and rename it to `qmm_<name>`
+1. Locate the mod file (listed above) in the mod directory and rename it to `qmm_<name>`. Skip this step for QVM mods.
 2. Place `qmm2.dll`/`qmm2.so` into the mod directory and rename it to the old mod file name (listed above)
 3. Place `qmm2.json` into the mod directory
 4. Configure `qmm2.json` (see [Configuration](#configuration) section for details)
