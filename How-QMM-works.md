@@ -62,7 +62,7 @@ Each plugin exposes functions called `QMM_Query`, `QMM_Attach`, `QMM_Detach`, `Q
     - `QMM_vmMain` - called in each plugin BEFORE the mod's `vmMain` is called by the engine
     - `QMM_vmMain_Post` - called in each plugin AFTER the mod's `vmMain` is called by the engine
     - `QMM_syscall` - called in each plugin BEFORE the engine's `syscall` is called by the mod
-    - `QMM_syscall_Post` - called in each plugin AFTER the mod's `syscall` is called by the engine
+    - `QMM_syscall_Post` - called in each plugin AFTER the engine's `syscall` is called by the engine
 
 ## QMM Result
 In each of the non-`_Post` hook functions, a plugin can choose to set the "QMM result" before returning. There are also some macros to facilitate this:
