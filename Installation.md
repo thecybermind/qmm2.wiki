@@ -47,13 +47,13 @@ The QMM config contains several options:
  
 - `mod` - path to mod file. specify "auto" to attempt to automatically determine mod filename based on the game engine. default = "auto"
 
-- `qvmstacksize` - size (in MiB) of the QVM stack for QVM mods. default = 1
-
-- `logseverity` - severity of logging. valid options: TRACE, DEBUG, INFO, NOTICE, WARNING, ERROR, FATAL. the default for the release build is INFO and the default for the debug build is DEBUG. leave blank to use the default
-
 - `execcfg` - name of Quake config file to execute after QMM and plugins are loaded. specify an empty string to explicitly disable this function. default = "qmmexec.cfg"
 
 - `plugins` - list of plugin filenames to load
+
+- `logseverity` - severity of logging. valid options: TRACE, DEBUG, INFO, NOTICE, WARNING, ERROR, FATAL. the default for the release build is INFO and the default for the debug build is DEBUG. leave blank to use the default
+
+- `qvmstacksize` - size (in MiB) of the QVM stack for QVM mods. default = 1
 
 ## Notes
 
