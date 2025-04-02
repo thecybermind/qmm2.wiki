@@ -9,7 +9,9 @@
 | Wolfenstein: Enemy Territory | WET | vmMain | no | |
 | Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | vmMain | yes | |
 | Star Trek: Elite Force II | STEF2 | GetGameAPI | no | |
-| Medal of Honor: Allied Assault | MOHAA | GetGameAPI | no | |
+| Medal of Honor: Allied Assault | MOHAA | GetGameAPI | no | api version 12 |
+| Medal of Honor: Spearhead | MOHSH | GetGameAPI | no | MOHAA engine, api version 15 |
+| Medal of Honor: Breakthrough | MOHBT | GetGameAPI | no | MOHAA engine, api version 15 |
 
 ## Experimental support
 ### Have game
@@ -23,8 +25,6 @@
 ## No support
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Medal of Honor: Spearhead | MOHSH | GetGameAPI | no | MOHAA api version 15 |
-| Medal of Honor: Breakthrough | MOHBT | GetGameAPI | no | MOHAA api version 15 |
 | Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | vmMain + GetGameAPI (!) | no | Removed support, discussion coming soon |
 | Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | GetGameAPI | no | Soon™ |
 | Star Wars Jedi Knight: Jedi Academy (SP) | JASP | GetGameAPI | no | Soon™ |
