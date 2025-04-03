@@ -36,17 +36,19 @@ The configuration for QMM primarily comes from the qmm2.json file. This should b
 The QMM config contains several options:
 
 - `game` - valid options:  
-    "auto" (default) = attempt to automatically determine engine  
-    "Q3A" = Quake 3 Arena  
-    "RTCWSP" = Return to Castle Wolfenstein (Singleplayer)  
-    "RTCWMP" = Return to Castle Wolfenstein (Multiplayer)  
-    "WET" = Wolfenstein: Enemy Territory  
-    "JK2MP" = Jedi Knight II: Jedi Outcast  
-    "JAMP" = Jedi Knight: Jedi Academy  
-    "STVOYHM" = Star Trek Voyager: Elite Force (Holomatch)  
-    "STEF2" = Star Trek: Elite Force II  
-    "MOHAA" = Medal of Honor: Allied Assault  
- 
+    auto (default) = attempt to automatically determine engine  
+    Q3A = Quake 3 Arena  
+    RTCWSP = Return to Castle Wolfenstein (Singleplayer)  
+    RTCWMP = Return to Castle Wolfenstein (Multiplayer)  
+    WET = Wolfenstein: Enemy Territory  
+    JK2MP = Jedi Knight II: Jedi Outcast  
+    JAMP = Jedi Knight: Jedi Academy  
+    STVOYHM = Star Trek Voyager: Elite Force (Holomatch)  
+    STEF2 = Star Trek: Elite Force II  
+    MOHAA = Medal of Honor: Allied Assault  
+    MOHSH = Medal of Honor: Spearhead  
+    MOHBT = Medal of Honor: Breakthrough  
+
 - `mod` - path to mod file. specify "auto" to attempt to automatically determine mod filename based on the game engine. default = "auto"
 
 - `execcfg` - name of Quake config file to execute after QMM and plugins are loaded. specify an empty string to explicitly disable this function. default = "qmmexec.cfg"
