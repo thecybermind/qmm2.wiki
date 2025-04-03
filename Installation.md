@@ -16,6 +16,8 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | Star Trek Voyager: Elite Force (Holomatch) | qagamex86.dll | qagamei386.so | vm/qagame.qvm |
 | Star Trek: Elite Force II | gamex86.dll | gamei386.so |  |
 | Medal of Honor: Allied Assault | gamex86.dll | gamei386.so |  |
+| Medal of Honor: Spearhead | gamex86.dll | gamei386.so |  |
+| Medal of Honor: Breakthrough | gamex86.dll | gamei386.so |  |
 
 ### Installation Steps:
 1. Locate the mod file (listed above) in the mod directory and rename it to `qmm_<name>`. Skip this step for QVM mods.
