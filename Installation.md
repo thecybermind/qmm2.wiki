@@ -35,19 +35,19 @@ The configuration for QMM primarily comes from the qmm2.json file. This should b
 
 The QMM config contains several options:
 
-- `game` - valid options:  
-    auto (default) = attempt to automatically determine engine  
-    Q3A = Quake 3 Arena  
-    RTCWSP = Return to Castle Wolfenstein (Singleplayer)  
-    RTCWMP = Return to Castle Wolfenstein (Multiplayer)  
-    WET = Wolfenstein: Enemy Territory  
-    JK2MP = Jedi Knight II: Jedi Outcast  
-    JAMP = Jedi Knight: Jedi Academy  
-    STVOYHM = Star Trek Voyager: Elite Force (Holomatch)  
-    STEF2 = Star Trek: Elite Force II  
-    MOHAA = Medal of Honor: Allied Assault  
-    MOHSH = Medal of Honor: Spearhead  
-    MOHBT = Medal of Honor: Breakthrough  
+- `game` - valid options:
+    - auto (default) = attempt to automatically determine engine
+    - Q3A = Quake 3 Arena
+    - RTCWSP = Return to Castle Wolfenstein (Singleplayer)
+    - RTCWMP = Return to Castle Wolfenstein (Multiplayer)
+    - WET = Wolfenstein: Enemy Territory
+    - JK2MP = Jedi Knight II: Jedi Outcast
+    - JAMP = Jedi Knight: Jedi Academy
+    - STVOYHM = Star Trek Voyager: Elite Force (Holomatch)
+    - STEF2 = Star Trek: Elite Force II
+    - MOHAA = Medal of Honor: Allied Assault
+    - MOHSH = Medal of Honor: Spearhead
+    - MOHBT = Medal of Honor: Breakthrough
 
 - `mod` - path to mod file. specify "auto" to attempt to automatically determine mod filename based on the game engine. default = "auto"
 
@@ -56,14 +56,14 @@ The QMM config contains several options:
 - `plugins` - list of plugin filenames to load
 
 - `logseverity` - severity of logging. valid options:
-    TRACE - all calls into QMM (including GetGameAPI hooks, excluding G_PRINT)
-    DEBUG - all calls into QMM except mod funcs that happen every frame (GAME_RUN_FRAME, etc)
-    INFO - information during config/mod/plugin loading and engine detection steps
-    NOTICE - information regarding final status of config/mod/plugin loading and engine detection
-    WARNING - NoCrash code detected msgboom behavior, plugin fails to set a result flag
-    ERROR - error while loading mod, plugin sets QMM_ERROR result flag
-    FATAL - unable to detect engine or load mod, error during QVM execution
-    [blank] - use default. the default for the release build is INFO and the default for the debug build is DEBUG
+    - TRACE - all calls into QMM (including GetGameAPI hooks, excluding G_PRINT)
+    - DEBUG - all calls into QMM except mod funcs that happen every frame (GAME_RUN_FRAME, etc)
+    - INFO - information during config/mod/plugin loading and engine detection steps
+    - NOTICE - information regarding final status of config/mod/plugin loading and engine detection
+    - WARNING - NoCrash code detected msgboom behavior, plugin fails to set a result flag
+    - ERROR - error while loading mod, plugin sets QMM_ERROR result flag
+    - FATAL - unable to detect engine or load mod, error during QVM execution
+    - [blank] - use default. the default for the release build is INFO and the default for the debug build is DEBUG
 
 - `qvmstacksize` - size (in MiB) of the QVM stack for QVM mods. default = 1
 
