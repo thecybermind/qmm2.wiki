@@ -6,18 +6,19 @@ The basic concept to operation is for QMM to be loaded as if it were the mod dll
 Each game uses a different filename for the mod. Refer to this list when you are asked to rename the QMM DLL in step 2:
 
 | Game | Windows DLL | Linux SO | QVM |
-| ----------- | ----------- | ----------- | ----------- |
-| Quake 3 Arena | qagamex86.dll | qagamei386.so | vm/qagame.qvm |
-| Return to Castle Wolfenstein (Multiplayer) | qagame_mp_x86.dll | qagame.mp.i386.so |   |
-| Wolfenstein: Enemy Territory | qagame_mp_x86.dll | qagame.mp.i386.so |   |
-| Return to Castle Wolfenstein (Singleplayer) | qagamex86.dll | qagamei386.so |   |
+| --- | --- | --- | --- |
+| Quake 3 Arena | qagamex86.dll | qagamei386.so | qagamex86_64.dll | qagamex86_64.so | vm/qagame.qvm |
+| Return to Castle Wolfenstein (Multiplayer) | qagame_mp_x86.dll | qagame.mp.i386.so | |
+| Wolfenstein: Enemy Territory | qagame_mp_x86.dll | qagame.mp.i386.so | |
+| Return to Castle Wolfenstein (Singleplayer) | qagamex86.dll | qagamei386.so | |
 | Jedi Knight 2: Jedi Outcast | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm |
-| Jedi Knight: Jedi Academy | jampgamex86.dll | jampgamei386.so |  |
+| Jedi Knight: Jedi Academy | jampgamex86.dll | jampgamei386.so | |
 | Star Trek Voyager: Elite Force (Holomatch) | qagamex86.dll | qagamei386.so | vm/qagame.qvm |
 | Star Trek: Elite Force II | gamex86.dll | gamei386.so |  |
 | Medal of Honor: Allied Assault | gamex86.dll | gamei386.so |  |
 | Medal of Honor: Spearhead | gamex86.dll | gamei386.so |  |
 | Medal of Honor: Breakthrough | gamex86.dll | gamei386.so |  |
+| Quake 2 Remastered| game_x64.dll | | |
 
 ### Installation Steps:
 1. Locate the mod file (listed above) in the mod directory and rename it to `qmm_<name>`. Skip this step for QVM mods.
@@ -48,6 +49,7 @@ The QMM config contains several options:
     - MOHAA = Medal of Honor: Allied Assault
     - MOHSH = Medal of Honor: Spearhead
     - MOHBT = Medal of Honor: Breakthrough
+    - Q2R = Quake 2 Remastered
 
 - `mod` - path to mod file. specify "auto" to attempt to automatically determine mod filename based on the game engine. default = "auto"
 
