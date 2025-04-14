@@ -28,9 +28,9 @@
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Soldier of Fortune II: Double Helix | SOF2 | vmMain | yes | Soon™ |
-| Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | vmMain + GetGameAPI (!) | no | [Removed support](https://github.com/thecybermind/qmm2/discussions/2) |
-| Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | GetGameAPI | no | [Removed plans for support](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883) |
-| Star Wars Jedi Knight: Jedi Academy (SP) | JASP | GetGameAPI | no | [Removed plans for support](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883) |
+| Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | | no | [Removed support](https://github.com/thecybermind/qmm2/discussions/2) |
+| Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | | no | [Removed plans for support](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883) |
+| Star Wars Jedi Knight: Jedi Academy (SP) | JASP | | no | [Removed plans for support](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883) |
 
 ## No existing SDK/source
 | Game | QMM code | API type | QVM support | Notes |
