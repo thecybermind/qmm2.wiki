@@ -14,13 +14,13 @@ There are 2 primary systems for mod/engine interaction:
 1. vmMain / syscall
 2. GetGameAPI / import+export
 
-QMM was originally written when 1 (vmMain) was the primary system for multiplayer games. 2 (GetGameAPI) was primarily used for single player in games I didn't own, and has lately been found to be used in increasingly more games for multiplayer as well.
+QMM was originally written when 1 (vmMain) was the only system I knew of for Quake 3 engine-based games. 2 (GetGameAPI) was originally designed for Quake 2 and games based on that engine (including Half-life), but is used by a significant number of Quake 3 engine-based games as well (primarily ones that weren't designed to be modded, such as most single players campaigns or those with scripting-based modding).
 
 ## vmMain / syscall
 
 The `vmMain` system generally works as follows:
 - The engine call functionality is handled by a function pointer (`syscall`) which is given to the mod. The arguments to this `syscall` are an int `cmd` which determines what particular engine function the mod wants to call, followed by `cmd`-specific arguments.
-- The `syscall` pointer is passed to DLL mods as the sole argument to a `dllEntry` function, which generally just stores this pointer in a global
+- The `syscall` pointer is passed to DLL mods as the sole argument to a `dllEntry` function, which generally just stores this pointer in a global before returning.
 - For QVM (**Q**uake **V**irtual **M**achine) mods, see [the QVM page](https://github.com/thecybermind/qmm2/wiki/QVM).
 - After the engine calls `dllEntry`, it then looks for a function in the DLL called `vmMain`. This acts similarly to `syscall`, with a `cmd` argument followed by `cmd`-specific arguments.
 - The first `cmd` sent to vmMain is `GAME_INIT`, which tells the mod to begin initialization.
