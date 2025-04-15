@@ -107,7 +107,7 @@ Execution begins at the start of the code segment, which should be vmMain's OP_E
 
 Once vmMain's OP_LEAVE is executed, the sentinel instruction pointer is loaded, and the interpreter knows to end execution.
 
-QMM adds some safety checks when executing code, including making sure the code pointer is within the code segment, and making sure any data read/write is within the data segment or stack segment. It also makes sure the stacks don't grow outside of the stack segment.
+QMM adds some safety checks when executing code, including making sure the code pointer is within the code segment, and making sure any data read/write is within the data segment or stack segment. It also makes sure the stacks don't grow into each other or outside of the stack segment.
 
 Note: The data segment check unfortunately has to be disabled in Soldier of Fortune II, as that engine provides syscalls that return pointers to the engine's memory.
 
