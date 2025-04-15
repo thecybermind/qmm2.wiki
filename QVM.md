@@ -68,7 +68,7 @@ The total size will generally be determined from the following calculation:
 
     header->numops * sizeof(qvmop_t) + header->datalen + header->litlen + header->bsslen + stacksize
 
-Since the OP_CALL, OP_JUMP, etc. instructions operate by moving a specific number of *instructions* (rather than bytes) forward or backward in memory, the simplest way to handle the code segment is to have each instruction take the same space, even if the opcode doesn't actually use a param. So in our case, we treat an instruction in memory as a simple struct of opcode and param that is always the same size:
+Since the OP_CALL, OP_JUMP, etc. instructions operate by moving a specific number of *instructions* (rather than bytes) forward or backward in memory, the simplest way* to handle the code segment is to have each instruction take the same space, even if the opcode doesn't actually use a param. So in our case, we treat an instruction in memory as a simple struct of opcode and param that is always the same size:
 
     struct qvmop_t {
         int op;
@@ -76,6 +76,8 @@ Since the OP_CALL, OP_JUMP, etc. instructions operate by moving a specific numbe
     };
 
 The code segment is then accessed using a qvmop_t*, so pointer arithmetic makes jumping and incrementing simple.
+
+\* Note: The original Quake 3 engine loads ops into memory exactly as they are in the file (no padding, no space for unused param, etc). It then goes through and makes a separate array to track instruction index vs code segment offset. This allows them to easily jump to a specific instruction while still keeping the instructions at variable length. I opted for ease of code and understanding.
 
 ### Copy code segment into memory
 Now with that out of the way, you can load the code segment into memory by looping through each byte of the code segment in the file and copying it to each qvmop_t->op, followed by a 4 or 1 byte param in the file (based on the above Parameter Size table) being copied into the associated qvmop_t->param.
