@@ -1,5 +1,5 @@
 # QVM
-A QVM file is mod designed to run in the *Q*uake *V*irtual *M*achine.
+A QVM file is a mod file designed to run in the *Q*uake *V*irtual *M*achine.
 
 It is a binary bytecode format that is created by the id-provided q3asm assembler, after being compiled by the q3lcc compiler, which is a modified version of the public lcc compiler.
 
