@@ -17,8 +17,9 @@
 ### Have game
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Quake 2 | QUAKE2 | GetGameAPI | no | untested |
-| Quake 2 Remastered | Q2R | GetGameAPI | no | 64-bit only |
+| Quake 2 | QUAKE2 | GetGameAPI | no | tested |
+| Quake 2 Remastered | Q2R | GetGameAPI | no | tested, engine is 64-bit only |
+| Soldier of Fortune II: Double Helix | SOF2 | vmMain | yes | tested |
 
 ### Do not have game
 | Game | QMM code | API type | QVM support | Notes |
@@ -27,7 +28,6 @@
 ## No support
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Soldier of Fortune II: Double Helix | SOF2 | vmMain | yes | Soon™ |
 | Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | | no | [Removed support](https://github.com/thecybermind/qmm2/discussions/2) |
 | Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | | no | [Removed plans for support](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883) |
 | Star Wars Jedi Knight: Jedi Academy (SP) | JASP | | no | [Removed plans for support](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883) |
