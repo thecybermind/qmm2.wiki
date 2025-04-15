@@ -11,10 +11,10 @@ Currently, the only QVM-enabled engines that QMM supports are:
 - Quake 3 Arena
 - Jedi Knight 2: Jedi Outcast
 - Star Trek Voyager: Elite Force (Multiplayer)
+- Soldier of Fortune II: Double Helix
 
 Other games that use QVM that are not supported by QMM:
-- Soldier of Fortune II: Double Helix
-- Probably others that I don't know
+- I don't know
 
 ## File Format
 The format of the QVM file itself is relative simple. It starts with a header that looks like:
