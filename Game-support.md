@@ -17,9 +17,9 @@
 ### Have game
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
+| Soldier of Fortune II: Double Helix (MP) | SOF2MP | vmMain | yes | tested |
 | Quake 2 | QUAKE2 | GetGameAPI | no | tested |
 | Quake 2 Remastered | Q2R | GetGameAPI | no | tested, engine is 64-bit only |
-| Soldier of Fortune II: Double Helix (MP) | SOF2MP | vmMain | yes | tested |
 
 ### Do not have game
 | Game | QMM code | API type | QVM support | Notes |
