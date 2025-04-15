@@ -18,7 +18,9 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | Medal of Honor: Allied Assault | gamex86.dll | gamei386.so |  |
 | Medal of Honor: Spearhead | gamex86.dll | gamei386.so |  |
 | Medal of Honor: Breakthrough | gamex86.dll | gamei386.so |  |
-| Quake 2 Remastered| game_x64.dll | | |
+| Quake 2 Remastered | game_x64.dll | | |
+| Quake 2 | gamex86.dll | gamei386.dll | |
+| Soldier of Fortune II: Double Helix (MP) | sof2mp_gamex86.dll | sof2mp_gamei386.so | vm/sof2mp_game.qvm |
 
 ### Installation Steps:
 1. Locate the mod file (listed above) in the mod directory and rename it to `qmm_<name>`. Skip this step for QVM mods.
@@ -50,6 +52,8 @@ The QMM config contains several options:
     - MOHSH = Medal of Honor: Spearhead
     - MOHBT = Medal of Honor: Breakthrough
     - Q2R = Quake 2 Remastered
+    - QUAKE2 = Quake 2 Remastered
+    - SOF2MP = Soldier of Fortune II: Double Helix (Multiplayer)
 
 - `mod` - path to mod file. specify "auto" to attempt to automatically determine mod filename based on the game engine. default = "auto"
 
