@@ -2,8 +2,8 @@
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Quake 3 Arena | Q3A | vmMain | yes | [64-bit support](https://ioquake3.org/) |
-| Return to Castle Wolfenstein (SP) | RTCWSP | vmMain | no | [64-bit (and QVM!) support](https://github.com/iortcw/iortcw) (untested) |
-| Return to Castle Wolfenstein (MP) | RTCWMP | vmMain | no | |
+| Return to Castle Wolfenstein (SP) | RTCWSP | vmMain | no | |
+| Return to Castle Wolfenstein (MP) | RTCWMP | vmMain | no | [64-bit (and QVM!) support](https://github.com/iortcw/iortcw) (untested) |
 | Star Wars Jedi Knight II: Jedi Outcast (MP) | JK2MP | vmMain | yes | [unfinished 64-bit support](https://github.com/JACoders/OpenJK) (untested) |
 | Star Wars Jedi Knight: Jedi Academy (MP) | JAMP | vmMain | no | [64-bit support](https://github.com/JACoders/OpenJK) (untested) |
 | Wolfenstein: Enemy Territory | WET | vmMain | no | [64-bit support](https://github.com/etfdevs/ETe) (untested) |
