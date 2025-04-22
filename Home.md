@@ -7,3 +7,4 @@ It hooks communication between the server engine and the game logic (the mod). I
 * [Installation](https://github.com/thecybermind/qmm2/wiki/Installation)
 * [QVM Information](https://github.com/thecybermind/qmm2/wiki/QVM)
 * [Building QMM](https://github.com/thecybermind/qmm2/wiki/Building-QMM)
+* [Plugin List](https://github.com/thecybermind/qmm2/wiki/Plugin-List)
