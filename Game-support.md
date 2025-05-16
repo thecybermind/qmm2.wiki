@@ -28,9 +28,9 @@
 ## No support
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Star Trek Voyager: Elite Force (SP) | STVOYSP | | no | [Removed support](https://github.com/thecybermind/qmm2/discussions/2) |
-| Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | | no | [Removed plans for support](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883) |
-| Star Wars Jedi Knight: Jedi Academy (SP) | JASP | | no | [Removed plans for support](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883) |
+| Star Trek Voyager: Elite Force (SP) | STVOYSP | | no | [Discussion](https://github.com/thecybermind/qmm2/discussions/2), may add |
+| Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | | no | [Discussion](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883), may add |
+| Star Wars Jedi Knight: Jedi Academy (SP) | JASP | | no | [Discussion](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883), may add |
 
 ## No existing SDK/source
 | Game | QMM code | API type | QVM support | Notes |
