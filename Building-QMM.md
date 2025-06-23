@@ -5,13 +5,13 @@ Need to checkout [qmm_sdks](https://github.com/thecybermind/qmm_sdks/) to the sa
 
 ```bash
 user@compiling:~/code$ git clone https://github.com/thecybermind/qmm2.git
-    Cloning into 'qmm'...
-    remote: Enumerating objects: 142, done.
-    remote: Counting objects: 100% (49/49), done.
-    remote: Compressing objects: 100% (47/47), done.
-    remote: Total 142 (delta 6), reused 6 (delta 2), pack-reused 93 (from 1)
-    Receiving objects: 100% (142/142), 183.60 KiB | 2.48 MiB/s, done.
-    Resolving deltas: 100% (29/29), done.
+    Cloning into 'qmm2'...
+    remote: Enumerating objects: 1886, done.
+    remote: Counting objects: 100% (287/287), done.
+    remote: Compressing objects: 100% (186/186), done.
+    remote: Total 1886 (delta 214), reused 162 (delta 101), pack-reused 1599 (from 1)
+    Receiving objects: 100% (1886/1886), 856.25 KiB | 3.55 MiB/s, done.
+    Resolving deltas: 100% (1406/1406), done.
 user@compiling:~/code$ git clone https://github.com/thecybermind/qmm_sdks.git
     Cloning into 'qmm_sdks'...
     remote: Enumerating objects: 929, done.
