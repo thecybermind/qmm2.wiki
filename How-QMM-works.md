@@ -55,7 +55,9 @@ Each plugin exposes functions called `QMM_Query`, `QMM_Attach`, `QMM_Detach`, `Q
     - Mod's `vmMain` pointer
     - `presult` pointer, which points to a variable where a plugin can set the "QMM result" (see [QMM Result](https://github.com/thecybermind/qmm2/wiki/How-QMM-works#qmm-result))
     - Pointer to a struct of function pointers, where each function is a "helper" function provided by QMM that plugins can use
-    - `vmbase`, which is the base address of the QVM memory block that should be added to pointers passed to `syscall` (or returned from `vmMain`) - this is 0 for DLL mods. The macros `GETPTR(ptr, type)` and `SETPTR(ptr, type)` can help to work with these pointers.
+    - Pointer to a struct of variable pointers that plugins may use:
+        - `vmbase`, which is the base address of the QVM memory block that should be added to pointers passed to `syscall` (or returned from `vmMain`) - this is 0 for DLL mods. The macros `GETPTR(ptr, type)` and `SETPTR(ptr, type)` can help to work with these pointers.
+        - `preturn`, which is a pointer to an int that will, within a QMM_x_Post function, contain the actual value returned from the corresponding engine/mod call
 - `QMM_Attach` has a bool return value. It should return 0 to indicate failure, and that QMM should cancel loading the plugin, or any other value to indicate success, and QMM will continue loading the plugin.
 - The final function called is `QMM_Detach`. This will only be called if `QMM_Attach` was called, and simply allows a plugin a chance to perform some cleanup if necessary.
 - The remaining hook functions are called whenever there is communication between the engine and mod:
