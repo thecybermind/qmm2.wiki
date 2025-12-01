@@ -3,7 +3,7 @@ A QVM file is a mod file designed to run in the *Q*uake *V*irtual *M*achine.
 
 It is a binary bytecode format that is created by the id-provided q3asm assembler, after being compiled by the q3lcc compiler, which is a modified version of the public lcc compiler.
 
-A QVM mod can only utilize external functions that are specifically provided by the game engine, and as such, QVM mods is considered "safe" to run.
+A QVM mod can only utilize external functions that are specifically provided by the game engine, and as such, QVM mods are considered "safe" to run.
 
 I have written a small basic disassembler for QVM files called `qvmops`, which can be found [here](https://github.com/thecybermind/qvmops).
 
