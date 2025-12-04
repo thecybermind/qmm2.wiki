@@ -7,6 +7,7 @@
 | Star Wars Jedi Knight II: Jedi Outcast (MP) | JK2MP | vmMain | yes | [unfinished 64-bit support](https://github.com/JACoders/OpenJK) untested/unsupported |
 | Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | GetGameAPI | no | |
 | Star Wars Jedi Knight: Jedi Academy (MP) | JAMP | vmMain | no | [64-bit support](https://github.com/JACoders/OpenJK) untested/unsupported |
+| Star Wars Jedi Knight: Jedi Academy (SP) | JASP | GetGameAPI | no | |
 | Wolfenstein: Enemy Territory | WET | vmMain | no | [64-bit support](https://github.com/etfdevs/ETe) untested/unsupported |
 | Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | vmMain | yes | [64-bit support](http://thilo.tjps.eu/efport-progress/) untested/unsupported |
 | Star Trek: Elite Force II | STEF2 | GetGameAPI | no | |
@@ -30,8 +31,6 @@
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Star Trek Voyager: Elite Force (SP) | STVOYSP | | no | [Discussion](https://github.com/thecybermind/qmm2/discussions/2), may add |
-| Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | | no | [Discussion](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883), may add |
-| Star Wars Jedi Knight: Jedi Academy (SP) | JASP | | no | [Discussion](https://github.com/thecybermind/qmm2/discussions/2#discussioncomment-12822883), may add |
 
 ## No existing SDK/source
 | Game | QMM code | API type | QVM support | Notes |
