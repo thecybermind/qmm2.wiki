@@ -12,7 +12,7 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | Wolfenstein: Enemy Territory | qagame_mp_x86.dll | qagame.mp.i386.so | |
 | Return to Castle Wolfenstein (Singleplayer) | qagamex86.dll | qagamei386.so | |
 | Jedi Knight 2: Jedi Outcast (Multiplayer) | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm |
-| Jedi Knight 2: Jedi Outcast (Singleplayer) | jk2gamex86.dll | | |
+| Jedi Knight 2: Jedi Outcast (Singleplayer) | jk2gamex86.dll | jk2gamei386.so | |
 | Jedi Knight: Jedi Academy | jampgamex86.dll | jampgamei386.so | |
 | Star Trek Voyager: Elite Force (Holomatch) | qagamex86.dll | qagamei386.so | vm/qagame.qvm |
 | Star Trek: Elite Force II | gamex86.dll | gamei386.so | |
