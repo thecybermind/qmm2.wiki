@@ -5,6 +5,7 @@
 | Return to Castle Wolfenstein (SP) | RTCWSP | vmMain | no | [64-bit (and QVM!) support](https://github.com/iortcw/iortcw) untested/unsupported |
 | Return to Castle Wolfenstein (MP) | RTCWMP | vmMain | no | [64-bit (and QVM!) support](https://github.com/iortcw/iortcw) untested/unsupported |
 | Star Wars Jedi Knight II: Jedi Outcast (MP) | JK2MP | vmMain | yes | [unfinished 64-bit support](https://github.com/JACoders/OpenJK) untested/unsupported |
+| Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | GetGameAPI | no | |
 | Star Wars Jedi Knight: Jedi Academy (MP) | JAMP | vmMain | no | [64-bit support](https://github.com/JACoders/OpenJK) untested/unsupported |
 | Wolfenstein: Enemy Territory | WET | vmMain | no | [64-bit support](https://github.com/etfdevs/ETe) untested/unsupported |
 | Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | vmMain | yes | [64-bit support](http://thilo.tjps.eu/efport-progress/) untested/unsupported |
