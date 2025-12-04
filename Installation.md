@@ -13,7 +13,8 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | Return to Castle Wolfenstein (Singleplayer) | qagamex86.dll | qagamei386.so | |
 | Jedi Knight 2: Jedi Outcast (Multiplayer) | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm |
 | Jedi Knight 2: Jedi Outcast (Singleplayer) | jk2gamex86.dll | jk2gamei386.so | |
-| Jedi Knight: Jedi Academy | jampgamex86.dll | jampgamei386.so | |
+| Jedi Knight: Jedi Academy (Multiplayer) | jampgamex86.dll | jampgamei386.so | |
+| Jedi Knight: Jedi Academy (Singleplayer) | jagamex86.dll | jagamei386.so | |
 | Star Trek Voyager: Elite Force (Holomatch) | qagamex86.dll | qagamei386.so | vm/qagame.qvm |
 | Star Trek: Elite Force II | gamex86.dll | gamei386.so | |
 | Medal of Honor: Allied Assault | gamex86.dll | gamei386.so | |
@@ -47,7 +48,8 @@ The QMM config contains several options:
     - WET = Wolfenstein: Enemy Territory
     - JK2MP = Jedi Knight II: Jedi Outcast (Multiplayer)
     - JK2SP = Jedi Knight II: Jedi Outcast (Singleplayer)
-    - JAMP = Jedi Knight: Jedi Academy
+    - JAMP = Jedi Knight: Jedi Academy (Multiplayer)
+    - JASP = Jedi Knight: Jedi Academy (Singleplayer)
     - STVOYHM = Star Trek Voyager: Elite Force (Holomatch)
     - STEF2 = Star Trek: Elite Force II
     - MOHAA = Medal of Honor: Allied Assault
