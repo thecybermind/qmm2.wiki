@@ -11,13 +11,14 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | Return to Castle Wolfenstein (Multiplayer) | qagame_mp_x86.dll | qagame.mp.i386.so | |
 | Wolfenstein: Enemy Territory | qagame_mp_x86.dll | qagame.mp.i386.so | |
 | Return to Castle Wolfenstein (Singleplayer) | qagamex86.dll | qagamei386.so | |
-| Jedi Knight 2: Jedi Outcast | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm |
+| Jedi Knight 2: Jedi Outcast (Multiplayer) | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm |
+| Jedi Knight 2: Jedi Outcast (Singleplayer) | jk2gamex86.dll | | |
 | Jedi Knight: Jedi Academy | jampgamex86.dll | jampgamei386.so | |
 | Star Trek Voyager: Elite Force (Holomatch) | qagamex86.dll | qagamei386.so | vm/qagame.qvm |
-| Star Trek: Elite Force II | gamex86.dll | gamei386.so |  |
-| Medal of Honor: Allied Assault | gamex86.dll | gamei386.so |  |
-| Medal of Honor: Spearhead | gamex86.dll | gamei386.so |  |
-| Medal of Honor: Breakthrough | gamex86.dll | gamei386.so |  |
+| Star Trek: Elite Force II | gamex86.dll | gamei386.so | |
+| Medal of Honor: Allied Assault | gamex86.dll | gamei386.so | |
+| Medal of Honor: Spearhead | gamex86.dll | gamei386.so | |
+| Medal of Honor: Breakthrough | gamex86.dll | gamei386.so | |
 | Soldier of Fortune II: Double Helix (MP) | sof2mp_gamex86.dll | sof2mp_gamei386.so | vm/sof2mp_game.qvm |
 | Quake 2 Remastered | game_x64.dll | | |
 | Quake 2 | gamex86.dll | gamei386.dll | |
@@ -44,7 +45,8 @@ The QMM config contains several options:
     - RTCWSP = Return to Castle Wolfenstein (Singleplayer)
     - RTCWMP = Return to Castle Wolfenstein (Multiplayer)
     - WET = Wolfenstein: Enemy Territory
-    - JK2MP = Jedi Knight II: Jedi Outcast
+    - JK2MP = Jedi Knight II: Jedi Outcast (Multiplayer)
+    - JK2SP = Jedi Knight II: Jedi Outcast (Singleplayer)
     - JAMP = Jedi Knight: Jedi Academy
     - STVOYHM = Star Trek Voyager: Elite Force (Holomatch)
     - STEF2 = Star Trek: Elite Force II
