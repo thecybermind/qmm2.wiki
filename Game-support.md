@@ -2,8 +2,8 @@
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Medal of Honor: Allied Assault | MOHAA | GetGameAPI | no | [64-bit support](https://www.openmohaa.org/) untested/unsupported (different API) |
-| Medal of Honor: Spearhead | MOHSH | GetGameAPI | no | MOHAA engine, newer API |
 | Medal of Honor: Breakthrough | MOHBT | GetGameAPI | no | MOHAA engine, newer API |
+| Medal of Honor: Spearhead | MOHSH | GetGameAPI | no | MOHAA engine, newer API |
 | Quake 2 | QUAKE2 | GetGameAPI | no | |
 | Quake 2 Remastered | Q2R | GetGameAPI | no | engine is 64-bit Windows only |
 | Quake 3 Arena | Q3A | vmMain | yes | [64-bit support](https://ioquake3.org/) |
