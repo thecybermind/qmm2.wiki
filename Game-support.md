@@ -7,8 +7,9 @@
 | Quake 2 | QUAKE2 | GetGameAPI | no | |
 | Quake 2 Remastered | Q2R | GetGameAPI | no | engine is 64-bit Windows only |
 | Quake 3 Arena | Q3A | vmMain | yes | [64-bit support](https://ioquake3.org/) |
-| Return to Castle Wolfenstein (SP) | RTCWSP | vmMain | no | [64-bit (and QVM!) support](https://github.com/iortcw/iortcw) untested/unsupported |
 | Return to Castle Wolfenstein (MP) | RTCWMP | vmMain | no | [64-bit (and QVM!) support](https://github.com/iortcw/iortcw) untested/unsupported |
+| Return to Castle Wolfenstein (SP) | RTCWSP | vmMain | no | [64-bit (and QVM!) support](https://github.com/iortcw/iortcw) untested/unsupported |
+| Soldier of Fortune II: Double Helix (MP) | SOF2MP | vmMain | yes | |
 | Star Trek Voyager: Elite Force (SP) | STVOYSP | GetGameAPI | no | |
 | Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | vmMain | yes | [64-bit support](http://thilo.tjps.eu/efport-progress/) untested/unsupported |
 | Star Trek: Elite Force II | STEF2 | GetGameAPI | no | |
@@ -16,7 +17,6 @@
 | Star Wars Jedi Knight: Jedi Academy (MP) | JAMP | vmMain | no | [64-bit support](https://github.com/JACoders/OpenJK) untested/unsupported |
 | Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | GetGameAPI | no | |
 | Star Wars Jedi Knight II: Jedi Outcast (MP) | JK2MP | vmMain | yes | [unfinished 64-bit support](https://github.com/JACoders/OpenJK) untested/unsupported |
-| Soldier of Fortune II: Double Helix (MP) | SOF2MP | vmMain | yes | |
 | Wolfenstein: Enemy Territory | WET | vmMain | no | [64-bit support](https://github.com/etfdevs/ETe) untested/unsupported |
 
 ## Experimental support
