@@ -50,7 +50,7 @@ The QMM config contains several options:
     - MOHAA = Medal of Honor: Allied Assault
     - MOHBT = Medal of Honor: Breakthrough
     - MOHSH = Medal of Honor: Spearhead
-    - QUAKE2 = Quake 2 Remastered
+    - QUAKE2 = Quake 2
     - Q2R = Quake 2 Remastered
     - Q3A = Quake 3 Arena
     - RTCWMP = Return to Castle Wolfenstein (Multiplayer)
