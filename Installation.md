@@ -19,10 +19,10 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | Star Trek Voyager: Elite Force (Holomatch) | qagamex86.dll | qagamei386.so | vm/qagame.qvm |
 | Star Trek Voyager: Elite Force (Singleplayer) | efgamex86.dll | efgamei386.so | |
 | Star Trek: Elite Force II | gamex86.dll | gamei386.so | |
-| Star Wars Jedi Knight: Jedi Academy (Multiplayer) | jampgamex86.dll | jampgamei386.so | |
-| Star Wars Jedi Knight: Jedi Academy (Singleplayer) | jagamex86.dll | jagamei386.so | |
 | Star Wars Jedi Knight 2: Jedi Outcast (Multiplayer) | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm |
 | Star Wars Jedi Knight 2: Jedi Outcast (Singleplayer) | jk2gamex86.dll | jk2gamei386.so | |
+| Star Wars Jedi Knight: Jedi Academy (Multiplayer) | jampgamex86.dll | jampgamei386.so | |
+| Star Wars Jedi Knight: Jedi Academy (Singleplayer) | jagamex86.dll | jagamei386.so | |
 | Wolfenstein: Enemy Territory | qagame_mp_x86.dll | qagame.mp.i386.so | |
 
 ### Installation Steps:
@@ -55,8 +55,8 @@ The QMM config contains several options:
     - Q3A = Quake 3 Arena
     - RTCWMP = Return to Castle Wolfenstein (Multiplayer)
     - RTCWSP = Return to Castle Wolfenstein (Singleplayer)
-    - STEF2 = Star Trek: Elite Force II
     - SOF2MP = Soldier of Fortune II: Double Helix (Multiplayer)
+    - STEF2 = Star Trek: Elite Force II
     - STVOYHM = Star Trek Voyager: Elite Force (Holomatch)
     - STVOYSP = Star Trek Voyager: Elite Force (Singleplayer)
     - WET = Wolfenstein: Enemy Territory
