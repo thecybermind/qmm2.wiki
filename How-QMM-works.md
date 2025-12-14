@@ -67,7 +67,7 @@ Each plugin exposes functions called `QMM_Query`, `QMM_Attach`, `QMM_Detach`, `Q
     - `QMM_syscall_Post` - called in each plugin AFTER the engine's `syscall` is called by the engine
 
 ## QMM Result
-In each of the non-`_Post` hook functions, a plugin can choose to set the "QMM result" before returning. There are also some macros to facilitate this:
+In each of the hook functions, a plugin can choose to set the "QMM result" before returning. There are also some macros to facilitate this:
 - `QMM_RET_ERROR(x)` - sets the QMM result to QMM_ERROR and returns `x`
 - `QMM_RET_IGNORED(x)` - sets the QMM result to QMM_IGNORED and returns `x`
 - `QMM_RET_OVERRIDE(x)` - sets the QMM result to QMM_OVERRIDE and returns `x`
@@ -79,12 +79,10 @@ The result values control how QMM handles the return value, and controls the fun
 - QMM_OVERRIDE - This indicates that QMM should store the return value and use it as the actual value to return to the original caller (engine or mod). Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE.
 - QMM_SUPERCEDE - This indicates that QMM should store the return value and use it as the actual value to return to the original caller (engine or mod). Also, the original function will NOT be called. Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE, but if *any* plugin sets QMM_SUPERCEDE, the original function will not be called.
 
-There is no default result, and a plugin must set a result before returning.
-
 In _Post function hooks, the result value allows a plugin to still alter the value to be returned:
 - QMM_OVERRIDE/QMM_SUPERCEDE - This indicates that QMM should store the return value and use it as the actual value to return to the original caller (engine or mod). Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE.
 
-In _Post function hooks, there is no explicit requirement to set a result before returning.
+There is no default result, and a plugin *must* set a result in a pre hook function before returning. _Post function hooks have no requirement to set a result before returning.
 
 # Engine Auto-detection
 QMM is designed with a universal engine system. It can be loaded as-is into many different game engines, and it will generally be able to determine which game has loaded it, so that it can utilize the right messages and functions.
