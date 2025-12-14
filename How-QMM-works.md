@@ -57,7 +57,7 @@ Each plugin exposes functions called `QMM_Query`, `QMM_Attach`, `QMM_Detach`, `Q
     - Pointer to a struct of function pointers, where each function is a "helper" function provided by QMM that plugins can use
     - Pointer to a struct of variable pointers that plugins may use:
         - `vmbase`, which is the base address of the QVM memory block that should be added to pointers passed to `syscall` (or returned from `vmMain`) - this is 0 for DLL mods. The macros `GETPTR(ptr, type)` and `SETPTR(ptr, type)` can help to work with these pointers.
-        - `preturn`, which is a pointer to an int that will, within a QMM_x_Post function, contain the actual value returned from the corresponding engine/mod call
+        - `preturn`, which is a pointer to an int that will contain the current value to be returned from the corresponding engine/mod call
 - `QMM_Attach` has a bool return value. It should return 0 to indicate failure, and that QMM should cancel loading the plugin, or any other value to indicate success, and QMM will continue loading the plugin.
 - The final function called is `QMM_Detach`. This will only be called if `QMM_Attach` was called, and simply allows a plugin a chance to perform some cleanup if necessary.
 - The remaining hook functions are called whenever there is communication between the engine and mod:
@@ -80,6 +80,11 @@ The result values control how QMM handles the return value, and controls the fun
 - QMM_SUPERCEDE - This indicates that QMM should store the return value and use it as the actual value to return to the original caller (engine or mod). Also, the original function will NOT be called. Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE, but if *any* plugin sets QMM_SUPERCEDE, the original function will not be called.
 
 There is no default result, and a plugin must set a result before returning.
+
+In _Post function hooks, the result value allows a plugin to still alter the value to be returned:
+- QMM_OVERRIDE/QMM_SUPERCEDE - This indicates that QMM should store the return value and use it as the actual value to return to the original caller (engine or mod). Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE.
+
+In _Post function hooks, there is no explicit requirement to set a result before returning.
 
 # Engine Auto-detection
 QMM is designed with a universal engine system. It can be loaded as-is into many different game engines, and it will generally be able to determine which game has loaded it, so that it can utilize the right messages and functions.
