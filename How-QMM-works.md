@@ -94,21 +94,28 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 `dllEntry`-based games:
 | Game | Short code | Windows DLL | Linux SO | QVM file | Exe hints |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Return to Castle Wolfenstein (Singleplayer) | RTCWSP | qagamex86.dll | qagamei386.so | | "sp" |
-| Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "stvoy" |
-| Quake 3 Arena | Q3A | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "q3ded", "quake3" |
-| Wolfenstein: Enemy Territory | WET | qagame_mp_x86.dll | qagame.mp.i386.so | | "et" |
-| Return to Castle Wolfenstein (Multiplayer) | RTCWMP | qagame_mp_x86.dll | qagame.mp.i386.so | | "mp" |
 | Jedi Knight 2: Jedi Outcast (Multiplayer) | JK2MP | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm | "jk2" |
 | Jedi Knight: Jedi Academy (Multiplayer) | JAMP | jampgamex86.dll | jampgamei386.so | | "ja" |
+| Quake 3 Arena | Q3A | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "q3ded", "quake3" |
+| Return to Castle Wolfenstein (Multiplayer) | RTCWMP | qagame_mp_x86.dll | qagame.mp.i386.so | | "mp" |
+| Return to Castle Wolfenstein (Singleplayer) | RTCWSP | qagamex86.dll | qagamei386.so | | "sp" |
+| Soldier of Fortune 2 (Multiplayer) | SOF2MP | sof2mp_gamex86.dll | sof2mp_gamei386.so | vm/sof2mp_game.qvm | "mp" |
+| Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "stvoy" |
+| Wolfenstein: Enemy Territory | WET | qagame_mp_x86.dll | qagame.mp.i386.so | | "et" |
 
 `GetGameAPI`-based games:
 | Game | Short code | Windows DLL | Linux SO | Exe hints |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
+| Jedi Knight 2: Jedi Outcast (Singleplayer) | JK2SP | jk2gamex86.dll | jk2gamei386.so | | "jk2" |
+| Jedi Knight: Jedi Academy (Singleplayer) | JASP | jagamex86.dll | jagamei386.so | | "ja" |
 | Medal of Honor: Allied Assault | MOHAA | gamex86.dll | gamei386.so | "mohaa" |
 | Medal of Honor: Spearhead | MOHSH | gamex86.dll | gamei386.so | "spear" |
 | Medal of Honor: Breakthrough | MOHBT | gamex86.dll | gamei386.so | "break" |
+| Quake 2 | QUAKE2 | gamex86.dll | gamei386.so | | "q2", "quake2" |
+| Quake 2: Remastered | Q2R | game_x64.dll | | | "quake2ex" |
+| SiN | SIN | gamex86.dll | gamei386.so | "sin" |
 | Star Trek: Elite Force II | STEF2 | gamex86.dll | gamei386.so | "ef" |
+| Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | efgamex86.dll | efgamei386.so | | "stvoy" |
 
 If the user specifies an engine in the config file, QMM will go through the appropriate table (based on which function it initially loaded from), and compare the short codes until it finds a match. If a match is found, the engine detection is over. Keep in mind: if the user selects the wrong engine, the game will likely crash shortly, as QMM trusts that the config file was made correctly.
 
