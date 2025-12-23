@@ -115,7 +115,7 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 | Quake 2: Remastered | Q2R | game_x64.dll | | "quake2ex" |
 | SiN | SIN | gamex86.dll | gamei386.so | "sin" |
 | Star Trek: Elite Force II | STEF2 | gamex86.dll | gamei386.so | "ef" |
-| Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | efgamex86.dll | efgamei386.so | | "stvoy" |
+| Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | efgamex86.dll | efgamei386.so | "stvoy" |
 
 If the user specifies an engine in the config file, QMM will go through the appropriate table (based on which function it initially loaded from), and compare the short codes until it finds a match. If a match is found, the engine detection is over. Keep in mind: if the user selects the wrong engine, the game will likely crash shortly, as QMM trusts that the config file was made correctly.
 
