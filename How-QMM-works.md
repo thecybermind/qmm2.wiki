@@ -106,13 +106,13 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 `GetGameAPI`-based games:
 | Game | Short code | Windows DLL | Linux SO | Exe hints |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Jedi Knight 2: Jedi Outcast (Singleplayer) | JK2SP | jk2gamex86.dll | jk2gamei386.so | | "jk2" |
-| Jedi Knight: Jedi Academy (Singleplayer) | JASP | jagamex86.dll | jagamei386.so | | "ja" |
+| Jedi Knight 2: Jedi Outcast (Singleplayer) | JK2SP | jk2gamex86.dll | jk2gamei386.so | "jk2" |
+| Jedi Knight: Jedi Academy (Singleplayer) | JASP | jagamex86.dll | jagamei386.so | "ja" |
 | Medal of Honor: Allied Assault | MOHAA | gamex86.dll | gamei386.so | "mohaa" |
 | Medal of Honor: Spearhead | MOHSH | gamex86.dll | gamei386.so | "spear" |
 | Medal of Honor: Breakthrough | MOHBT | gamex86.dll | gamei386.so | "break" |
-| Quake 2 | QUAKE2 | gamex86.dll | gamei386.so | | "q2", "quake2" |
-| Quake 2: Remastered | Q2R | game_x64.dll | | | "quake2ex" |
+| Quake 2 | QUAKE2 | gamex86.dll | gamei386.so | "q2", "quake2" |
+| Quake 2: Remastered | Q2R | game_x64.dll | | "quake2ex" |
 | SiN | SIN | gamex86.dll | gamei386.so | "sin" |
 | Star Trek: Elite Force II | STEF2 | gamex86.dll | gamei386.so | "ef" |
 | Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | efgamex86.dll | efgamei386.so | | "stvoy" |
