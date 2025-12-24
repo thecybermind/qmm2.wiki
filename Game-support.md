@@ -36,5 +36,7 @@
 ## No existing SDK/source
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Call of Duty | | | | |
-| Call of Duty: United Offensive | | | | same as CoD? |
+| Call of Duty (MP) | CODMP | vmMain | no | game_mp_x86.dll |
+| Call of Duty (SP) | CODSP | vmMain | no | gamex86.dll |
+| Call of Duty: United Offensive (MP) | CODUOMP | vmMain | no | same API as CoD? uo_game_mp_x86.dll / game.mp.uo.i386.so |
+| Call of Duty: United Offensive (SP) | CODUOSP | vmMain | no | same API as CoD? uo_gamex86.dll |
