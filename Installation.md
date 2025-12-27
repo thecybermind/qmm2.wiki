@@ -7,6 +7,8 @@ Each game uses a different filename for the mod. Refer to this list when you are
 
 | Game | Windows DLL | Linux SO | QVM |
 | --- | --- | --- | --- |
+| Call of Duty (MP) | game_mp_x86.dll | game.mp.i386.so | |
+| Call of Duty: United Offensive (MP) | uo_game_mp_x86.dll | game.mp.uo.i386.so | |
 | Medal of Honor: Allied Assault | gamex86.dll | gamei386.so | |
 | Medal of Honor: Breakthrough | gamex86.dll | gamei386.so | |
 | Medal of Honor: Spearhead | gamex86.dll | gamei386.so | |
@@ -44,6 +46,8 @@ The QMM config contains several options:
 
 - `game` - valid options:
     - auto (default) = attempt to automatically determine engine
+    - COD11MP = Call of Duty v1.1 (Multiplayer) - will not be auto-detected
+    - COD15MP = Call of Duty v1.5 (Multiplayer) & Call of Duty: United Offensive (Multiplayer)
     - JAMP = Jedi Knight: Jedi Academy (Multiplayer)
     - JASP = Jedi Knight: Jedi Academy (Singleplayer)
     - JK2MP = Jedi Knight II: Jedi Outcast (Multiplayer)
