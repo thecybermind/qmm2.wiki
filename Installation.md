@@ -46,8 +46,9 @@ The QMM config contains several options:
 
 - `game` - valid options:
     - auto (default) = attempt to automatically determine engine
+    - CODMP = Call of Duty (Multiplayer)
+    - CODUOMP = Call of Duty: United Offensive (Multiplayer)
     - COD11MP = Call of Duty v1.1 (Multiplayer) - will not be auto-detected
-    - COD15MP = Call of Duty v1.5 (Multiplayer) & Call of Duty: United Offensive (Multiplayer)
     - JAMP = Jedi Knight: Jedi Academy (Multiplayer)
     - JASP = Jedi Knight: Jedi Academy (Singleplayer)
     - JK2MP = Jedi Knight II: Jedi Outcast (Multiplayer)
