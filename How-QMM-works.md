@@ -94,9 +94,9 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 `dllEntry`-based games:
 | Game | Short code | Windows DLL | Linux SO | QVM file | Exe hints |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
+| Call of Duty (Multiplayer) | CODMP | game_mp_x86.dll | game.mp.i386.so | | "codmp", "cod_" |
+| Call of Duty: United Offensive (Multiplayer) | CODUOMP | uo_game_mp_x86.dll | game.mp.uo.i386.so | | "coduo" |
 | Call of Duty v1.1 (Multiplayer) | COD11MP | game_mp_x86.dll | game.mp.i386.so | | "zzz_no_auto" |
-| Call of Duty v1.5 (Multiplayer) | COD15MP | game_mp_x86.dll | game.mp.i386.so | | "codmp", "cod_" |
-| Call of Duty: United Offensive (Multiplayer) | COD15MP | uo_game_mp_x86.dll | game.mp.uo.i386.so | | "coduo" |
 | Jedi Knight 2: Jedi Outcast (Multiplayer) | JK2MP | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm | "jk2" |
 | Jedi Knight: Jedi Academy (Multiplayer) | JAMP | jampgamex86.dll | jampgamei386.so | | "ja" |
 | Quake 3 Arena | Q3A | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "q3ded", "quake3" |
