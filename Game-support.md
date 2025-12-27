@@ -1,12 +1,12 @@
 ## Full support
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Call of Duty v1.1 (MP) | COD11MP | vmMain | no | won't be auto-detected; set game to "COD11MP" in qmm2.json |
-| Call of Duty v1.5 (MP) | COD15MP | vmMain | no | same API as CoDUO but different DLL/SO name|
-| Call of Duty: United Offensive (MP) | COD15MP | vmMain | no | same API as CoD v1.5 but different DLL/SO name |
+| Call of Duty (MP) | CODMP | vmMain | no | v1.5+, same API as CoDUO |
+| Call of Duty: United Offensive (MP) | CODUOMP | vmMain | no | same API as CoD v1.5 |
+| Call of Duty v1.1 (MP) | COD11MP | vmMain | no | older API, won't be auto-detected; set `game` to "COD11MP" in qmm2.json |
 | Medal of Honor: Allied Assault | MOHAA | GetGameAPI | no | [64-bit support](https://www.openmohaa.org/) untested/unsupported (different API) |
-| Medal of Honor: Breakthrough | MOHBT | GetGameAPI | no | MOHAA engine, newer API |
-| Medal of Honor: Spearhead | MOHSH | GetGameAPI | no | MOHAA engine, newer API |
+| Medal of Honor: Breakthrough | MOHBT | GetGameAPI | no | same API as MOH: Spearhead |
+| Medal of Honor: Spearhead | MOHSH | GetGameAPI | no | same API as MOH: Breakthrough |
 | Quake 2 | QUAKE2 | GetGameAPI | no | |
 | Quake 2 Remastered | Q2R | GetGameAPI | no | engine is 64-bit Windows only |
 | Quake 3 Arena | Q3A | vmMain | yes | [64-bit support](https://ioquake3.org/) |
