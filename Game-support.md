@@ -1,6 +1,9 @@
 ## Full support
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
+| Call of Duty v1.1 (MP) | COD11MP | vmMain | no | won't be auto-detected; set game to "COD11MP" in qmm2.json |
+| Call of Duty v1.5 (MP) | COD15MP | vmMain | no | same API as CoDUO but different DLL/SO name|
+| Call of Duty: United Offensive (MP) | COD15MP | vmMain | no | same API as CoD v1.5 but different DLL/SO name |
 | Medal of Honor: Allied Assault | MOHAA | GetGameAPI | no | [64-bit support](https://www.openmohaa.org/) untested/unsupported (different API) |
 | Medal of Honor: Breakthrough | MOHBT | GetGameAPI | no | MOHAA engine, newer API |
 | Medal of Honor: Spearhead | MOHSH | GetGameAPI | no | MOHAA engine, newer API |
@@ -36,7 +39,5 @@
 ## No existing SDK/source
 | Game | QMM code | API type | QVM support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Call of Duty (MP) | CODMP | vmMain | no | game_mp_x86.dll |
 | Call of Duty (SP) | CODSP | vmMain | no | gamex86.dll |
-| Call of Duty: United Offensive (MP) | CODUOMP | vmMain | no | same API as CoD? uo_game_mp_x86.dll / game.mp.uo.i386.so |
 | Call of Duty: United Offensive (SP) | CODUOSP | vmMain | no | same API as CoD? uo_gamex86.dll |
