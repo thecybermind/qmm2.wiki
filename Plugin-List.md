@@ -1,7 +1,7 @@
 An admittedly-incomplete list of QMM plugins:
 
 | Name | Games | Author | URL | Description |
-| - | - | - | - |
+| - | - | - | - | - |
 | Stub_QMM | all | Kevin Masterson | https://github.com/thecybermind/stub_qmm | Example stub plugin |
 | Stripper_QMM | all | Kevin Masterson | https://github.com/thecybermind/stripper_qmm | Plugin which allows you to add, modify, and delete map entities on-the-fly during loading. Similar to Stripper mods from Half-Life 1 and 2 engines |
 | RocketMod | Q3A | Kevin Masterson | https://github.com/thecybermind/rocketmod_qmm | Simple plugin that forces rocket launcher and replaces all weapons/ammo on map |
