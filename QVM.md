@@ -68,7 +68,7 @@ The total size will generally be determined from the following calculation:
 
     header->numops * sizeof(qvmop_t) + header->datalen + header->litlen + header->bsslen + stacksize
 
-Since the OP_CALL, OP_JUMP, etc. instructions operate by moving a specific number of *instructions* (rather than bytes) forward or backward in memory, the simplest way* to handle the code segment is to have each instruction take the same space, even if the opcode doesn't actually use a param. So in our case, we treat an instruction in memory as a simple struct of opcode and param that is always the same size:
+Since the OP_CALL, OP_JUMP, etc. instructions operate by moving to a specific *instruction index* in the code segment (rather than a specific *address* or *byte offset*), the simplest way* to handle the code segment is to have each instruction take the same space, even if the opcode doesn't actually use a param. So in our case, we treat an instruction in memory as a simple struct of opcode and param that is always the same size:
 
     struct qvmop_t {
         int op;
