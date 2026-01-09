@@ -85,7 +85,7 @@ Now with that out of the way, you can load the code segment into memory by loopi
 ### Copy data segment into memory
 The data segment is copied directly from the file's data segment into memory, for a total length of header->datalen + header->litlen (the bss segment is not actually in the file since it is all uninitialized anyway).
 
-The stack segment (the final memory segment) stays empty for now.
+The argstack and op stack segments (the final 2 segments) stay empty for now.
 
 ## Executing the QVM
 Before we begin, we should go over once again how it is laid out in memory:
@@ -96,9 +96,10 @@ Before we begin, we should go over once again how it is laid out in memory:
 | Data (initialized) | header->datalen | All initialized global/static variables |
 | Data (literal) | header->litlen | All string literals from source |
 | Data (bss) | header->bsslen | All uninitialized global/static variables |
-| Stack segment | stacksize (1MB default) |
+| Argstack segment | stacksize / 2 (512KiB default) |
+| Op stack segment | stacksize / 2 (512KiB default) |
 
-The stack segment itself is really in two parts: the argument stack, and the operation stack. The argument stack is used for passing arguments to functions, as well as storing function-local variables. The operation stack is used for all math, comparison, branching, etc. operations. Both of these stacks are simply ints, and as such a single push/pop will be a 4 byte change.
+The argument stack is used for passing arguments to functions, as well as storing function-local variables. The operation stack is used for all math, comparison, branching, loading, storing, etc. operations. The argstack is modified in bytes but accessed generally as ints, while the op stack is entirely managed as ints (a single push/pop will be a 4 byte change).
 
 The argument stack is managed primarily by OP_ENTER and OP_LEAVE, the first and last instructions inside a function. OP_ENTER will grow the argument stack by its *param* and store the current instruction pointer on the top. OP_LEAVE will pull the return instruction pointer from the top and shrink the argument stack by the same amount (also stored in its *param*). The new argument stack space from OP_ENTER will be enough to store the function's local variables, the max amount of arguments needed when calling other functions, and 2 additional values (one of which is where the return instruction pointer is stored).
 
@@ -107,10 +108,10 @@ Execution begins at the start of the code segment, which should be vmMain's OP_E
 
 Once vmMain's OP_LEAVE is executed, the sentinel instruction pointer is loaded, and the interpreter knows to end execution.
 
-QMM adds some safety checks when executing code, including making sure the code pointer is within the code segment, and making sure any data read/write is within the data segment or stack segment. It also makes sure the stacks don't grow into each other or outside of the stack segment.
+QMM adds some safety checks when executing code, including making sure the code pointer is within the code segment, and making sure any data read/write is within the data segment or stack segments. It also makes sure the stacks don't grow outside of their respective segments.
 
 Note: The data segment check unfortunately has to be disabled in Soldier of Fortune II, as that engine provides syscalls that return pointers to the engine's memory.
 
-You can view src/qvm.cpp to see how QMM implements the QVM, and it is fairly heavily-commented. The file is loaded into memory in `qvm_load`, and the execution is in `qvm_exec`. If you have any questions, please feel free to reach out via email or open a [Discussion](https://github.com/thecybermind/qmm2/discussions).
+You can view [`src/qvm.c`](../../blob/main/src/qvm.c) and [`include/qvm.h`](../../blob/main/include/qvm.h) to see how QMM implements the QVM, and it is fairly heavily-commented. The file is loaded into memory in `qvm_load`, and the execution is in `qvm_exec`. If you have any questions, please feel free to reach out via email or open a [Discussion](https://github.com/thecybermind/qmm2/discussions).
 
 
