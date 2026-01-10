@@ -96,22 +96,19 @@ Before we begin, we should go over once again how it is laid out in memory:
 | Data (initialized) | header->datalen | All initialized global/static variables |
 | Data (literal) | header->litlen | All string literals from source |
 | Data (bss) | header->bsslen | All uninitialized global/static variables |
-| Argstack segment | stacksize / 2 (512KiB default) |
-| Op stack segment | stacksize / 2 (512KiB default) |
+| Program stack segment | stacksize (1MiB default, 16MiB max) |
 
-The argument stack is used for passing arguments to functions, as well as storing function-local variables. The operation stack is used for all math, comparison, branching, loading, storing, etc. operations. The argstack is modified in bytes but accessed generally as ints, while the op stack is entirely managed as ints (a single push/pop will be a 4 byte change).
+The program stack is used for passing arguments to functions, as well as storing function-local variables. It is grown/shrunk in bytes but accessed generally as ints. It is managed primarily by OP_ENTER and OP_LEAVE, the first and last instructions inside a function. OP_ENTER will grow the argument stack by its *param* (in bytes) and store the current instruction pointer on the top. OP_LEAVE will pull the return instruction pointer from the top and shrink the argument stack by the same amount (also stored in its *param*). The new argument stack space from OP_ENTER will be enough to store the function's local variables, the max amount of arguments needed when calling other functions, and 2 additional scratch values (one of which is where the return instruction pointer is stored).
 
-The argument stack is managed primarily by OP_ENTER and OP_LEAVE, the first and last instructions inside a function. OP_ENTER will grow the argument stack by its *param* and store the current instruction pointer on the top. OP_LEAVE will pull the return instruction pointer from the top and shrink the argument stack by the same amount (also stored in its *param*). The new argument stack space from OP_ENTER will be enough to store the function's local variables, the max amount of arguments needed when calling other functions, and 2 additional values (one of which is where the return instruction pointer is stored).
-
-Before execution begins, the argument stack is grown and the vmMain arguments are placed on the stack, along with a sentinel return instruction offset.
+Before execution begins, the program stack is grown and the vmMain arguments are placed on the stack, along with a sentinel return instruction offset.
 Execution begins at the start of the code segment, which should be vmMain's OP_ENTER if compiled correctly. When the mod needs to call the engine's syscall, a negative instruction offset is loaded onto the stack with OP_CONST and then followed by OP_CALL. OP_CALL handles negative instruction pointers specially, and knows to call syscall. Otherwise, they jump to the given instruction offset.
 
 Once vmMain's OP_LEAVE is executed, the sentinel instruction pointer is loaded, and the interpreter knows to end execution.
 
-QMM adds some safety checks when executing code, including making sure the code pointer is within the code segment, and making sure any data read/write is within the data segment or stack segments. It also makes sure the stacks don't grow outside of their respective segments.
+There also exists, during VM execution, an op stack. This is a separate smaller stack (not in VM memory) that is used by most opcodes for doing normal operations like math, comparison (for branching), storing/loading from memory, etc. This is used for temporaries and operands in a manner like registers would be in a traditional system.
+
+QMM adds some safety checks when executing code, including making sure the code pointer is within the code segment, and making sure any data read/write is within the data segment or program stack segments. It also makes sure either stack doesn't grow outside of its proper space.
 
 Note: The data segment check unfortunately has to be disabled in Soldier of Fortune II, as that engine provides syscalls that return pointers to the engine's memory.
 
 You can view [`src/qvm.c`](../../blob/main/src/qvm.c) and [`include/qvm.h`](../../blob/main/include/qvm.h) to see how QMM implements the QVM, and it is fairly heavily-commented. The file is loaded into memory in `qvm_load`, and the execution is in `qvm_exec`. If you have any questions, please feel free to reach out via email or open a [Discussion](https://github.com/thecybermind/qmm2/discussions).
-
-
