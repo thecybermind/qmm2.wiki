@@ -41,3 +41,6 @@
 | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Call of Duty (SP) | CODSP | vmMain | no | gamex86.dll |
 | Call of Duty: United Offensive (SP) | CODUOSP | vmMain | no | same API as CoD? uo_gamex86.dll |
+
+## Add game support
+* [Adding game support](https://github.com/thecybermind/qmm2/wiki/Adding-game-support)
