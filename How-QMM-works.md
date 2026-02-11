@@ -117,6 +117,7 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 | Quake 2 | QUAKE2 | gamex86.dll | gamei386.so | "q2", "quake2" |
 | Quake 2: Remastered | Q2R | game_x64.dll | | "quake2ex" |
 | SiN | SIN | gamex86.dll | gamei386.so | "sin" |
+| Soldier of Fortune 2 (Singleplayer) | SOF2SP | gamex86.dll | | "sof2" |
 | Star Trek: Elite Force II | STEF2 | gamex86.dll | gamei386.so | "ef" |
 | Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | efgamex86.dll | efgamei386.so | "stvoy" |
 
