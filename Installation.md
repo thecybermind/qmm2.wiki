@@ -19,6 +19,7 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | Return to Castle Wolfenstein (Singleplayer) | qagamex86.dll | qagamei386.so | |
 | SiN | gamex86.dll | gamei386.so | |
 | Soldier of Fortune II: Double Helix (MP) | sof2mp_gamex86.dll | sof2mp_gamei386.so | vm/sof2mp_game.qvm |
+| Soldier of Fortune II: Double Helix (SP) | gamex86.dll | | |
 | Star Trek Voyager: Elite Force (Holomatch) | qagamex86.dll | qagamei386.so | vm/qagame.qvm |
 | Star Trek Voyager: Elite Force (Singleplayer) | efgamex86.dll | efgamei386.so | |
 | Star Trek: Elite Force II | gamex86.dll | gamei386.so | |
@@ -63,6 +64,7 @@ The QMM config contains several options:
     - RTCWSP = Return to Castle Wolfenstein (Singleplayer)
     - SIN = SiN
     - SOF2MP = Soldier of Fortune II: Double Helix (Multiplayer)
+    - SOF2SP = Soldier of Fortune II: Double Helix (Singleplayer)
     - STEF2 = Star Trek: Elite Force II
     - STVOYHM = Star Trek Voyager: Elite Force (Holomatch)
     - STVOYSP = Star Trek Voyager: Elite Force (Singleplayer)
