@@ -371,7 +371,7 @@ C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *before* the mod's `vmMain` is called.
 
-You should game-specific initialization in a `if (cmd == GAME_INIT) {` block by calling into the engine with `g_syscall`, like:
+You should do game-specific initialization in a `if (cmd == GAME_INIT) {` block to print a version message, register cvars, etc:
 
 ```C
 C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
