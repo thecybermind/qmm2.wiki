@@ -140,31 +140,55 @@ Here is what each of them does:
 
 * `pfnWriteQMMLog` / `QMM_WRITEQMMLOG`  
 Write to the QMM logfile with the given string and log level, which is a value of these, in order of increasing importance: `QMMLOG_TRACE`, `QMMLOG_DEBUG`, `QMMLOG_INFO`, `QMMLOG_NOTICE`, `QMMLOG_WARNING`, `QMMLOG_ERROR`, or `QMMLOG_FATAL`.
+
 * `pfnVarArgs` / `QMM_VARARGS`  
-Takes arguments in sprintf style using an internal rotating buffer that it returns.<br><br>The rotating buffer means you likely won't need to store the return value in your own buffer if you need to make several strings, or even nest them.<br><br>Note at the time of writing, this uses 16 buffers, and that is across all plugins, so still be mindful.
+Takes arguments in sprintf style using an internal rotating buffer that it returns.
+
+    The rotating buffer means you likely won't need to store the return value in your own buffer if you need to make several strings, or even nest them.
+
+    Note at the time of writing, this uses 16 buffers, and that is across all plugins, so still be mindful.
+
 * `pfnIsQVM` / `QMM_ISQVM`  
 Returns `1` if the mod is a QVM file, or `0` otherwise.
+
 * `pfnEngMsgName` / `QMM_ENGMSGNAME`  
 Returns a string of the name of the given syscall `cmd` value.
+
 * `pfnModMsgName` / `QMM_MODMSGNAME`  
 Returns a string of the name of the given vmMain `cmd` value.
+
 * `pfnGetIntCvar` / `QMM_GETINTCVAR`  
 Returns the integer value of the given cvar.
+
 * `pfnGetStrCvar` / `QMM_GETSTRCVAR`  
 Returns the string value of the given cvar. Similar to `QMM_VARARGS`, this uses an internal rotating buffer for the return value.
+
 * `pfnGetGameEngine` / `QMM_GETGAMEENGINE`  
 Returns the QMM short-code for the game engine that QMM and the plugin are loaded in.
+
 * `pfnArgv` / `QMM_ARGV`  
-Gets an argument to a server or client command from the engine.<br><br>Similar to calling `g_syscall(G_ARGV, argn, buf, buflen)` in some engines, except it also handles engine types that return the value directly by copying that return value into the given buffer, similar to:
+Gets an argument to a server or client command from the engine.
+
+    Similar to calling `g_syscall(G_ARGV, argn, buf, buflen)` in some engines, except it also handles engine types that return the value directly by copying that return value into the given buffer, similar to:
     ```C
     char arg0[MAX_STRING_CHARS];
     strncpy(arg0, (const char*)g_syscall(G_ARGV, 0), sizeof(arg0));
     arg0[sizeof(arg0) - 1] = '\0';
     ```
+
 * `pfnInfoValueForKey` / `QMM_INFOVALUEFORKEY`  
-Functions the same as the `Info_ValueForKey` function in most games' SDKs.<br><br>Userinfo and serverinfo strings are in the form "\key\value\key2\value2\" and this will parse one to find the value for the given key.<br><br>Similar to `QMM_VARARGS`, this uses an internal rotating buffer for the return value.
+Functions the same as the `Info_ValueForKey` function in most games' SDKs.
+
+    Userinfo and serverinfo strings are in the form "\key\value\key2\value2\" and this will parse one to find the value for the given key.
+
+    Similar to `QMM_VARARGS`, this uses an internal rotating buffer for the return value.
+
 * `pfnConfigGetStr` / `QMM_CFG_GETSTR`  
-Gets a given string value from the QMM config file.<br><br>Similar to `QMM_VARARGS`, this uses an internal rotating buffer for the return value.<br><br>You can get nested values using `/` as a separator; assuming the following qmm2.json file, you would get `"value1"` from the key `"myplugin/key1"`:
+Gets a given string value from the QMM config file.
+
+    Similar to `QMM_VARARGS`, this uses an internal rotating buffer for the return value.
+
+    You can get nested values using `/` as a separator; assuming the following qmm2.json file, you would get `"value1"` from the key `"myplugin/key1"`:
     ```json
     {
         "myplugin": {
@@ -172,12 +196,23 @@ Gets a given string value from the QMM config file.<br><br>Similar to `QMM_VARAR
         }
     }
     ```
+
 * `pfnConfigGetInt` / `QMM_CFG_GETINT`  
-Gets a given int value from the QMM config file.<br><br>You can get nested values using `/` as a separator.
+Gets a given int value from the QMM config file.
+
+    You can get nested values using `/` as a separator.
+
 * `pfnConfigGetBool` / `QMM_CFG_GETBOOL`  
-Gets a given bool value (returned as an `int`) from the QMM config file.<br><br>You can get nested values using `/` as a separator.
+Gets a given bool value (returned as an `int`) from the QMM config file.
+
+    You can get nested values using `/` as a separator.
+
 * `pfnConfigGetArrayStr` / `QMM_CFG_GETARRAYSTR`  
-Gets a given string array value from the QMM config file.<br><br>You can get nested values using `/` as a separator.<br><br>The return value is an array of `const char*`, with a NULL one to terminate the list; assuming the following qmm2.json file, you would get `{ "str1", "str2", NULL }` from the key `"myplugin/key1"`:
+Gets a given string array value from the QMM config file.
+
+    You can get nested values using `/` as a separator.
+
+    The return value is an array of `const char*`, with a NULL one to terminate the list; assuming the following qmm2.json file, you would get `{ "str1", "str2", NULL }` from the key `"myplugin/key1"`:
     ```json
     {
         "myplugin": {
@@ -188,8 +223,13 @@ Gets a given string array value from the QMM config file.<br><br>You can get nes
         }
     }
     ```
+
 * `pfnConfigGetArrayInt` / `QMM_CFG_GETARRAYINT`  
-Gets a given integer array value from the QMM config file.<br><br>You can get nested values using `/` as a separator.<br><br>The return value is an array of `int`, with the first index containing the amount of remaining indexes; assuming the following qmm2.json file, you would get `{ 4, 1, 2, 3, 4 }` from the key `"myplugin/key1"`:
+Gets a given integer array value from the QMM config file.
+
+    You can get nested values using `/` as a separator.
+
+    The return value is an array of `int`, with the first index containing the amount of remaining indexes; assuming the following qmm2.json file, you would get `{ 4, 1, 2, 3, 4 }` from the key `"myplugin/key1"`:
     ```json
     {
         "myplugin": {
@@ -197,6 +237,7 @@ Gets a given integer array value from the QMM config file.<br><br>You can get ne
         }
     }
     ```
+
 * `pfnGetConfigString` / `QMM_GETCONFIGSTRING`  
 Gets a given configstring from the engine.<br><br>Similar to calling `g_syscall(G_GET_CONFIGSTRING, index, buf, buflen)` in some engines, except it also handles engine types that return the value directly by copying that return value into the given buffer, similar to:
     ```C
@@ -204,10 +245,26 @@ Gets a given configstring from the engine.<br><br>Similar to calling `g_syscall(
     strncpy(configstring0, (const char*)g_syscall(G_GET_CONFIGSTRING, 0), sizeof(configstring0));
     configstring0[sizeof(configstring0) - 1] = '\0';
     ```
-* `pfnPluginBroadcast` / `QMM_PLUGIN_BROADCAST`  
-Send given message and data to all other plugins' `QMM_PluginMessage` function.<br><br>Note the `message`, `buf`, and `buflen` arguments are sent verbatim to all plugins. QMM does not marshal or store any of the data.
-* `pfnPluginSend` / `QMM_PLUGIN_SEND`  
-Send given message and data to the `QMM_PluginMessage` function of the plugin identified with `to_plid`.<br><br>Note the `message`, `buf`, and `buflen` arguments are sent verbatim to the other plugin. QMM does not marshal or store any of the data.
+
+* <a name="pfnPluginBroadcast">`pfnPluginBroadcast` / `QMM_PLUGIN_BROADCAST`</a>  
+Send given message and data to all other plugins' `QMM_PluginMessage` function.
+
+    Note the `message`, `buf`, and `buflen` arguments are sent verbatim to all plugins. QMM does not marshal or store any of the data.
+
+* <a name="pfnPluginSend">`pfnPluginSend` / `QMM_PLUGIN_SEND`</a>  
+Send given message and data to the `QMM_PluginMessage` function of the plugin identified with `to_plid`.
+
+    Note the `message`, `buf`, and `buflen` arguments are sent verbatim to the other plugin. QMM does not marshal or store any of the data.
+
+* <a name="pfnQVMRegisterFunc">`pfnQVMRegisterFunc` / `QMM_QVM_REGISTER_FUNC`</a>  
+Returns a new function ID for a QVM function hook. Returns 0 if the mod is not a QVM.
+
+If this function ID is assigned to a QVM function pointer (e.g. `ent->die = (decltype(ent->die))funcid;`), then [`QMM_QVMHandler`](#QMM_QVMHandler) will be called with this ID as the `func` argument when that function (e.g. `ent->die`) is called.
+
+* <a name="pfnQVMExecFunc">`pfnQVMExecFunc` / `QMM_QVM_EXEC_FUNC`</a>  
+Executes a QVM function based on ID.
+
+If you obtain a QVM function pointer (e.g. `int old_die = (int)ent->die;`), then you can pass `old_die` to `QMM_QVM_EXEC_FUCN` to run it. This allows you to still call the original function of a QVM function hook.
 
 ### pluginvars_t
 Each plugin receives a struct filled with variables that plugins may use. This type is defined as:
@@ -252,12 +309,12 @@ This value holds the base address of a QVM's data segment. Pointers in a QVM are
 
     Note that these 2 macros work even if the mod is not a QVM, so you don't need to do any additional checks. Also note that unless you set "verifydata" to false in the qmm2.json config file, using `SETPTR` to store pointers that did not originate from the QVM will likely result in a run-time error upon access.
 
-* `preturn` / `QMM_VAR_RETURN(cast)`  
+* <a name="preturn">`preturn` / `QMM_VAR_RETURN(cast)`</a>  
 This pointer points to an `intptr_t` that holds the current value that will be returned from the current hooked call. The macro will dereference the pointer and cast to the given type.
 
     This value is rather situational, as a plugin later in the list, or even the mod/engine call itself, could modify this. It can be useful in a `_Post` callback (e.g. `QMM_syscall_Post`) to see what the original engine/mod call returned, in case you care about that rather than what a plugin might have set.
 
-* `porigreturn` / `QMM_VAR_ORIGRETURN(cast)`  
+* <a name="porigreturn">`porigreturn` / `QMM_VAR_ORIGRETURN(cast)`</a>  
 This pointer points to an `intptr_t` that holds the actual return value from the engine/mod call this hook is for. The macro will dereference the pointer and cast to the given type. 
 
     This is available only in `_Post` callbacks (e.g. `QMM_vmMain_Post`). For example, a plugin could check the return value for `GAME_CLIENT_CONNECT` in `QMM_vmMain_Post` to see if the player was kicked or allowed to connect by the mod:
@@ -274,7 +331,7 @@ This pointer points to an `intptr_t` that holds the actual return value from the
         }
     }
     ```
-* `phighresult` / `QMM_VAR_HIGH_RES()`  
+* <a name="phighresult">`phighresult` / `QMM_VAR_HIGH_RES()`</a>  
 This pointer points to a `pluginres_t` that holds the highest QMM result flag that has been set so far. A plugin can use this, for example, to see if another plugin has already set `QMM_SUPERCEDE` to know that the engine/mod will not actually be called.
 
 ## Other Macros
@@ -325,7 +382,7 @@ C_DLLEXPORT intptr_t QMM_syscall_Post(intptr_t cmd, intptr_t* args);
 They may optionally export the following functions if they desire the functionality:
 ```C
 C_DLLEXPORT void QMM_PluginMessage(plid_t from_plid, const char* message, void* buf, intptr_t buflen, int is_broadcast);
-C_DLLEXPORT int QMM_QVMHandler(uint8_t* membase, int func, int* args);
+C_DLLEXPORT int QMM_QVMHandler(int func, int* args);
 ```
 
 ### `QMM_Query`  
@@ -388,7 +445,7 @@ C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
 
 Note that in `GAME_INIT`, the mod has been loaded into memory but it hasn't run its own initialization code yet, so it is best not to call into the mod with `g_vmMain`.
 
-From here, you can get information about the current running return value with the ['QMM_VAR_RETURN, and QMM_VAR_HIGH_RES'](#pluginvars_t) macros.
+From here, you can get information about the current running return value with the [`QMM_VAR_RETURN`](#preturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
 
 ### QMM_vmMain_Post
 ```C
@@ -396,7 +453,7 @@ C_DLLEXPORT intptr_t QMM_vmMain_Post(intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *after* the mod's `vmMain` is called.
 
-From here, you can get information about the mod's `vmMain` return value with the [`QMM_VAR_RETURN`, `QMM_VAR_ORIG_RETURN`, and `QMM_VAR_HIGH_RES`](#pluginvars_t) macros.
+From here, you can get information about the mod's `vmMain` return value with the [`QMM_VAR_RETURN`](#preturn), [`QMM_VAR_ORIGRETURN`](#porigreturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
 
 Note that in `GAME_SHUTDOWN`, the mod's `vmMain(GAME_SHUTDOWN)` has been called already, but the mod has not yet been unloaded from memory, so it is best not to call into the mod with `g_vmMain`.
 
@@ -406,7 +463,7 @@ C_DLLEXPORT intptr_t QMM_syscall(intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *before* the engine's `syscall` is called.
 
-From here, you can get information about the current running return value with the ['QMM_VAR_RETURN, and QMM_VAR_HIGH_RES'](#pluginvars_t) macros.
+From here, you can get information about the current running return value with the [`QMM_VAR_RETURN`](#preturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
 
 A common sight in this function is a check for `cmd == G_LOCATE_GAME_DATA`. This is the engine function games call to tell the engine where the game entity data is located. This is generally how a plugin will access this information in the future:
 
@@ -480,4 +537,66 @@ C_DLLEXPORT intptr_t QMM_syscall_Post(intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *after* the engine's `syscall` is called.
 
-From here, you can get information about the engine's `syscall` return value with the ['QMM_VAR_RETURN, and QMM_VAR_ORIGRETURN, QMM_VAR_HIGH_RES'](#pluginvars_t) macros.
+From here, you can get information about the engine's `syscall` return value with the [`QMM_VAR_RETURN`](#preturn), [`QMM_VAR_ORIGRETURN`](#porigreturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
+
+### QMM_PluginMessage
+```C
+C_DLLEXPORT void QMM_PluginMessage(plid_t from_plid, const char* message, void* buf, intptr_t buflen, int is_broadcast);
+```
+This function receives messages from other plugins using the [`QMM_PLUGIN_BROADCAST`](#pfnPluginBroadcast) and [`QMM_PLUGIN_SEND`](#pfnPluginSend) functions. `from_plid` is the `plid_t` of the calling plugin. You can use this if sending a message back using [`QMM_PLUGIN_SEND`](#pfnPluginSend).
+
+### QMM_QVMHandler
+```C
+C_DLLEXPORT int QMM_QVMHandler(int func, int* args);
+```
+This function receives callbacks for registered QVM funcs. `func` is the function ID that was previously registered with [`QMM_QVM_REGISTER_FUNC`](#pfnQVMRegisterFunc).
+
+This example installs a new function hook into each player's `ent->die` pointer, so that this plugin's `new_die` is called instead. In `new_die`, the original `die` function is called. This checks `QMM_ISQVM` before setting or calling the pointers to determine the method.
+
+```C
+// function pointer for old ent->die function
+void (*old_die)(gentity_t*, gentity_t*, gentity_t*, int, int) = nullptr;
+
+// new hook function
+void new_die_real(gentity_t* self, gentity_t* inflictor, gentity_t* attacker, int damage, int mod) {
+    /* do something when 'self' player dies */
+
+    if (QMM_ISQVM(PLID)) {
+        int args[5] = { SETPTR(self, int), SETPTR(inflictor, int), SETPTR(attacker, int), damage, mod };
+        QMM_QVM_EXEC_FUNC(PLID, (int)old_die, 5, args);
+    }
+    else
+        old_die(self, inflictor, attacker, damage, mod);
+}
+
+// function pointer for new ent->die function (default to new_die_real)
+void (*new_die)(gentity_t*, gentity_t*, gentity_t*, int, int) = new_die_real;
+
+C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
+    if (cmd == GAME_INIT) {
+        // if QVM, register QVM func ID for new_die
+        if (QMM_ISQVM(PLID))
+            new_die = (decltype(new_die))QMM_QVM_REGISTER_FUNC(PLID);
+    }
+    else if (cmd == GAME_CLIENT_THINK) {
+        gentity_t* ent = ENT_FROM_NUM(args[0]);
+        if (!ent)
+            QMM_RET_IGNORED(0);
+        gclient_t* client = GETPTR(ent->client, gclient_t*);
+        // player just spawned, replace die function
+        if (client && (client->ps.pm_flags & PMF_RESPAWNED) == PMF_RESPAWNED) {
+            if (!old_die)
+                old_die = ent->die;
+            ent->die = new_die;
+        }
+    }
+    QMM_RET_IGNORED(0);
+}
+
+C_DLLEXPORT int QMM_QVMHandler(int func, int* args) {
+    if (func == (int)new_die) {
+        new_die_real(GETPTR(args[0], gentity_t*), GETPTR(args[1], gentity_t*), GETPTR(args[2], gentity_t*), args[3], args[4]);
+    }
+    return 0;
+}
+```
