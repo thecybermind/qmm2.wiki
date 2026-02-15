@@ -304,6 +304,10 @@ This macro stores all the values passed to `QMM_Attach`:
             g_pluginfuncs = pluginfuncs; \
             g_pluginvars = pluginvars; \
         } while(0)
+
+C_DLLEXPORT int QMM_Attach(eng_syscall_t engfunc, mod_vmMain_t modfunc, pluginres_t* presult, pluginfuncs_t* pluginfuncs, pluginvars_t* pluginvars) {
+	QMM_SAVE_VARS();
+}
 ```
 It assumes the global variables to store the values in are named `g_syscall`, `g_vmMain`, `g_result`, `g_pluginfuncs`, and `g_pluginvars`.
 
@@ -326,17 +330,29 @@ C_DLLEXPORT void QMM_PluginMessage(plid_t from_plid, const char* message, void* 
 C_DLLEXPORT int QMM_QVMHandler(uint8_t* membase, int func, int* args);
 ```
 
-* `QMM_Query`  
-This is the first function called in a QMM plugin. It is only to provide the plugin information to QMM, especially the plugin interface version (PIFV) variables which it immediately checks for compatibility. This should pretty much only call the `QMM_GIVE_PINFO()` macro and nothing else.
+### `QMM_Query`  
+This is the first function called in a QMM plugin. It is only to provide the plugin information to QMM, especially the plugin interface version (PIFV) variables which it immediately checks for compatibility. This should pretty much only call the [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro and nothing else.
 
-* `QMM_Attach`  
+### `QMM_Attach`  
 This is the next function called. It passes all the needed pointers to the plugin:
 
-    * `engfunc`  
-    This is the function pointer used to call into the engine with a given `G_` value and optional arguments.
+* `engfunc`  
+This is the function pointer used to call into the engine with a given `G_` value and optional arguments.
 
-    * `modfunc`  
-    This is the function pointer used to call into the mod with a given `GAME_` value and optional arguments.
+* `modfunc`  
+This is the function pointer used to call into the mod with a given `GAME_` value and optional arguments.
 
-    * `presult`
-    This is the `pluginres_t` pointer used to save the QMM plugin result flag. See [pluginres_t](#pluginres_t) for more information. 
+* `presult`  
+This is the `pluginres_t` pointer used to save the QMM plugin result flag. See [pluginres_t](#pluginres_t) for more information. 
+
+* `pluginfuncs`  
+This is the [`pluginfuncs_t`](#pluginfuncs_t) pointer that contains all the plugin helper functions.
+
+* `pluginvars`  
+This is the [`pluginvars_t`](#pluginvars_t) pointer that contains all the plugin variables.
+
+`QMM_Attach` should at least call the [`QMM_SAVE_VARS()`](#qmm_save_vars) macro. You can also do any initialization here that does not depend on the mod being loaded, like loading other libraries, or initializing a system resource.
+
+### QMM_Detach
+Provided `QMM_Attach` was called, this is the last function called in a QMM plugin. It is provided to give a plugin a chance to perform any cleanup for resources that it may have initialized in `QMM_Attach`. This is typically empty (but must be provided).
+
