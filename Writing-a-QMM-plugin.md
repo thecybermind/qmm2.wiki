@@ -126,7 +126,7 @@ typedef struct pluginfuncs_s {
     // get an array-of-ints config entry (array starts with remaining length)
     int* (*pfnConfigGetArrayInt)(plid_t plid, const char* key);
     // call G_GET_CONFIGSTRING, but can handle both engine styles
-    void (*pfnGetConfigString)(plid_t plid, intptr_t argn, char* buf, intptr_t buflen);
+    void (*pfnGetConfigString)(plid_t plid, intptr_t index, char* buf, intptr_t buflen);
     // broadcast a message to plugins' QMM_PluginMessage functions
     int (*pfnPluginBroadcast)(plid_t plid, const char* message, void* buf, intptr_t buflen);
     // send a message to a specific plugin's QMM_PluginMessage function
@@ -146,13 +146,13 @@ Here is what each of them does:
 
 * <a name="pfnWriteQMMLog"></a>`pfnWriteQMMLog` / `QMM_WRITEQMMLOG`  
     ```C
-    void QMM_WRITEQMMLOG(plid_t plid, const char* text, int severity);
+    void QMM_WRITEQMMLOG(const char* text, int severity);
     ```
     Write to the QMM logfile with the given string and log level, which is a value of these, in order of increasing importance: `QMMLOG_TRACE`, `QMMLOG_DEBUG`, `QMMLOG_INFO`, `QMMLOG_NOTICE`, `QMMLOG_WARNING`, `QMMLOG_ERROR`, or `QMMLOG_FATAL`.
 
 * `pfnVarArgs` / `QMM_VARARGS`  
     ```C
-    char* QMM_VARARGS(plid_t plid, const char* format, ...);
+    char* QMM_VARARGS(const char* format, ...);
     ```
     Takes arguments in sprintf style using an internal rotating buffer that it returns.
 
@@ -168,25 +168,25 @@ Here is what each of them does:
 
 * `pfnEngMsgName` / `QMM_ENGMSGNAME`  
     ```C
-    const char* QMM_ENGMSGNAME(plid_t plid, intptr_t msg);
+    const char* QMM_ENGMSGNAME(intptr_t msg);
     ```
     Returns a string of the name of the given syscall `cmd` value.
 
 * `pfnModMsgName` / `QMM_MODMSGNAME`  
     ```C
-    const char* QMM_MODMSGNAME(plid_t plid, intptr_t msg);
+    const char* QMM_MODMSGNAME(intptr_t msg);
     ```
     Returns a string of the name of the given vmMain `cmd` value.
 
 * `pfnGetIntCvar` / `QMM_GETINTCVAR`  
     ```C
-    intptr_t QMM_GETINTCVAR(plid_t plid, const char* cvar);
+    intptr_t QMM_GETINTCVAR(const char* cvar);
     ```
     Returns the integer value of the given cvar.
 
 * `pfnGetStrCvar` / `QMM_GETSTRCVAR`  
     ```C
-    const char* QMM_GETSTRCVAR(plid_t plid, const char* cvar);
+    const char* QMM_GETSTRCVAR(const char* cvar);
     ```
     Returns the string value of the given cvar. Similar to `QMM_VARARGS`, this uses an internal rotating buffer for the return value.
 
@@ -198,7 +198,7 @@ Here is what each of them does:
 
 * `pfnArgv` / `QMM_ARGV`  
     ```C
-    void QMM_ARGV(plid_t plid, intptr_t argn, char* buf, intptr_t buflen);
+    void QMM_ARGV(intptr_t argn, char* buf, intptr_t buflen);
     ```
     Gets an argument to a server or client command from the engine.
 
@@ -211,7 +211,7 @@ Here is what each of them does:
 
 * `pfnInfoValueForKey` / `QMM_INFOVALUEFORKEY`  
     ```C
-    const char* QMM_INFOVALUEFORKEY(plid_t plid, const char* userinfo, const char* key);
+    const char* QMM_INFOVALUEFORKEY(const char* userinfo, const char* key);
     ```
     Functions the same as the `Info_ValueForKey` function in most games' SDKs.
 
@@ -221,7 +221,7 @@ Here is what each of them does:
 
 * `pfnConfigGetStr` / `QMM_CFG_GETSTR`  
     ```C
-    const char* QMM_CFG_GETSTR(plid_t plid, const char* key);
+    const char* QMM_CFG_GETSTR(const char* key);
     ```
     Gets a given string value from the QMM config file.
 
@@ -238,7 +238,7 @@ Here is what each of them does:
 
 * `pfnConfigGetInt` / `QMM_CFG_GETINT`  
     ```C
-    int QMM_CFG_GETINT(plid_t plid, const char* key);
+    int QMM_CFG_GETINT(const char* key);
     ```
     Gets a given int value from the QMM config file.
 
@@ -246,7 +246,7 @@ Here is what each of them does:
 
 * `pfnConfigGetBool` / `QMM_CFG_GETBOOL`  
     ```C
-    int QMM_CFG_GETBOOL(plid_t plid, const char* key);
+    int QMM_CFG_GETBOOL(const char* key);
     ```
     Gets a given bool value (returned as an `int`) from the QMM config file.
 
@@ -254,7 +254,7 @@ Here is what each of them does:
 
 * `pfnConfigGetArrayStr` / `QMM_CFG_GETARRAYSTR`  
     ```C
-    const char** QMM_CFG_GETARRAYSTR(plid_t plid, const char* key);
+    const char** QMM_CFG_GETARRAYSTR(const char* key);
     ```
     Gets a given string array value from the QMM config file.
 
@@ -274,7 +274,7 @@ Here is what each of them does:
 
 * `pfnConfigGetArrayInt` / `QMM_CFG_GETARRAYINT`  
     ```C
-    int* QMM_CFG_GETARRAYINT(plid_t plid, const char* key);
+    int* QMM_CFG_GETARRAYINT(const char* key);
     ```
     Gets a given integer array value from the QMM config file.
 
@@ -291,7 +291,7 @@ Here is what each of them does:
 
 * `pfnGetConfigString` / `QMM_GETCONFIGSTRING`  
     ```C
-    void (*pfnGetConfigString)(plid_t plid, intptr_t argn, char* buf, intptr_t buflen);
+    void (*pfnGetConfigString)(intptr_t argn, char* buf, intptr_t buflen);
     ```
     Gets a given configstring from the engine.
 
@@ -304,7 +304,7 @@ Here is what each of them does:
 
 * <a name="pfnPluginBroadcast"></a>`pfnPluginBroadcast` / `QMM_PLUGIN_BROADCAST`  
     ```C
-    int QMM_PLUGIN_BROADCAST(plid_t plid, const char* message, void* buf, intptr_t buflen);
+    int QMM_PLUGIN_BROADCAST(const char* message, void* buf, intptr_t buflen);
     ```
     Send given message and data to all other plugins' `QMM_PluginMessage` function.
 
@@ -312,7 +312,7 @@ Here is what each of them does:
 
 * <a name="pfnPluginSend"></a>`pfnPluginSend` / `QMM_PLUGIN_SEND`  
     ```C
-    int QMM_PLUGIN_SEND(plid_t plid, plid_t to_plid, const char* message, void* buf, intptr_t buflen);
+    int QMM_PLUGIN_SEND(plid_t to_plid, const char* message, void* buf, intptr_t buflen);
     ```
     Send given message and data to the `QMM_PluginMessage` function of the plugin identified with `to_plid`.
 
@@ -328,7 +328,7 @@ Here is what each of them does:
 
 * <a name="pfnQVMExecFunc"></a>`pfnQVMExecFunc` / `QMM_QVM_EXEC_FUNC`  
     ```C
-    int QMM_QVM_EXEC_FUNC(plid_t plid, int funcid, int argc, int* argv);
+    int QMM_QVM_EXEC_FUNC(int funcid, int argc, int* argv);
     ```
     Executes a QVM function based on ID.
 
