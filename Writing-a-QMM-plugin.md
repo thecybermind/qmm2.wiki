@@ -438,7 +438,7 @@ Assuming you save the variables from `G_LOCATE_GAME_DATA` with the names in the 
 ```
 
 * `ENT_FROM_NUM(index)`  
-This will return the *index*th entity casted to `gentity_t*`:
+This will return the *index*th entity as a `gentity_t*`:
 
     ```C
     C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
@@ -456,7 +456,7 @@ This will return the *index*th entity casted to `gentity_t*`:
 If you have a gentity_t*, this will convert it into the index of the entities array.
 
 * `CLIENT_FROM_NUM(index)`  
-This will return the *index*th client casted to `gclient_t*`:
+This will return the *index*th client as a `gclient_t*`:
 
     ```C
     C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
