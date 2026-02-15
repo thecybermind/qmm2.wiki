@@ -138,7 +138,7 @@ Each of these has an associated macro, assuming the struct pointer is stored in 
 
 Here is what each of them does:
 
-* <a name="pfnWriteQMMLog">`pfnWriteQMMLog` / `QMM_WRITEQMMLOG`</a>  
+* <a name="pfnWriteQMMLog"></a>`pfnWriteQMMLog` / `QMM_WRITEQMMLOG`  
 Write to the QMM logfile with the given string and log level, which is a value of these, in order of increasing importance: `QMMLOG_TRACE`, `QMMLOG_DEBUG`, `QMMLOG_INFO`, `QMMLOG_NOTICE`, `QMMLOG_WARNING`, `QMMLOG_ERROR`, or `QMMLOG_FATAL`.
 
 * `pfnVarArgs` / `QMM_VARARGS`  
@@ -246,22 +246,22 @@ Gets a given configstring from the engine.<br><br>Similar to calling `g_syscall(
     configstring0[sizeof(configstring0) - 1] = '\0';
     ```
 
-* <a name="pfnPluginBroadcast">`pfnPluginBroadcast` / `QMM_PLUGIN_BROADCAST`</a>  
+* <a name="pfnPluginBroadcast"></a>`pfnPluginBroadcast` / `QMM_PLUGIN_BROADCAST`  
 Send given message and data to all other plugins' `QMM_PluginMessage` function.
 
     Note the `message`, `buf`, and `buflen` arguments are sent verbatim to all plugins. QMM does not marshal or store any of the data.
 
-* <a name="pfnPluginSend">`pfnPluginSend` / `QMM_PLUGIN_SEND`</a>  
+* <a name="pfnPluginSend"></a>`pfnPluginSend` / `QMM_PLUGIN_SEND`  
 Send given message and data to the `QMM_PluginMessage` function of the plugin identified with `to_plid`.
 
     Note the `message`, `buf`, and `buflen` arguments are sent verbatim to the other plugin. QMM does not marshal or store any of the data.
 
-* <a name="pfnQVMRegisterFunc">`pfnQVMRegisterFunc` / `QMM_QVM_REGISTER_FUNC`</a>  
+* <a name="pfnQVMRegisterFunc"></a>`pfnQVMRegisterFunc` / `QMM_QVM_REGISTER_FUNC`  
 Returns a new function ID for a QVM function hook. Returns 0 if the mod is not a QVM.
 
 If this function ID is assigned to a QVM function pointer (e.g. `ent->die = (decltype(ent->die))funcid;`), then [`QMM_QVMHandler`](#QMM_QVMHandler) will be called with this ID as the `func` argument when that function (e.g. `ent->die`) is called.
 
-* <a name="pfnQVMExecFunc">`pfnQVMExecFunc` / `QMM_QVM_EXEC_FUNC`</a>  
+* <a name="pfnQVMExecFunc"></a>`pfnQVMExecFunc` / `QMM_QVM_EXEC_FUNC`  
 Executes a QVM function based on ID.
 
 If you obtain a QVM function pointer (e.g. `int old_die = (int)ent->die;`), then you can pass `old_die` to `QMM_QVM_EXEC_FUCN` to run it. This allows you to still call the original function of a QVM function hook.
@@ -309,12 +309,12 @@ This value holds the base address of a QVM's data segment. Pointers in a QVM are
 
     Note that these 2 macros work even if the mod is not a QVM, so you don't need to do any additional checks. Also note that unless you set "verifydata" to false in the qmm2.json config file, using `SETPTR` to store pointers that did not originate from the QVM will likely result in a run-time error upon access.
 
-* <a name="preturn">`preturn` / `QMM_VAR_RETURN(cast)`</a>  
+* <a name="preturn"></a>`preturn` / `QMM_VAR_RETURN(cast)`  
 This pointer points to an `intptr_t` that holds the current value that will be returned from the current hooked call. The macro will dereference the pointer and cast to the given type.
 
     This value is rather situational, as a plugin later in the list, or even the mod/engine call itself, could modify this. It can be useful in a `_Post` callback (e.g. `QMM_syscall_Post`) to see what the original engine/mod call returned, in case you care about that rather than what a plugin might have set.
 
-* <a name="porigreturn">`porigreturn` / `QMM_VAR_ORIGRETURN(cast)`</a>  
+* <a name="porigreturn"></a>`porigreturn` / `QMM_VAR_ORIGRETURN(cast)`  
 This pointer points to an `intptr_t` that holds the actual return value from the engine/mod call this hook is for. The macro will dereference the pointer and cast to the given type. 
 
     This is available only in `_Post` callbacks (e.g. `QMM_vmMain_Post`). For example, a plugin could check the return value for `GAME_CLIENT_CONNECT` in `QMM_vmMain_Post` to see if the player was kicked or allowed to connect by the mod:
@@ -331,7 +331,7 @@ This pointer points to an `intptr_t` that holds the actual return value from the
         }
     }
     ```
-* <a name="phighresult">`phighresult` / `QMM_VAR_HIGH_RES()`</a>  
+* <a name="phighresult"></a>`phighresult` / `QMM_VAR_HIGH_RES()`  
 This pointer points to a `pluginres_t` that holds the highest QMM result flag that has been set so far. A plugin can use this, for example, to see if another plugin has already set `QMM_SUPERCEDE` to know that the engine/mod will not actually be called.
 
 # Other Macros
