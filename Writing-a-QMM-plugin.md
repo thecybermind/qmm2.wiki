@@ -388,7 +388,7 @@ C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
 
 Note that in `GAME_INIT`, the mod has been loaded into memory but it hasn't run its own initialization code yet, so it is best not to call into the mod with `g_vmMain`.
 
-From here, you can get information about the mod's `vmMain` return value with the ['QMM_VAR_RETURN, and QMM_VAR_HIGH_RES'](#pluginvars_t) macros.
+From here, you can get information about the current running return value with the ['QMM_VAR_RETURN, and QMM_VAR_HIGH_RES'](#pluginvars_t) macros.
 
 ### QMM_vmMain_Post
 ```C
@@ -405,6 +405,8 @@ Note that in `GAME_SHUTDOWN`, the mod's `vmMain(GAME_SHUTDOWN)` has been called 
 C_DLLEXPORT intptr_t QMM_syscall(intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *before* the engine's `syscall` is called.
+
+From here, you can get information about the current running return value with the ['QMM_VAR_RETURN, and QMM_VAR_HIGH_RES'](#pluginvars_t) macros.
 
 A common sight in this function is a check for `cmd == G_LOCATE_GAME_DATA`. This is the engine function games call to tell the engine where the game entity data is located. This is generally how a plugin will access this information in the future:
 
@@ -477,3 +479,5 @@ If you have a gclient_t*, this will convert it into the index of the clients arr
 C_DLLEXPORT intptr_t QMM_syscall_Post(intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *after* the engine's `syscall` is called.
+
+From here, you can get information about the engine's `syscall` return value with the ['QMM_VAR_RETURN, and QMM_VAR_ORIGRETURN, QMM_VAR_HIGH_RES'](#pluginvars_t) macros.
