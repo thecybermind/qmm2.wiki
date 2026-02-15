@@ -551,7 +551,7 @@ C_DLLEXPORT int QMM_QVMHandler(int func, int* args);
 ```
 This function receives callbacks for registered QVM funcs. `func` is the function ID that was previously registered with [`QMM_QVM_REGISTER_FUNC`](#pfnQVMRegisterFunc).
 
-This example installs a new function hook into each player's `ent->die` pointer, so that this plugin's `new_die` is called instead. In `new_die`, the original `die` function is called. This checks `QMM_ISQVM` before setting or calling the pointers to determine the method.
+This example installs a new function hook into each player's `ent->die` pointer, so that this plugin's `new_die` is called instead. In `new_die`, the original `die` function is called. `new_die_real` checks `QMM_ISQVM` before calling `old_die` to determine whether to just call it directly or to use [`QMM_QVM_EXEC_FUNC`](#pfnQVMExecFunc).
 
 ```C
 // function pointer for old ent->die function
@@ -574,7 +574,7 @@ void (*new_die)(gentity_t*, gentity_t*, gentity_t*, int, int) = new_die_real;
 
 C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
     if (cmd == GAME_INIT) {
-        // if QVM, register QVM func ID for new_die
+        // if QVM, register QVM func ID for new_die. don't overwrite pointer if not QVM
         if (QMM_ISQVM(PLID))
             new_die = (decltype(new_die))QMM_QVM_REGISTER_FUNC(PLID);
     }
