@@ -5,8 +5,8 @@ Each plugin should include `qmmapi.h` from the QMM source. Since the standard pl
 
 This file provides all the various types, macros, and function signatures that will be useful to making a QMM plugin.
 
-## Types
-### plugininfo_t
+# Types
+## plugininfo_t
 To start with, a plugin needs to create an instance of the `plugininfo_t` struct, which contains information about the plugin. It is defined as such:
 
 ```C++
@@ -41,7 +41,7 @@ plugininfo_t g_plugininfo = {
 };
 ```
 
-### pluginres_t
+## pluginres_t
 Each plugin has the ability to set a "result" flag in each of the main callbacks which allow it to tell QMM how to handle the call.
 
 The enum consists of:
@@ -84,7 +84,7 @@ QMM_RETURN(QMM_OVERRIDE, 1);
 QMM_RET_OVERRIDE(1);
 ```
 
-### pluginfuncs_t
+## pluginfuncs_t
 Each plugin receives a struct filled with helper functions that plugins might find useful. This type is defined as:
 
 ```C
@@ -266,7 +266,7 @@ Executes a QVM function based on ID.
 
 If you obtain a QVM function pointer (e.g. `int old_die = (int)ent->die;`), then you can pass `old_die` to `QMM_QVM_EXEC_FUCN` to run it. This allows you to still call the original function of a QVM function hook.
 
-### pluginvars_t
+## pluginvars_t
 Each plugin receives a struct filled with variables that plugins may use. This type is defined as:
 
 ```C
@@ -334,8 +334,8 @@ This pointer points to an `intptr_t` that holds the actual return value from the
 * <a name="phighresult">`phighresult` / `QMM_VAR_HIGH_RES()`</a>  
 This pointer points to a `pluginres_t` that holds the highest QMM result flag that has been set so far. A plugin can use this, for example, to see if another plugin has already set `QMM_SUPERCEDE` to know that the engine/mod will not actually be called.
 
-## Other Macros
-### QMM_GIVE_PINFO()
+# Other Macros
+## QMM_GIVE_PINFO()
 This macro is to be used inside `QMM_Query` to give QMM the plugin's plugininfo_t struct:
 
 ```C
@@ -348,7 +348,7 @@ C_DLLEXPORT void QMM_Query(plugininfo_t** pinfo) {
 ```
 It assumes the struct is named `g_plugininfo`.
 
-### QMM_SAVE_VARS()
+## QMM_SAVE_VARS()
 This macro stores all the values passed to `QMM_Attach`:
 
 ```C
@@ -366,7 +366,7 @@ C_DLLEXPORT int QMM_Attach(eng_syscall_t engfunc, mod_vmMain_t modfunc, pluginre
 ```
 It assumes the global variables to store the values in are named `g_syscall`, `g_vmMain`, `g_result`, `g_pluginfuncs`, and `g_pluginvars`.
 
-## Functions
+# Functions
 QMM plugins *must* export the following functions:
 
 ```C
@@ -385,13 +385,13 @@ C_DLLEXPORT void QMM_PluginMessage(plid_t from_plid, const char* message, void* 
 C_DLLEXPORT int QMM_QVMHandler(int func, int* args);
 ```
 
-### `QMM_Query`  
+## `QMM_Query`  
 ```C
 C_DLLEXPORT void QMM_Query(plugininfo_t** pinfo);
 ```
 This is the first function called in a QMM plugin. It is only to provide the plugin information to QMM, especially the plugin interface version (PIFV) variables which it immediately checks for compatibility. This should pretty much only call the [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro and nothing else.
 
-### `QMM_Attach`  
+## `QMM_Attach`  
 ```C
 typedef intptr_t (*eng_syscall_t)(intptr_t cmd, ...);
 typedef intptr_t (*mod_vmMain_t)(intptr_t cmd, ...);
@@ -416,17 +416,17 @@ This is the [`pluginvars_t`](#pluginvars_t) pointer that contains all the plugin
 
 `QMM_Attach` should at least call the [`QMM_SAVE_VARS()`](#qmm_save_vars) macro. You can also do any initialization here that does not depend on the mod being loaded, like loading other libraries, or initializing a system resource.
 
-### QMM_Detach
+## QMM_Detach
 ```C
 C_DLLEXPORT int QMM_Detach();
 ```
 Provided `QMM_Attach` was called, this is the last function called in a QMM plugin. It is provided to give a plugin a chance to perform any cleanup for resources that it may have initialized in `QMM_Attach`. This is typically empty (but must be provided).
 
-### QMM_vmMain
+## QMM_vmMain
 ```C
 C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args);
 ```
-This function is called in all plugins *before* the mod's `vmMain` is called.
+This function is called in all plugins *before* the mod's `vmMain` is called. `cmd` is the `GAME_` message for this call and `args` is an array of arguments. The same array is passed to all plugins (including the `QMM_vmMain_Post` callback) and the mod, so you can modify an argument in-place to affect the call-chain.
 
 You should do engine-dependent initialization in a `if (cmd == GAME_INIT) {` block, like print a version message, register cvars, etc:
 
@@ -447,21 +447,21 @@ Note that in `GAME_INIT`, the mod has been loaded into memory but it hasn't run 
 
 From here, you can get information about the current running return value with the [`QMM_VAR_RETURN`](#preturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
 
-### QMM_vmMain_Post
+## QMM_vmMain_Post
 ```C
 C_DLLEXPORT intptr_t QMM_vmMain_Post(intptr_t cmd, intptr_t* args);
 ```
-This function is called in all plugins *after* the mod's `vmMain` is called.
+This function is called in all plugins *after* the mod's `vmMain` is called. `cmd` is the `GAME_` message for this call and `args` is an array of arguments.
 
 From here, you can get information about the mod's `vmMain` return value with the [`QMM_VAR_RETURN`](#preturn), [`QMM_VAR_ORIGRETURN`](#porigreturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
 
 Note that in `GAME_SHUTDOWN`, the mod's `vmMain(GAME_SHUTDOWN)` has been called already, but the mod has not yet been unloaded from memory, so it is best not to call into the mod with `g_vmMain`.
 
-### QMM_syscall
+## QMM_syscall
 ```C
 C_DLLEXPORT intptr_t QMM_syscall(intptr_t cmd, intptr_t* args);
 ```
-This function is called in all plugins *before* the engine's `syscall` is called.
+This function is called in all plugins *before* the engine's `syscall` is called. `cmd` is the `G_` message for this call and `args` is an array of arguments. The same array is passed to all plugins (including the `QMM_syscall_Post` callback) and the engine, so you can modify an argument in-place to affect the call-chain.
 
 From here, you can get information about the current running return value with the [`QMM_VAR_RETURN`](#preturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
 
@@ -531,21 +531,21 @@ This will return the *index*th client as a `gclient_t*`:
 * `NUM_FROM_CLIENT(client)`  
 If you have a gclient_t*, this will convert it into the index of the clients array.
 
-### QMM_syscall_Post
+## QMM_syscall_Post
 ```C
 C_DLLEXPORT intptr_t QMM_syscall_Post(intptr_t cmd, intptr_t* args);
 ```
-This function is called in all plugins *after* the engine's `syscall` is called.
+This function is called in all plugins *after* the engine's `syscall` is called. `cmd` is the `G_` message for this call and `args` is an array of arguments.
 
 From here, you can get information about the engine's `syscall` return value with the [`QMM_VAR_RETURN`](#preturn), [`QMM_VAR_ORIGRETURN`](#porigreturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
 
-### QMM_PluginMessage
+## QMM_PluginMessage
 ```C
 C_DLLEXPORT void QMM_PluginMessage(plid_t from_plid, const char* message, void* buf, intptr_t buflen, int is_broadcast);
 ```
 This function receives messages from other plugins using the [`QMM_PLUGIN_BROADCAST`](#pfnPluginBroadcast) and [`QMM_PLUGIN_SEND`](#pfnPluginSend) functions. `from_plid` is the `plid_t` of the calling plugin. You can use this if sending a message back using [`QMM_PLUGIN_SEND`](#pfnPluginSend).
 
-### QMM_QVMHandler
+## QMM_QVMHandler
 ```C
 C_DLLEXPORT int QMM_QVMHandler(int func, int* args);
 ```
