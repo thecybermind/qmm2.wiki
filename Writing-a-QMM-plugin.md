@@ -409,9 +409,9 @@ Many macros assume the struct pointer is stored in a `pluginvars_t*` named `g_pl
         if (cmd == GAME_CLIENT_CONNECT) {
             const char* kickmsg = QMM_VAR_ORIGRETURN(const char*);
             if (!kickmsg)
-                QMM_WRITEQMMLOG(PLID, "Player %d was allowed to connect\n", args[0]), QMMLOG_INFO);
+                QMM_WRITEQMMLOG("Player %d was allowed to connect\n", args[0]), QMMLOG_INFO);
             else
-                QMM_WRITEQMMLOG(PLID, QMM_VARARGS(PLID, "Player %d was kicked with message: \"%s\"\n", args[0], kickmsg), QMMLOG_INFO);
+                QMM_WRITEQMMLOG(QMM_VARARGS("Player %d was kicked with message: \"%s\"\n", args[0], kickmsg), QMMLOG_INFO);
         }
     }
     ```
@@ -523,7 +523,7 @@ You should do engine-dependent initialization in a `if (cmd == GAME_INIT) {` blo
 C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
     if (cmd == GAME_INIT) {
         // init msg
-        QMM_WRITEQMMLOG(PLID, "MyPlugin v1.0.0 by Kevin Masterson is loaded\n", QMMLOG_INFO);
+        QMM_WRITEQMMLOG("MyPlugin v1.0.0 by Kevin Masterson is loaded\n", QMMLOG_INFO);
         // register cvars
         g_syscall(G_CVAR_REGISTER, nullptr, "myplugin_version", "1.0.0", CVAR_ROM | CVAR_SERVERINFO);
     }
@@ -652,7 +652,7 @@ void new_die_real(gentity_t* self, gentity_t* inflictor, gentity_t* attacker, in
 
     if (QMM_ISQVM(PLID)) {
         int args[5] = { SETPTR(self, int), SETPTR(inflictor, int), SETPTR(attacker, int), damage, mod };
-        QMM_QVM_EXEC_FUNC(PLID, (int)old_die, 5, args);
+        QMM_QVM_EXEC_FUNC((int)old_die, 5, args);
     }
     else
         old_die(self, inflictor, attacker, damage, mod);
