@@ -95,46 +95,28 @@ Each plugin receives a struct filled with helper functions that plugins might fi
 
 ```C
 typedef struct pluginfuncs_s {
-    // write to the QMM log
-    void (*pfnWriteQMMLog)(plid_t plid, const char* text, int severity);
-    // simple vsprintf helper with rotating buffer                                
-    char* (*pfnVarArgs)(plid_t plid, const char* format, ...);
-    // returns 1 if the mod is QVM
-    int (*pfnIsQVM)(plid_t plid);
-    // get the string name of a syscall code
-    const char* (*pfnEngMsgName)(plid_t plid, intptr_t msg);
-    // get the string name of a vmMain code
-    const char* (*pfnModMsgName)(plid_t plid, intptr_t msg);
-    // get the int value of a cvar
-    intptr_t (*pfnGetIntCvar)(plid_t plid, const char* cvar);
-    // get the str value of a cvar
-    const char* (*pfnGetStrCvar)(plid_t plid, const char* cvar);
-    // return the QMM short code for the game engine
-    const char* (*pfnGetGameEngine)(plid_t plid);
-    // call G_ARGV, but can handle both engine styles
-    void (*pfnArgv)(plid_t plid, intptr_t argn, char* buf, intptr_t buflen);
-    // same as SDK's Info_ValueForKey
-    const char* (*pfnInfoValueForKey)(plid_t plid, const char* userinfo, const char* key);
-    // get a string config entry
-    const char* (*pfnConfigGetStr)(plid_t plid, const char* key);
-    // get an int config entry
-    int (*pfnConfigGetInt)(plid_t plid, const char* key);
-    // get a bool config entry
-    int (*pfnConfigGetBool)(plid_t plid, const char* key);
-    // get an array-of-strings config entry (array terminated with a null pointer)
-    const char** (*pfnConfigGetArrayStr)(plid_t plid, const char* key);
-    // get an array-of-ints config entry (array starts with remaining length)
-    int* (*pfnConfigGetArrayInt)(plid_t plid, const char* key);
-    // call G_GET_CONFIGSTRING, but can handle both engine styles
-    void (*pfnGetConfigString)(plid_t plid, intptr_t index, char* buf, intptr_t buflen);
-    // broadcast a message to plugins' QMM_PluginMessage functions
-    int (*pfnPluginBroadcast)(plid_t plid, const char* message, void* buf, intptr_t buflen);
-    // send a message to a specific plugin's QMM_PluginMessage function
-    int (*pfnPluginSend)(plid_t plid, plid_t to_plid, const char* message, void* buf, intptr_t buflen);
-    // register a new QVM function ID to the calling plugin (0 if unsuccessful)
-    int (*pfnQVMRegisterFunc)(plid_t plid);
-    // exec a given QVM function function ID
-    int (*pfnQVMExecFunc)(plid_t plid, int funcid, int argc, int* argv);
+    void (*pfnWriteQMMLog)(plid_t plid, const char* text, int severity);                                    // write to the QMM log
+    char* (*pfnVarArgs)(plid_t plid, const char* format, ...);                                              // simple vsprintf helper with rotating buffer
+    int (*pfnIsQVM)(plid_t plid);                                                                           // returns 1 if the mod is QVM
+    const char* (*pfnEngMsgName)(plid_t plid, intptr_t msg);                                                // get the string name of a syscall code
+    const char* (*pfnModMsgName)(plid_t plid, intptr_t msg);                                                // get the string name of a vmMain code
+    intptr_t (*pfnGetIntCvar)(plid_t plid, const char* cvar);                                               // get the int value of a cvar
+    const char* (*pfnGetStrCvar)(plid_t plid, const char* cvar);                                            // get the str value of a cvar
+    const char* (*pfnGetGameEngine)(plid_t plid);                                                           // return the QMM short code for the game engine
+    void (*pfnArgv)(plid_t plid, intptr_t argn, char* buf, intptr_t buflen);                                // call G_ARGV, but can handle both engine styles
+    const char* (*pfnInfoValueForKey)(plid_t plid, const char* userinfo, const char* key);                  // same as SDK's Info_ValueForKey
+    const char* (*pfnConfigGetStr)(plid_t plid, const char* key);                                           // get a string config entry
+    int (*pfnConfigGetInt)(plid_t plid, const char* key);                                                   // get an int config entry
+    int (*pfnConfigGetBool)(plid_t plid, const char* key);                                                  // get a bool config entry
+    const char** (*pfnConfigGetArrayStr)(plid_t plid, const char* key);                                     // get an array-of-strings config entry (array terminated with a null pointer)
+    int* (*pfnConfigGetArrayInt)(plid_t plid, const char* key);                                             // get an array-of-ints config entry (array starts with remaining length)
+    void (*pfnGetConfigString)(plid_t plid, intptr_t index, char* buf, intptr_t buflen);                    // call G_GET_CONFIGSTRING, but can handle both engine styles
+    int (*pfnPluginBroadcast)(plid_t plid, const char* message, void* buf, intptr_t buflen);                // broadcast a message to plugins' QMM_PluginMessage functions
+    int (*pfnPluginSend)(plid_t plid, plid_t to_plid, const char* message, void* buf, intptr_t buflen);     // send a message to a specific plugin's QMM_PluginMessage function
+    int (*pfnQVMRegisterFunc)(plid_t plid);                                                                 // register a new QVM function ID to the calling plugin (0 if unsuccessful)
+    int (*pfnQVMExecFunc)(plid_t plid, int funcid, int argc, int* argv);                                    // exec a given QVM function function ID
+    const char* (*pfnArgv2)(plid_t plid, intptr_t argn);                                                    // same as pfnArgv except returns value
+    const char* (*pfnGetConfigString2)(plid_t plid, intptr_t index);                                        // same as pfnGetConfigString except returns value
 } pluginfuncs_t;
 ```
 
@@ -196,7 +178,7 @@ Here is what each of them does:
     ```
     Returns the QMM short-code for the game engine that QMM and the plugin are loaded in.
 
-* `pfnArgv` / `QMM_ARGV`  
+* <a name="pfnArgv"></a>`pfnArgv` / `QMM_ARGV`  
     ```C
     void QMM_ARGV(intptr_t argn, char* buf, intptr_t buflen);
     ```
@@ -259,6 +241,8 @@ Here is what each of them does:
     Gets a given string array value from the QMM config file.
 
     You can get nested values using `/` as a separator.
+	
+    Similar to `QMM_VARARGS`, this uses an internal rotating buffer for the return values.
 
     The return value is an array of `const char*`, with a NULL one to terminate the list; assuming the following qmm2.json file, you would get `{ "str1", "str2", NULL }` from the key `"myplugin/key1"`:
     ```json
@@ -280,6 +264,8 @@ Here is what each of them does:
 
     You can get nested values using `/` as a separator.
 
+    Similar to `QMM_VARARGS`, this uses an internal rotating buffer for the return values.
+
     The return value is an array of `int`, with the first index containing the amount of remaining indexes; assuming the following qmm2.json file, you would get `{ 4, 1, 2, 3, 4 }` from the key `"myplugin/key1"`:
     ```json
     {
@@ -289,7 +275,7 @@ Here is what each of them does:
     }
     ```
 
-* `pfnGetConfigString` / `QMM_GETCONFIGSTRING`  
+* <a name="pfnGetConfigString"></a>`pfnGetConfigString` / `QMM_GETCONFIGSTRING`  
     ```C
     void (*pfnGetConfigString)(intptr_t argn, char* buf, intptr_t buflen);
     ```
@@ -333,6 +319,22 @@ Here is what each of them does:
     Executes a QVM function based on ID.
 
     If you obtain a QVM function pointer (e.g. `int old_die = (int)ent->die;`), then you can pass `old_die` to `QMM_QVM_EXEC_FUCN` to run it. This allows you to still call the original function of a QVM function hook.
+
+* `pfnArgv2` / `QMM_ARGV2`  
+    ```C
+    const char* QMM_ARGV2(intptr_t argn);
+    ```
+	This performs the same function as [`QMM_ARGV`](#pfnArgv), except this returns the value instead of placing it in a provided buffer.
+
+    Similar to `QMM_VARARGS`, this uses an internal rotating buffer for the return value.
+
+* `pfnGetConfigString2` / `QMM_GETCONFIGSTRING2`  
+	```C
+	const char* QMM_GETCONFIGSTRING2(intptr_t index);
+    ```
+	This performs the same function as [`QMM_GETCONFIGSTRING`](#pfnGetConfigString), except this returns the value instead of placing it in a provided buffer.
+
+    Similar to `QMM_VARARGS`, this uses an internal rotating buffer for the return value.
 
 ## pluginvars_t
 Each plugin receives a struct filled with variables that plugins may use. This type is defined as:
