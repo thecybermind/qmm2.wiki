@@ -24,7 +24,7 @@ typedef struct plugininfo_s {
 } plugininfo_t;
 ```
 
-The `pifv_major` and `pifv_minor` fields should be set to the corresponding macros `QMM_PIFV_MAJOR` and `QMM_PIFV_MINOR`. The other string fields can be whatever you wish. The `name` and `version` fields are output in the plugin list seen by in-game server command `qmm list`. The `logtag` field is seen in the QMM log file when the plugin uses the QMM-provided logging function.
+The `pifv_major` and `pifv_minor` fields should be set to the corresponding macros `QMM_PIFV_MAJOR` and `QMM_PIFV_MINOR`. The other string fields can be whatever you wish. The `name` and `version` fields are output in the plugin list seen by in-game server command `qmm list`. The `logtag` field is seen in the QMM log file when the plugin uses the [QMM-provided logging function](#pfnWriteQMMLog).
 
 The `QMM_GIVE_PINFO` macro assumes this `plugininfo_t` instance is called `g_plugininfo`, and the stub plugin defines it as such:
 
@@ -138,7 +138,7 @@ Each of these has an associated macro, assuming the struct pointer is stored in 
 
 Here is what each of them does:
 
-* `pfnWriteQMMLog` / `QMM_WRITEQMMLOG`  
+* <a name="pfnWriteQMMLog">`pfnWriteQMMLog` / `QMM_WRITEQMMLOG`</a>  
 Write to the QMM logfile with the given string and log level, which is a value of these, in order of increasing importance: `QMMLOG_TRACE`, `QMMLOG_DEBUG`, `QMMLOG_INFO`, `QMMLOG_NOTICE`, `QMMLOG_WARNING`, `QMMLOG_ERROR`, or `QMMLOG_FATAL`.
 
 * `pfnVarArgs` / `QMM_VARARGS`  
