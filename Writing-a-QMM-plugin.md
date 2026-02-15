@@ -140,7 +140,7 @@ typedef struct pluginfuncs_s {
 
 Each of these takes a `plid_t`, which at this time is simply an opaque type name for `plugininfo_t*`. This is to represent a plugin's unique ID. At the time of writing, it is simply the address of the plugin's plugininfo_t struct. There is a macro `PLID` which is simply defined as `((plid_t)&g_plugininfo)`.
 
-Each of these has an associated macro, assuming the struct pointer is stored in a `pluginfuncs_t*` named `g_pluginfuncs`.
+Each of these has an associated macro, assuming the struct pointer is stored in a `pluginfuncs_t*` named `g_pluginfuncs`. If you use the macro, the `PLID` argument is included automatically, and you only need to provide the rest.
 
 Here is what each of them does:
 
