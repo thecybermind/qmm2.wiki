@@ -238,18 +238,16 @@ Many macros assume the struct pointer is stored in a `pluginvars_t*` named `g_pl
 This value holds the base address of a QVM's data segment. Pointers in a QVM are stored as a relative offset to that, and so must be converted when accessing. QMM handles this automatically for arguments and return values in/out of the QVM, but for any other pointer, such as a `gentity_t*`'s `client` member (i.e. `ent->client`), you must convert it with one of these macros. `GETPTR` will take a QVM pointer and make a real pointer:  
 
     ```C
-    gclient_t* client = GETPTR(ent, gclient_t*);
+    gentity_t* ent = /* get entity */;
+    gclient_t* client = GETPTR(ent->client, gclient_t*);
     ```
 
     `SETPTR` will take a real pointer and make a QVM pointer:
 
     ```C
-    // arbitrary example to set a new classname of "mypluginclass"
-    if (cmd == GAME_CLIENT_CONNECT) {
-        intptr_t clientNum = args[0];
-        gentity_t* ent = ENT_FROM_NUM(clientNum );
-        ent->classname = SETPTR("mypluginclass", char*);
-    }
+    // arbitrary example to set an entity's classname to "mypluginentity"
+    gentity_t* ent = /* get entity */;
+    ent->classname = SETPTR("mypluginentity", char*);
     ```
 
     Note that these 2 macros work even if the mod is not a QVM, so you don't need to do any additional checks. Also note that unless you set "verifydata" to false in the qmm2.json config file, using `SETPTR` to store pointers that did not originate from the QVM will likely result in a run-time error upon access.
@@ -338,6 +336,8 @@ This is the first function called in a QMM plugin. It is only to provide the plu
 
 ### `QMM_Attach`  
 ```C
+typedef intptr_t (*eng_syscall_t)(intptr_t cmd, ...);
+typedef intptr_t (*mod_vmMain_t)(intptr_t cmd, ...);
 C_DLLEXPORT int QMM_Attach(eng_syscall_t engfunc, mod_vmMain_t modfunc, pluginres_t* presult, pluginfuncs_t* pluginfuncs, pluginvars_t* pluginvars);
 ```
 This is the next function called. It passes all the needed pointers to the plugin:
@@ -396,7 +396,7 @@ C_DLLEXPORT intptr_t QMM_vmMain_Post(intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *after* the mod's `vmMain` is called.
 
-From here, you can get information about the mod's `vmMain` return value with the ['QMM_VAR_RETURN, QMM_VAR_ORIG_RETURN, and QMM_VAR_HIGH_RES'](#pluginvars_t) macros.
+From here, you can get information about the mod's `vmMain` return value with the [`QMM_VAR_RETURN`, `QMM_VAR_ORIG_RETURN`, and `QMM_VAR_HIGH_RES`](#pluginvars_t) macros.
 
 Note that in `GAME_SHUTDOWN`, the mod's `vmMain(GAME_SHUTDOWN)` has been called already, but the mod has not yet been unloaded from memory, so it is best not to call into the mod with `g_vmMain`.
 
@@ -405,6 +405,72 @@ Note that in `GAME_SHUTDOWN`, the mod's `vmMain(GAME_SHUTDOWN)` has been called 
 C_DLLEXPORT intptr_t QMM_syscall(intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *before* the engine's `syscall` is called.
+
+A common sight in this function is a check for `cmd == G_LOCATE_GAME_DATA`. This is the engine function games call to tell the engine where the game entity data is located. This is generally how a plugin will access this information in the future:
+
+```C
+gentity_t* g_gents = nullptr;
+intptr_t g_numgents = 0;
+intptr_t g_gentsize = 0;
+gclient_t* g_clients = nullptr;
+intptr_t g_clientsize = 0;
+
+C_DLLEXPORT intptr_t QMM_syscall(intptr_t cmd, intptr_t* args) {
+    if (cmd == G_LOCATE_GAME_DATA) {
+        g_gents = (gentity_t*)(args[0]);
+        g_numgents = args[1];
+        g_gentsize = args[2];
+        g_clients = (gclient_t*)(args[3]);
+        g_clientsize = args[4];
+    }
+
+    QMM_RET_IGNORED(0);
+}
+```
+
+Assuming you save the variables from `G_LOCATE_GAME_DATA` with the names in the code example above, there are some macros to facilitate accessing entities:
+
+```C
+#define ENT_FROM_NUM(index)     ((gentity_t*)((unsigned char*)g_gents + g_gentsize * (index)))                  // get a gentity_t* by entity number
+#define NUM_FROM_ENT(ent)       ((int)((unsigned char*)(ent) - (unsigned char*)g_gents) / g_gentsize)           // get a entity number by gentity_t*
+#define CLIENT_FROM_NUM(index)  ((gclient_t*)((unsigned char*)g_clients + g_clientsize * (index)))              // get a gclient_t* by client number
+#define NUM_FROM_CLIENT(client) ((int)((unsigned char*)(client) - (unsigned char*)g_clients) / g_clientsize)    // get a client number by gclient_t*
+```
+
+* `ENT_FROM_NUM(index)`  
+This will return the *index*th entity casted to `gentity_t*`:
+
+    ```C
+    C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
+        if (cmd == GAME_CLIENT_BEGIN) {
+            gentity_t* ent = ENT_FROM_NUM(args[0]);
+            gclient_t* client = GETPTR(ent->client, gclient_t*);
+            /* do things with this player's ent or client pointers */
+        }
+
+        QMM_RET_IGNORED(0);
+    }
+    ```
+
+* `NUM_FROM_ENT(ent)`  
+If you have a gentity_t*, this will convert it into the index of the entities array.
+
+* `CLIENT_FROM_NUM(index)`  
+This will return the *index*th client casted to `gclient_t*`:
+
+    ```C
+    C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
+        if (cmd == GAME_CLIENT_BEGIN) {
+            gclient_t* client = CLIENT_FROM_NUM(args[0]);
+            /* do things with this player's client pointer */
+        }
+
+        QMM_RET_IGNORED(0);
+    }
+    ```
+
+* `NUM_FROM_CLIENT(client)`  
+If you have a gclient_t*, this will convert it into the index of the clients array.
 
 ### QMM_syscall_Post
 ```C
