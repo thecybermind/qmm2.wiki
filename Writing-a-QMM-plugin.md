@@ -234,14 +234,14 @@ Many macros assume the struct pointer is stored in a `pluginvars_t*` named `g_pl
 #define SETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) - g_pluginvars->vmbase) : NULL)   // convert "ptr" from a real pointer to a QVM pointer, and cast to "cast" type
 ```
 
-* `vmbase` / `GETPTR(ptr, cast)` and `SETPTR(ptr, cast)`
+* `vmbase` / `GETPTR(ptr, cast)` and `SETPTR(ptr, cast)`  
 This value holds the base address of a QVM's data segment. Pointers in a QVM are stored as a relative offset to that, and so must be converted when accessing. QMM handles this automatically for arguments and return values in/out of the QVM, but for any other pointer, such as a `gentity_t*`'s `client` member (i.e. `ent->client`), you must convert it with one of these macros. `GETPTR` will take a QVM pointer and make a real pointer:  
 
     ```C
     gclient_t* client = GETPTR(ent, gclient_t*);
     ```
 
-`SETPTR` will take a real pointer and make a QVM pointer:
+    `SETPTR` will take a real pointer and make a QVM pointer:
 
     ```C
     // arbitrary example to set a new classname of "mypluginclass"
@@ -252,4 +252,91 @@ This value holds the base address of a QVM's data segment. Pointers in a QVM are
     }
     ```
 
-Note that these 2 macros are safe even if the mod is not a QVM, so you don't need to do any additional checks. Also note that unless you set "verifydata" to false in the qmm2.json config file, using `SETPTR` to store pointers that did not originate from the QVM will likely result in a run-time error upon access.
+    Note that these 2 macros work even if the mod is not a QVM, so you don't need to do any additional checks. Also note that unless you set "verifydata" to false in the qmm2.json config file, using `SETPTR` to store pointers that did not originate from the QVM will likely result in a run-time error upon access.
+
+* `preturn` / `QMM_VAR_RETURN(cast)`  
+This pointer points to an `intptr_t` that holds the current value that will be returned from the current hooked call. The macro will dereference the pointer and cast to the given type.
+
+    This value is rather situational, as a plugin later in the list, or even the mod/engine call itself, could modify this. It can be useful in a `_Post` callback (e.g. `QMM_syscall_Post`) to see what the original engine/mod call returned, in case you care about that rather than what a plugin might have set.
+
+* `porigreturn` / `QMM_VAR_ORIGRETURN(cast)`  
+This pointer points to an `intptr_t` that holds the actual return value from the engine/mod call this hook is for. The macro will dereference the pointer and cast to the given type. 
+
+    This is available only in `_Post` callbacks (e.g. `QMM_vmMain_Post`). For example, a plugin could check the return value for `GAME_CLIENT_CONNECT` in `QMM_vmMain_Post` to see if the player was kicked or allowed to connect by the mod:
+
+    ```C
+    C_DLLEXPORT intptr_t QMM_vmMain_Post(intptr_t cmd, intptr_t* args) {
+        // return value from GAME_CLIENT_CONNECT is a string to show the kicked player. NULL allows connection.
+        if (cmd == GAME_CLIENT_CONNECT) {
+            const char* kickmsg = QMM_VAR_ORIGRETURN(const char*);
+            if (!kickmsg)
+                QMM_WRITEQMMLOG(PLID, "Player %d was allowed to connect\n", args[0]), QMMLOG_INFO);
+            else
+                QMM_WRITEQMMLOG(PLID, QMM_VARARGS(PLID, "Player %d was kicked with message: \"%s\"\n", args[0], kickmsg), QMMLOG_INFO);
+        }
+    }
+    ```
+* `phighresult` / `QMM_VAR_HIGH_RES()`  
+This pointer points to a `pluginres_t` that holds the highest QMM result flag that has been set so far. A plugin can use this, for example, to see if another plugin has already set `QMM_SUPERCEDE` to know that the engine/mod will not actually be called.
+
+## Other Macros
+### QMM_GIVE_PINFO()
+This macro is to be used inside `QMM_Query` to give QMM the plugin's plugininfo_t struct:
+
+```C
+#define QMM_GIVE_PINFO() *pinfo = &g_plugininfo
+
+C_DLLEXPORT void QMM_Query(plugininfo_t** pinfo) {
+	// give QMM our plugin info struct
+	QMM_GIVE_PINFO();
+}
+```
+It assumes the struct is named `g_plugininfo`.
+
+### QMM_SAVE_VARS()
+This macro stores all the values passed to `QMM_Attach`:
+
+```C
+#define QMM_SAVE_VARS() do { \
+            g_syscall = engfunc; \
+            g_vmMain = modfunc; \
+            g_result = presult; \
+            g_pluginfuncs = pluginfuncs; \
+            g_pluginvars = pluginvars; \
+        } while(0)
+```
+It assumes the global variables to store the values in are named `g_syscall`, `g_vmMain`, `g_result`, `g_pluginfuncs`, and `g_pluginvars`.
+
+## Functions
+QMM plugins *must* export the following functions:
+
+```C
+C_DLLEXPORT void QMM_Query(plugininfo_t** pinfo);
+C_DLLEXPORT int QMM_Attach(eng_syscall_t engfunc, mod_vmMain_t modfunc, pluginres_t* presult, pluginfuncs_t* pluginfuncs, pluginvars_t* pluginvars);
+C_DLLEXPORT void QMM_Detach();
+C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args);
+C_DLLEXPORT intptr_t QMM_vmMain_Post(intptr_t cmd, intptr_t* args);
+C_DLLEXPORT intptr_t QMM_syscall(intptr_t cmd, intptr_t* args);
+C_DLLEXPORT intptr_t QMM_syscall_Post(intptr_t cmd, intptr_t* args);
+```
+
+They may optionally export the following functions if they desire the functionality:
+```C
+C_DLLEXPORT void QMM_PluginMessage(plid_t from_plid, const char* message, void* buf, intptr_t buflen, int is_broadcast);
+C_DLLEXPORT int QMM_QVMHandler(uint8_t* membase, int func, int* args);
+```
+
+* `QMM_Query`  
+This is the first function called in a QMM plugin. It is only to provide the plugin information to QMM, especially the plugin interface version (PIFV) variables which it immediately checks for compatibility. This should pretty much only call the `QMM_GIVE_PINFO()` macro and nothing else.
+
+* `QMM_Attach`  
+This is the next function called. It passes all the needed pointers to the plugin:
+
+    * `engfunc`  
+    This is the function pointer used to call into the engine with a given `G_` value and optional arguments.
+
+    * `modfunc`  
+    This is the function pointer used to call into the mod with a given `GAME_` value and optional arguments.
+
+    * `presult`
+    This is the `pluginres_t` pointer used to save the QMM plugin result flag. See [pluginres_t](#pluginres_t) for more information. 
