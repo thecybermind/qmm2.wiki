@@ -1,4 +1,4 @@
-A QMM plugin is a Windows .dll file or Linux .so` file that receives callbacks whenever QMM routes a syscall or vmMain call between the engine and game mod. All the details in this file can be seen in the example [stub plugin](https://github.com/thecybermind/stub_qmm/) source.
+A QMM plugin is a Windows .dll file or Linux .so file that receives callbacks whenever QMM routes a syscall or vmMain call between the engine and game mod. All the details in this file can be seen in the example [stub plugin](https://github.com/thecybermind/stub_qmm/) source.
 
 # Getting Started - qmmapi.h
 Each plugin should include `qmmapi.h` from the QMM source. Since the standard plugin Makefile and MSVC build files add "../qmm2/include" to the external include directories, you should be able to use `#include <qmmapi.h>`, as long as you have the QMM source repo checked out into the same directory that your plugin directory lives in.
