@@ -331,9 +331,15 @@ C_DLLEXPORT int QMM_QVMHandler(uint8_t* membase, int func, int* args);
 ```
 
 ### `QMM_Query`  
+```C
+C_DLLEXPORT void QMM_Query(plugininfo_t** pinfo);
+```
 This is the first function called in a QMM plugin. It is only to provide the plugin information to QMM, especially the plugin interface version (PIFV) variables which it immediately checks for compatibility. This should pretty much only call the [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro and nothing else.
 
 ### `QMM_Attach`  
+```C
+C_DLLEXPORT int QMM_Attach(eng_syscall_t engfunc, mod_vmMain_t modfunc, pluginres_t* presult, pluginfuncs_t* pluginfuncs, pluginvars_t* pluginvars);
+```
 This is the next function called. It passes all the needed pointers to the plugin:
 
 * `engfunc`  
@@ -354,5 +360,54 @@ This is the [`pluginvars_t`](#pluginvars_t) pointer that contains all the plugin
 `QMM_Attach` should at least call the [`QMM_SAVE_VARS()`](#qmm_save_vars) macro. You can also do any initialization here that does not depend on the mod being loaded, like loading other libraries, or initializing a system resource.
 
 ### QMM_Detach
+```C
+C_DLLEXPORT int QMM_Detach();
+```
 Provided `QMM_Attach` was called, this is the last function called in a QMM plugin. It is provided to give a plugin a chance to perform any cleanup for resources that it may have initialized in `QMM_Attach`. This is typically empty (but must be provided).
 
+### QMM_vmMain
+```C
+C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args);
+```
+This function is called in all plugins *before* the mod's `vmMain` is called.
+
+You should game-specific initialization in a `if (cmd == GAME_INIT) {` block by calling into the engine with `g_syscall`, like:
+
+```C
+C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
+    if (cmd == GAME_INIT) {
+        // init msg
+        QMM_WRITEQMMLOG(PLID, "MyPlugin v1.0.0 by Kevin Masterson is loaded\n", QMMLOG_INFO);
+        // register cvars
+        g_syscall(G_CVAR_REGISTER, nullptr, "myplugin_version", "1.0.0", CVAR_ROM | CVAR_SERVERINFO);
+    }
+
+    QMM_RET_IGNORED(0);
+}
+```
+
+Note that in `GAME_INIT`, the mod has been loaded into memory but it hasn't run its own initialization code yet, so it is best not to call into the mod with `g_vmMain`.
+
+From here, you can get information about the mod's `vmMain` return value with the ['QMM_VAR_RETURN, and QMM_VAR_HIGH_RES'](#pluginvars_t) macros.
+
+### QMM_vmMain_Post
+```C
+C_DLLEXPORT intptr_t QMM_vmMain_Post(intptr_t cmd, intptr_t* args);
+```
+This function is called in all plugins *after* the mod's `vmMain` is called.
+
+From here, you can get information about the mod's `vmMain` return value with the ['QMM_VAR_RETURN, QMM_VAR_ORIG_RETURN, and QMM_VAR_HIGH_RES'](#pluginvars_t) macros.
+
+Note that in `GAME_SHUTDOWN`, the mod's `vmMain(GAME_SHUTDOWN)` has been called already, but the mod has not yet been unloaded from memory, so it is best not to call into the mod with `g_vmMain`.
+
+### QMM_syscall
+```C
+C_DLLEXPORT intptr_t QMM_syscall(intptr_t cmd, intptr_t* args);
+```
+This function is called in all plugins *before* the engine's `syscall` is called.
+
+### QMM_syscall_Post
+```C
+C_DLLEXPORT intptr_t QMM_syscall_Post(intptr_t cmd, intptr_t* args);
+```
+This function is called in all plugins *after* the engine's `syscall` is called.
