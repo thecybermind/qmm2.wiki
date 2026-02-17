@@ -86,8 +86,6 @@ The QMM config contains several options:
     - FATAL - unable to detect engine or load mod, error during QVM execution
     - [blank] - use default. the default for the release build is INFO and the default for the debug build is DEBUG
 
-- `qvmstacksize` - size (in MiB) of the QVM stack for QVM mods. default = 1
-
 ## Notes
 
 ### File Locations
