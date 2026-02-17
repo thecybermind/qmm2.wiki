@@ -10,5 +10,6 @@ An admittedly-incomplete list of QMM plugins:
 | [QAdmin](https://github.com/thecybermind/qadmin_qmm) | all | Kevin Masterson | Plugin to administer servers with in-game commands and access levels |
 | [SoF2GT](https://github.com/thecybermind/sof2gt_qmm) | SOF2MP | Kevin Masterson | Plugin to hook the Soldier of Fortune 2 gametype interface |
 | [Stub_SoF2GT](https://github.com/thecybermind/stub_sof2gt) | SOF2MP | Kevin Masterson | Example stub plugin for SoF2GT |
+| [SPCheats](https://github.com/thecybermind/spcheats_qmm) | Q3A | Kevin Masterson | Single-player cheats without sv_cheats! |
 
 Please let me know if you have any plugins to include in this list. Please have them recompiled for QMM2.
