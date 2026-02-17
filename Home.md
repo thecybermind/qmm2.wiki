@@ -2,10 +2,14 @@
 
 It hooks communication between the server engine and the game logic (the mod). It allows for plugins to be loaded in-between which can add or change functionality without having to change the mod itself.
 
-* [Game support list](https://github.com/thecybermind/qmm2/wiki/Game-support)
-* [How QMM works](https://github.com/thecybermind/qmm2/wiki/How-QMM-works)
+#### How to use 
 * [Installation](https://github.com/thecybermind/qmm2/wiki/Installation)
-* [QVM Information](https://github.com/thecybermind/qmm2/wiki/QVM)
+* [Game support list](https://github.com/thecybermind/qmm2/wiki/Game-support)
+* [Plugin list](https://github.com/thecybermind/qmm2/wiki/Plugin-List)  
+
+#### Developer information
+* [How QMM works](https://github.com/thecybermind/qmm2/wiki/How-QMM-works)
+* [QVM information](https://github.com/thecybermind/qmm2/wiki/QVM)
 * [Building QMM](https://github.com/thecybermind/qmm2/wiki/Building-QMM)
-* [Plugin List](https://github.com/thecybermind/qmm2/wiki/Plugin-List)
 * [Adding game support](https://github.com/thecybermind/qmm2/wiki/Adding-game-support)
+* [Writing a QMM plugin](https://github.com/thecybermind/qmm2/wiki/Writing-a-QMM-plugin)
