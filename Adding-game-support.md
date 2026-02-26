@@ -37,15 +37,15 @@ You also need to add some lines in `game_api.cpp`:
     This macro forward declares all the above functions/variables for use in the `g_supportedgames` table.
 * `g_supportedgames` entry:
   * mod filename  
-        The base name of the mod file to load - e.g. `"jk2mpgame"`
-  * suffix  
-        The suffix of the mod file to load - e.g. `"x86"` (this should nearly always be defined as `SUF_DLL`)
+        The base name of the mod file to load - e.g. `"jk2mpgamex86.dll"` (you can use the `MOD_DLL` macro to automatically generate the proper suffix - e.g. `"x86.dll"`)
   * QVM mod filename  
         The filename of the the .qvm file to load - e.g. `"vm/jk2mpgame.qvm"` (leave null if this game has no QVM support)
   * default moddir  
         The mod directory for the default mod - e.g. `"base"` (use `"."` for the base game directory, for single-player games)
   * full gamename  
         The full name of the game, e.g. `"Jedi Knight 2: Jedi Outcast (MP)"`
+  * exe hints  
+        This is a list of unique strings that appear in the game or server binary/.exe filename that can be used to differentiate it from another game that uses the same mod filename, e.g. `{ "jk2" }`
   * msgs/short name  
         This is a series of entries that are all based on the `XYZ` short-code. Use the `GEN_INFO` macro for this, e.g. `GEN_INFO(JK2MP)`
   * entry procs  
@@ -54,10 +54,9 @@ You also need to add some lines in `game_api.cpp`:
         The largest amount of arguments that a syscall/import call uses. This is not used, but merely a reference to know when it may be necessary to increase the `QMM_MAX_SYSCALL_ARGS` constant.
   * \# vmMain args  
         The largest amount of arguments that a vmMain/export call uses. This is not used, but merely a reference to know when it may be necessary to increase the `QMM_MAX_VMMAIN_ARGS` constant.
-  * exe hints  
-        This is a list of unique strings that appear in the game or server binary/.exe filename that can be used to differentiate it from another game that uses the same mod filename, e.g. `{ "jk2" }`
 
 These should all be put into a single line like so:
 
-    { "jk2mpgame",	SUF_DLL,	"vm/jk2mpgame.qvm",	"base",			"Jedi Knight 2: Jedi Outcast (MP)",				GEN_INFO(JK2MP),	GEN_DLLQVM(JK2MP),	13,		3,		{ "jk2" } },
+        { "jk2mpgame" MOD_DLL,	"vm/jk2mpgame.qvm",	"base",		"Jedi Knight 2: Jedi Outcast (MP)",	{ "jk2" },	GEN_INFO(JK2MP),	GEN_DLLQVM(JK2MP),	13,	3 },
+
 
