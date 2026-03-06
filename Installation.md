@@ -43,6 +43,8 @@ Each game uses a different filename for the mod. Refer to this list when you are
 
 The configuration for QMM primarily comes from the qmm2.json file. This should be placed in the mod directory, the same place the qmm DLL is located. Other than the `plugins` list, most settings generally aren't needed and QMM will load with default settings in all tested game engines.
 
+When loading qmm2.json, QMM supports "//" comments and trailing commas in lists.
+
 The QMM config contains several options:
 
 - `game` - valid options:
