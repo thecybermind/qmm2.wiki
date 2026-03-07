@@ -10,7 +10,7 @@
 | Quake 2 | QUAKE2 | GetGameAPI | no | |
 | Quake 2 Remastered | Q2R | GetGameAPI | no | engine is 64-bit Windows only (no dedicated server) |
 | Quake 3 Arena | Q3A | vmMain | yes | ❓ 64-bit support with [ioquake3](https://ioquake3.org/) untested/unsupported (issue #37) |
-| Return to Castle Wolfenstein (MP) | RTCWMP | vmMain | no | ✅ 64-bit + QVM support with [ioRTCW](https://github.com/iortcw/iortcw) |
+| Return to Castle Wolfenstein (MP) | RTCWMP | vmMain | yes | ✅ 64-bit + QVM support with [ioRTCW](https://github.com/iortcw/iortcw) |
 | Return to Castle Wolfenstein (SP) | RTCWSP | vmMain | no | ✅ 64-bit support with [ioRTCW](https://github.com/iortcw/iortcw) |
 | SiN | SIN | GetGameAPI | no | |
 | Soldier of Fortune II: Double Helix (MP) | SOF2MP | vmMain | yes | |
