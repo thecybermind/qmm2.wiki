@@ -30,20 +30,20 @@ The `game_XYZ.cpp` file should define the following:
 
 * vmMain games only:
   * `static void XYZ_dllEntry(eng_syscall_t syscall)`  
-        This is called by QMM's `dllEntry` once the game was determined. This allows you to store the real engine syscall pointer to pass calls to it in `XYZ_syscall`.
+        This is called by QMM's `dllEntry` once the game is determined. This allows you to store the real engine syscall pointer to pass calls to it in `XYZ_syscall`.
   * QVM-supporting games only: `static int XYZ_qvmsyscall(uint8_t* membase, int cmd, int* args)`  
-        This is called by `qvm_exec` whenever the QVM calls an engine syscall/trap. All pointer arguments that get read by the engine (and QMM+plugins) need to be converted to real pointers, which is simply adding the `membase` argument if the pointer is not null. The `VMARG` and `VMPTR` macros are useful in this function.
+        This is called by `qvm_exec` whenever the QVM calls an engine syscall/trap. All pointer arguments that get read by the engine (and QMM+plugins) need to be converted to real pointers, which is simply adding the `membase` argument if the pointer is not null. The `VMARG` and `VMPTR` macros are useful in this function. This should adjust pointers and then pass to `qmm_syscall` to be handled like any other call out of the mod.
 
 * GetGameAPI games only:
   * `static void* XYZ_GetGameAPI(void* import, void*)`  
-        This is called by QMM's `GetGameAPI` once the game was determined. This allows you to store the real engine import table to pass calls to it in `XYZ_syscall`. Some games (e.g. `SOF2SP`) pass two parameters to this function, so you have access to both if needed.
+        This is called by QMM's `GetGameAPI` once the game is determined. This allows you to store the real engine import table to pass calls to it in `XYZ_syscall`. Some games (e.g. `SOF2SP` and OpenJK's `JAMP`) pass two parameters to this function, so you have access to both if needed.
 
 You also need to add some lines in `game_api.cpp`:
 * `GEN_EXTS(XYZ);`  
     This macro forward declares the game's export struct for use in the `g_supportedgames` table.
 * `g_supportedgames` entry:
   * mod filename  
-        The base name of the mod file to load - e.g. `"jk2mpgamex86.dll"` (you can use the `MOD_DLL` macro to automatically generate the proper suffix - e.g. `"x86.dll"`)
+        The base name of the mod file to load - e.g. `"jk2mpgamex86.dll"` (you can use the `MOD_DLL` or `X64_DLL` macros to automatically generate the proper suffix - e.g. `"x86.dll"`/`"x86_64.dll"`/`"i386.so"`/`"x86_64.so"` or `"x86.dll"`/`"x64.dll"`/`"i386.so"`/`"x86_64.so"`)
   * QVM mod filename  
         The filename of the the .qvm file to load - e.g. `"vm/jk2mpgame.qvm"` (leave null if this game has no QVM support)
   * default moddir  
