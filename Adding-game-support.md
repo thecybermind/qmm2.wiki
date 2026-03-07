@@ -13,6 +13,8 @@ The `game_XYZ.cpp` file should define the following:
     These macros define the export struct containing pointers to all the game's arrays and functions. Use the `GEN_DLL` macro for vmMain with no QVM support, `GEN_DLLQVM` for vmMain with QVM support, and `GEN_GGA` for GetGameAPI.`
   * `static bool XYZ_autodetect(bool is_GetGameAPI, supportedgame* game)`  
     This is called by QMM for each game when trying to auto-detect which engine QMM is loaded in. The `is_GetGameAPI` is true if QMM was loaded from `GetGameAPI` vs `dllEntry`, and `game` is the pointer to the XYZ entry in the supportedgames table. Returns true if the game engine is XYZ.
+
+    This function is also called after the `XYZ` game is loaded from being manually set in the "game" config option.
   * `static void intptr_t XYZ_syscall(intptr_t cmd, ...)`  
     This is called by QMM and by plugins in order to pass calls to the engine. This is where polyfills are handled if needed. This should directly call into the engine.
   * `static void intptr_t XYZ_vmMain(intptr_t cmd, ...)`  
@@ -29,8 +31,8 @@ The `game_XYZ.cpp` file should define the following:
 * vmMain games only:
   * `static void XYZ_dllEntry(eng_syscall_t syscall)`  
         This is called by QMM's `dllEntry` once the game was determined. This allows you to store the real engine syscall pointer to pass calls to it in `XYZ_syscall`.
-  * QVM-supporting games only: `static int XYZ_vmsyscall(uint8_t* membase, int cmd, int* args)`  
-        This is called by `qvm_exec` whenever the QVM calls an engine syscall/trap. All pointer arguments that get read by the engine (and QMM+plugins) need to be converted to real pointers, which is simply adding the `membase` argument. The `VMARG` and `VMPTR` macros are useful in this function.
+  * QVM-supporting games only: `static int XYZ_qvmsyscall(uint8_t* membase, int cmd, int* args)`  
+        This is called by `qvm_exec` whenever the QVM calls an engine syscall/trap. All pointer arguments that get read by the engine (and QMM+plugins) need to be converted to real pointers, which is simply adding the `membase` argument if the pointer is not null. The `VMARG` and `VMPTR` macros are useful in this function.
 
 * GetGameAPI games only:
   * `static void* XYZ_GetGameAPI(void* import, void*)`  
