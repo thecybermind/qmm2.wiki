@@ -13,8 +13,8 @@ The `game_XYZ.cpp` file should define the following:
 * `GEN_GAME_FUNCS(XYZ);` or `GEN_GAME_FUNCS_QVM(XYZ);`  
     These macros define the export struct containing pointers to all the game's arrays and functions.
 	
-	Use the `GEN_GAME_FUNCS_QVM` macro for vmMain with QVM support, and `GEN_GAME_FUNCS` for all other games.
-* `static bool XYZ_AutoDetect(supportedgame* game, api_engine engine)`  
+	Use the `GEN_GAME_FUNCS_QVM` macro for games with QVM support, and `GEN_GAME_FUNCS` for all other games.
+* `static bool XYZ_AutoDetect(supportedgame* game, APIType engine)`  
     This is called by QMM for each game when trying to auto-detect which engine QMM is loaded in. The `engine` argument is a value that says what engine type QMM was loaded as (currently `QMM_ENGINEAPI_DLLENTRY` or `QMM_ENGINEAPI_GETGAMEAPI`), and `game` is the pointer to the XYZ entry in the supportedgames table.
 	
 	Return true if the game engine has been determined to be XYZ, false otherwise.
@@ -24,10 +24,12 @@ The `game_XYZ.cpp` file should define the following:
     This is called by QMM and by plugins in order to pass calls to the engine. This is where polyfills are handled if needed. This should directly call into the engine.
 * `static void intptr_t XYZ_vmMain(intptr_t cmd, ...)`  
     This is called by QMM and by plugins in order to pass calls to the mod. This is where polyfills are handled if needed. This should directly call into the mod.
-* `static bool XYZ_ModLoad(void* entry, api_engine engine)`  
+* `static bool XYZ_ModLoad(void* entry, APIType mod)`  
     This is called just after a mod DLL is loaded.
 	
-	`entry` is a pointer to either the mod's `vmMain` function or `GetGameAPI` function, depending on the type, which is given by the `engine` parameter.
+	`entry` is a pointer to either the mod's `vmMain` function or `GetGameAPI` function, depending on the type, which is given by the `mod` parameter.
+	
+	`mod` is an enum which corresponds to the API used to load the mod. This can be `QMM_API_QVM`, `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, or `QMM_API_GETMODULEAPI`.
 	
 	This function allows you to store the real `vmMain` pointer or real game export table returned from `GetGameAPI` to pass calls to the mod in `XYZ_vmMain`.
 	
@@ -40,16 +42,20 @@ The `game_XYZ.cpp` file should define the following:
     This is called with an engine message constant (e.g. `G_PRINT`) and you should return the string form of it. The GEN_CASE macro is useful in this function.
 * `static const char* XYZ_ModMsgNames(intptr_t cmd)`  
     This is called with a mod message constsant (e.g. `GAME_INIT`) and you should return the string form of it. The GEN_CASE macro is useful in this function.
-* `static void XYZ_Entry(void* arg0, void* arg1, api_engine engine)`  
+* `static void XYZ_Entry(void* arg0, void* arg1, APIType engine)`  
     This is called by QMM's `dllEntry`, `GetGameAPI`, and `GetModuleAPI` entry points once the game engine is determined.
 		
 	This function allows you to store the real engine syscall pointer or import table to pass calls to it in `XYZ_syscall`.
 		
-	This function should also set `g_gameinfo.pfnvmMain` and `g_gameinfo.pfnsyscall` to the game-specific handlers `XYZ_vmMain` and `XYZ_syscall`  
+	This function should also set `g_gameinfo.pfnvmMain` and `g_gameinfo.pfnsyscall` to the game-specific handlers `XYZ_vmMain` and `XYZ_syscall`.
+	
+	`engine` is an enum which corresponds to the API that the engine used to load QMM. This can be `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI` or `QMM_API_GETMODULEAPI`.
 		
-	If `engine` is `QMM_ENGINEAPI_DLLENTRY`, then `arg0` is the syscall pointer passed from the engine to QMM's `dllEntry` function, while `arg1` is null.
+	If `engine` is `QMM_API_DLLENTRY`, then `arg0` is the syscall pointer passed from the engine to QMM's `dllEntry` function, while `arg1` is null.
 		
-	If `engine` is `QMM_ENGINEAPI_GETGAMEAPI`, then `arg0` and `arg1` are the values passed to QMM's `GetGameAPI` (or `GetModuleAPI`) function. Typically, that means `arg0` is the engine's import struct pointer, while `arg1` is undefined. In some games (e.g. `SOF2SP` and OpenJK's `JAMP`), `arg0` will be an apiversion while `arg1` is the import pointer.
+	If `engine` is `QMM_API_GETGAMEAPI`, then `arg0` and `arg1` are the values passed to QMM's `GetGameAPI` (or `GetModuleAPI`) function. Typically, that means `arg0` is the engine's import struct pointer, while `arg1` is undefined. In `SOF2SP`, `arg0` will be an apiversion int while `arg1` is the import pointer.
+
+	If `engine` is `QMM_API_GETMODULEAPI`, then `arg0` is an apiversion int and `arg1` is the engine's import struct pointer.
 #####	 QVM-supporting games only:
 * `static int XYZ_qvmsyscall(uint8_t* membase, int cmd, int* args)`  
     This is called by `qvm_exec` whenever the QVM calls an engine syscall/trap.
