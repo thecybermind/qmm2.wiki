@@ -15,8 +15,8 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | Quake 2 | gamex86.dll | gamei386.dll | |
 | Quake 2 Remastered | game_x64.dll | | |
 | Quake 3 Arena | qagamex86.dll | qagamei386.so | qagamex86_64.dll | qagamex86_64.so | vm/qagame.qvm |
-| Return to Castle Wolfenstein (Multiplayer) | qagame_mp_x86.dll | qagame.mp.i386.so | |
-| Return to Castle Wolfenstein (Singleplayer) | qagamex86.dll | qagamei386.so | |
+| Return to Castle Wolfenstein (Multiplayer) | qagame_mp_x86.dll | qagame.mp.i386.so | vm/qagame.mp.qvm |
+| Return to Castle Wolfenstein (Singleplayer) | qagamex86.dll / qagame_sp_x86.dll | qagamei386.so / qagame_sp_i386.so | |
 | SiN | gamex86.dll | gamei386.so | |
 | Soldier of Fortune II: Double Helix (MP) | sof2mp_gamex86.dll | sof2mp_gamei386.so | vm/sof2mp_game.qvm |
 | Soldier of Fortune II: Double Helix (SP) | gamex86.dll | | |
