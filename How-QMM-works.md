@@ -102,8 +102,8 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 | Jedi Knight 2: Jedi Outcast (Multiplayer) | JK2MP | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm | "jk2" |
 | Jedi Knight: Jedi Academy (Multiplayer) | JAMP | jampgamex86.dll | jampgamei386.so | | "ja" |
 | Quake 3 Arena | Q3A | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "q3ded", "quake3" |
-| Return to Castle Wolfenstein (Multiplayer) | RTCWMP | qagame_mp_x86.dll | qagame.mp.i386.so | | "mp" |
-| Return to Castle Wolfenstein (Singleplayer) | RTCWSP | qagamex86.dll | qagamei386.so | | "sp" |
+| Return to Castle Wolfenstein (Multiplayer) | RTCWMP | qagame_mp_x86.dll | qagame.mp.i386.so | vm/qagame.mp.qvm | "mp" |
+| Return to Castle Wolfenstein (Singleplayer) | RTCWSP | qagamex86.dll / qagame_sp_x86.dll | qagamei386.so / qagame_sp_i386.so | | "sp" |
 | Soldier of Fortune 2 (Multiplayer) | SOF2MP | sof2mp_gamex86.dll | sof2mp_gamei386.so | vm/sof2mp_game.qvm | "mp" |
 | Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "stvoy" |
 | Wolfenstein: Enemy Territory | WET | qagame_mp_x86.dll | qagame.mp.i386.so | | "et" |
