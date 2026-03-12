@@ -92,9 +92,11 @@ The QMM config contains several options:
 
 ### File Locations
 
-Quake 3 engine games will generally attempt to load game files from 2 locations:
- - home directory: from `<home>/.q3a/` (i.e. `C:\Users\user\.q3a\` or `/home/user/.q3a/`)
- - game directory: where the game/server .exe file is (i.e. `C:\Program Files\Quake 3 Arena\` or `/opt/q3server/`)
+Quake 3 engine games will generally attempt to load game files from a few locations:
+ - home directory: from `<home>/.q3a/` (e.g. `C:\Users\user\.q3a\`, `C:\Users\user\My Documents\OpenJK\`, or `/home/user/.q3a/`)
+ - game directory: where the game/server .exe file is (e.g. `C:\Program Files\Quake 3 Arena\` or `/opt/q3server/`)
+
+Other engines and even source ports will load from even more locations.
 
 QMM will attempt to load files from various paths in order to best work with these multiple locations.
 
@@ -111,7 +113,6 @@ In the following lists, you will see these placeholders used:
 The config file will be loaded from the following locations in order:
 1. `<qmmdir>/qmm2.json`
 2. `<exedir>/<moddir>/qmm2.json`
-3. `./<moddir>/qmm2.json`
 
 #### Mod file
 The mod file can be specified in the config either as an absolute or relative path, or as "auto" (the default).
@@ -119,16 +120,13 @@ The mod file can be specified in the config either as an absolute or relative pa
 If an absolute path is given, only that path is loaded.
 
 If a relative path is given, the mod file will be loaded from the following locations in order:
-1. `<mod>`
-2. `<qmmdir>/<mod>`
-3. `<exedir>/<moddir>/<mod>`
-4. `./<moddir>/<mod>`
+1. `<qmmdir>/<mod>`
+2. `<exedir>/<moddir>/<mod>`
 
 If "auto" is used, the mod file will loaded from the following locations in order:
 1. `<qvmname>` (if the game engine supports QVM mods)
 2. `<qmmdir>/qmm_<dllname>`
 3. `<exedir>/<moddir>/qmm_<dllname>`
-4. `./<moddir>/qmm_<dllname>`
 
 If QMM is unable to load a mod after checking all the above locations, it will exit with an error.
 
@@ -142,7 +140,8 @@ If an absolute path is given, only that path is loaded.
 If a relative path is given, the plugin file will be loaded from the following locations in order:
 1. `<qmmdir>/<plugin>`
 2. `<exedir>/<moddir>/<plugin>`
-3. `./<moddir>/<plugin>`
+
+By searching for files in both the qmmdir and exedir, QMM will be able to find plugins+files in the home directory if it was itself loaded from the home directory. Otherwise, it only ends up checking the game directory as it has no reference to the home directory or other paths to look in (especially as each engine is very different).
 
 ### Quake 3 and Jedi Knight 2 
 In the event your mod uses a QVM (Quake Virtual Machine) file (the default mods do), you must set the `vm_game` cvar to `0` in order for the QMM dll to be loaded. You can do this by adding the following to `<mod>/autoexec.cfg` (create it if it does not exist):  

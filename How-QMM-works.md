@@ -11,12 +11,12 @@ So every time the engine calls into the mod, it actually calls QMM. This call is
 Similarly, when the mod calls into the engine, it actually calls QMM. This is also routed to plugins first, then the engine, then back to plugins again before returning to the mod DLL.
 
 There are 2 primary systems for mod/engine interaction:
-1. vmMain / syscall
+1. dllEntry / vmMain / syscall
 2. GetGameAPI / import+export
 
 QMM was originally written when 1 (vmMain) was the only system I knew of for Quake 3 engine-based games. 2 (GetGameAPI) was originally designed for Quake 2 and games based on that engine (including Half-life), but is used by a significant number of Quake 3 engine-based games as well (primarily ones that weren't designed to be modded, such as most single players campaigns or those with scripting-based modding).
 
-## vmMain / syscall
+## dllEntry / vmMain / syscall
 
 The `vmMain` system generally works as follows:
 - The engine call functionality is handled by a function pointer (`syscall`) which is given to the mod. The arguments to this `syscall` function pointer are an int `cmd` which determines what particular engine function the mod wants to call, followed by `cmd`-specific arguments.
@@ -31,16 +31,16 @@ QMM simply receives these function calls by either side and routes them to plugi
 ## GetGameAPI / import+export
 The `GetGameAPI` system generally works as follows:
 - The engine call functionality is handled by a struct of function pointers (`import`) which is given to the mod. Each function pointer in this struct is a separate engine function.
-- The `import` struct pointer is passed to mods as the sole argument to a `GetGameAPI` function, which generally just stores a copy of this struct, and then generates its own struct of function pointers (`export`) and variables to return back to the engine. If this `GetGameAPI` function returns NULL, the engine will close with an error.
+- The `import` struct pointer is passed to mods as an argument to a `GetGameAPI` function, which generally just stores a copy of this struct (not just a copy of the pointer, as the import struct is usually a temporary in the engine). It then generates its own struct of function pointers (`export`) and variables to return back to the engine. If this `GetGameAPI` function returns NULL, the engine will close with an error.
 - After the engine calls `GetGameAPI`, it then begins calling functions inside `export` directly.
-- The first `export` function called is `Init`, which tells the mod to begin initialization.
-- The last `export` function called is `Shutdown`, which tells the mod that the server is shutting down, or the map is ending, and it should unload resources.
+- The first `export` function called is `Init` or `InitGame`, which tells the mod to begin initialization.
+- The last `export` function called is `Shutdown` or `ShutdownGame`, which tells the mod that the server is shutting down, or the map is ending, and it should unload resources.
 
 In order for the general QMM hooking flow (plugin, original, plugin post) to continue working without much changes, the game-specific handling for GetGameAPI engines has to do a bit more work.
 
-Both an `import` and `export` struct are generated where each function pointer is a lambda which calls the main `syscall` or `vmMain` function with a custom enum for each game that corresponds to the function call, similar to the existing `G_x` and `GAME_x` macros used by `vmMain` games. This way, plugins don't have to have two very different methods for handling calls, and most of the existing QMM code is used without much change.
+Both a `qmm_import` and `qmm_export` struct are generated where each function pointer is a lambda which calls the main `syscall` or `vmMain` handler function with a custom enum for each engine that corresponds to the function call, similar to the existing `G_x` and `GAME_x` macros used by `vmMain` games. This way, plugins don't have to have two very different methods for handling calls, and most of the existing QMM code is used without much change.
 
-Also, when plugins are loaded, they are given function pointers to the real `syscall` and `vmMain` functions, so that they can get information from the engine or mod. For GetGameAPI games, stub `syscall` and `vmMain` functions are used which simply take the `cmd` they were called with and route to the corresponding function from the original `import` and `export` structs.
+Also, when plugins are loaded, they are given function pointers to the real `syscall` and `vmMain` functions, so that they can get information from the engine or mod. For GetGameAPI games, stub engine-specific `syscall` and `vmMain` functions are used which simply take the `cmd` they were called with and route to the corresponding function from the original `import` and `export` structs.
 
 Finally, plugins are typically compiled with separate binaries for each supported game (unlike QMM's universal binary), so it is relatively simple to add support for GetGameAPI-based games.
 
@@ -84,6 +84,8 @@ In _Post function hooks, the result value allows a plugin to still alter the val
 
 There is no default result, and a plugin *must* set a result in a pre hook function before returning. _Post function hooks have no requirement to set a result before returning.
 
+For more information on writing a plugin, see [Writing a QMM plugin](https://github.com/thecybermind/qmm2/wiki/Writing-a-QMM-plugin).
+
 # Engine Auto-detection
 QMM is designed with a universal engine system. It can be loaded as-is into many different game engines, and it will generally be able to determine which game has loaded it, so that it can utilize the right messages and functions.
 
@@ -96,7 +98,7 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Call of Duty (Multiplayer) | CODMP | game_mp_x86.dll | game.mp.i386.so | | "codmp", "cod_" |
 | Call of Duty: United Offensive (Multiplayer) | CODUOMP | uo_game_mp_x86.dll | game.mp.uo.i386.so | | "coduo" |
-| Call of Duty v1.1 (Multiplayer) | COD11MP | game_mp_x86.dll | game.mp.i386.so | | "zzz_no_auto" |
+| Call of Duty v1.1 (Multiplayer) | COD11MP | game_mp_x86.dll | game.mp.i386.so | | \<none\> |
 | Jedi Knight 2: Jedi Outcast (Multiplayer) | JK2MP | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm | "jk2" |
 | Jedi Knight: Jedi Academy (Multiplayer) | JAMP | jampgamex86.dll | jampgamei386.so | | "ja" |
 | Quake 3 Arena | Q3A | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "q3ded", "quake3" |
@@ -123,16 +125,16 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 
 If the user specifies an engine in the config file, QMM will go through the appropriate table (based on which function it initially loaded from), and compare the short codes until it finds a match. If a match is found, the engine detection is over. Keep in mind: if the user selects the wrong engine, the game will likely crash shortly, as QMM trusts that the config file was made correctly.
 
-If the user does not specify an engine in the config file, QMM will begin the auto-detection by going through the appropriate table (based on which function it initially loaded from), and compare the DLL/SO name until it finds a match. If a match is not found, auto-detection has failed and it's likely that the game is not supported. If a match is found, QMM then begins looking through the "exe hints" for the matching game. If there are no hints, game detection is completed and this engine is chosen. If there are hints, the binary filename is checked for each hint for a match. If a match is found, game detection is completed and this engine is chosen. If there are no matches, auto-detection continues with the next game engine in the table, hopefully settling on another game engine that matches.
+If the user does not specify an engine in the config file, QMM will begin the auto-detection by going through the appropriate table (based on which function it initially loaded from), and call an "auto-detect" function in each game's support file which compares the QMM DLL/SO name and the server binary filename and return true if it thinks that it is the current game.
+
+If no auto-detect function returns true, then auto-detection fails, and QMM will signal the engine with G_ERROR to shut down the server.
 
 # Mod Auto-detection
 Once the game engine is known, QMM will attempt load the mod file. The config file has a `mod` option where the user can specify the name of the mod DLL/SO/QVM file. The default value for this option is "auto", which will attempt to use auto-detection.
 
 If the user specifies a mod filename with an absolute path, QMM will attempt to load that filename exactly, and fail if unable to. If the user specifies a mod filename with a relative path, QMM will attempt to load that filename at the following locations:
-- [filename]
 - [qmm_dir]/[filename]
 - [exe_dir]/[mod_dir]/[filename]
-- ./[mod_dir]/[filename]
 
 If any of these are successful, the mod is loaded. Otherwise, QMM fails.
 
@@ -140,7 +142,6 @@ If the "auto" option is used, QMM will get the default mod DLL/SO and QVM names 
 - [qvm filename]
 - [qmm_dir]/qmm_[dll filename]
 - [exe_dir]/[mod_dir]/qmm_[dll filename]
-- ./[mod_dir]/qmm_[dll filename]
 
 If any of these succeeds, the mod is loaded and QMM continues to load plugins.
 

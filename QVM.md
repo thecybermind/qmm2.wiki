@@ -110,7 +110,7 @@ When the mod needs to call the engine's syscall, a negative instruction offset (
 
 Once vmMain's OP_LEAVE is executed, the sentinel instruction pointer is loaded from the initial stack frame, and the interpreter knows to end execution.
 
-QMM adds some safety checks when executing code, including making sure the code pointer is within the code segment, and making sure any data read/write is within the data segment (including the program stack). It also makes sure either stack doesn't grow outside of its proper space.
+QMM adds some safety checks when executing code, including making sure the code pointer is within the code segment, and making sure any data read/write is within the data segment (including the program stack). This is done by rounding the code and data segment sizes up to the next power of 2, and then using bitwise masking when accessing either. The Quake 3 engine uses this for the data segment, but QMM also utilizes it for the code segment. Finally, it also makes sure either stack doesn't grow outside of its proper space.
 
 Note: The data segment check unfortunately has to be disabled in Soldier of Fortune II, as that engine provides syscalls that return pointers to the engine's memory. Also, SoF2 has another "gametype" QVM that runs alongside the game, and pointers from that are sometimes passed into the game QVM. So in the course of normal operation, pointers referring to memory outside the QVM are accessed.
 
