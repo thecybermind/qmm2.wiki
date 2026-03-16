@@ -6,8 +6,6 @@ The `game_XYZ.h` file should define any engine (e.g. `G_PRINT`) and mod (e.g. `G
 The `game_XYZ.cpp` file should define the following:
 
 ##### All games:
-* `GEN_GAME_EXTS(XYZ);`  
-    This macro forward declares all the below functions/variables.
 * `GEN_GAME_QMM_MSGS(XYZ);`  
     This macro defines internal arrays used by QMM to find the correct values for engine/mod messages that it uses directly.
 * `GEN_GAME_FUNCS(XYZ);` or `GEN_GAME_FUNCS_QVM(XYZ);`  
