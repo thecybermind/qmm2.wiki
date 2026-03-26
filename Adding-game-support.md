@@ -25,6 +25,7 @@ struct JK2MP_GameSupport : public GameSupport {
 	virtual const char* DefaultDLLName() { return "jk2mpgame" MOD_DLL; }
 	virtual const char* DefaultQVMName() { return "vm/jk2mpgame.qvm"; }
 	virtual const char* DefaultModDir() { return "base"; }
+	virtual const char* ModCvar() { return "fs_game"; }
 	virtual const char* GameName() { return "Jedi Knight 2: Jedi Outcast (MP)"; }
 	virtual const char* GameCode() { return "JK2MP"; }
 
@@ -131,6 +132,11 @@ All games should implement:
 * `const char* DefaultModDir()`  
     This function should return the default mod directory used by the game (e.g. `"baseq3"`, `"main"`, etc).
 	
+* `const char* ModCvar()`
+    This function should return the cvar name the engine uses to set the mod.
+
+    The base class' implementation of this function returns `"fs_game"` which is used by most Quake 3-based engines. You only need to include an implementation for this function if the game uses a different cvar.
+
 * `const char* GameName()`  
     This function should return the full name of the game.
 
@@ -153,7 +159,7 @@ QVM games need to implement:
 * `const char* DefaultQVMName()`  
     This function should return the QVM file path expected by the engine.
 	
-	The base class' implementation of this returns `nullptr`, which signals to QMM that this game does not support QVMs.
+	The base class' implementation of this function returns `nullptr`, which signals to QMM that this game does not support QVMs.
 
 * `int QVMSyscall(uint8_t* membase, int cmd, int* args)`  
     This is called by `qvm_exec` whenever the QVM calls an engine syscall/trap.
