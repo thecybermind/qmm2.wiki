@@ -81,13 +81,13 @@ The code segment is then accessed using a qvmop_t\*, so pointer arithmetic makes
 
 Note: The Quake 3 engine loads instructions into memory exactly as they are in the file (no padding, no space for unused param, etc). It then goes through and makes a separate array to track instruction index vs code segment offset. This allows them to easily jump to a specific instruction while still keeping the instructions at variable length. For ease of code and understanding, I opted for having just a single view into the "enlarged" code segment.
 
-Also of note, the [Quake 3 VM assembler](https://code.idtech.space/id/quake3/src/branch/master/q3asm/q3asm.c#L942) adds [0x10000 bytes (64KiB)](https://code.idtech.space/id/quake3/src/branch/master/q3asm/q3asm.c#L175) to the end of the bss segment for a stack, while the Q3 VM interpreter assumes a stack size of [0x20000 bytes (128KiB)](https://code.idtech.space/id/quake3/src/branch/master/code/qcommon/vm.c#L433). This is generally OK, as the Quake 3 engine rounds the data segment size up to the nearest power of 2, so that extra space generally covers the extra 0x10000 bytes for the stack. This is fixed in ioQuake3, however, as both sides use 0x10000 bytes. QMM also uses 0x10000.
-
 ### Copy code segment into memory
 Now with that out of the way, you can load the code segment into memory by looping through each byte of the code segment in the file and copying it to each qvmop_t->op, followed by a 4 or 1 byte param in the file (based on the above Parameter Size table) being copied into the associated qvmop_t->param.
 
 ### Copy data segment into memory
 The data segment is copied directly from the file's data segment into memory, for a total length of header->datalen + header->litlen (the bss segment is not actually in the file since it is all uninitialized anyway).
+
+Also of note, the [Quake 3 VM assembler](https://code.idtech.space/id/quake3/src/branch/master/q3asm/q3asm.c#L942) adds [0x10000 bytes (64KiB)](https://code.idtech.space/id/quake3/src/branch/master/q3asm/q3asm.c#L175) to the end of the bss segment for a stack, while the Q3 VM interpreter assumes a stack size of [0x20000 bytes (128KiB)](https://code.idtech.space/id/quake3/src/branch/master/code/qcommon/vm.c#L433). This is generally OK, as the Quake 3 engine rounds the data segment size up to the nearest power of 2, so that extra space generally covers the extra 0x10000 bytes for the stack. This is fixed in ioQuake3, however, as both sides use 0x10000 bytes. QMM also uses 0x10000.
 
 ## Executing the QVM
 Before we begin, we should go over once again how it is laid out in memory:
