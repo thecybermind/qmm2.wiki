@@ -14,7 +14,7 @@
 | Return to Castle Wolfenstein (SP) | RTCWSP | vmMain | | ✔️ | 64-bit support with [ioRTCW](https://github.com/iortcw/iortcw) |
 | SiN | SIN | GetGameAPI | | ❌ | |
 | Soldier of Fortune II: Double Helix (MP) | SOF2MP | vmMain | ✔️ | ❌ | no 64-bit engine known |
-| Soldier of Fortune II: Double Helix (SP) | SOF2MP | GetGameAPI | | ❌ | no SDK, not all imports/exports known. no 64-bit engine known |
+| Soldier of Fortune II: Double Helix (SP) | SOF2SP | GetGameAPI | | ❌ | no SDK, not all imports/exports known. no 64-bit engine known |
 | Star Trek Voyager: Elite Force (SP) | STVOYSP | GetGameAPI | | ❌ | no 64-bit engine known |
 | Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | vmMain | ✔️ | ❓ | 64-bit support with [efport](http://thilo.tjps.eu/efport-progress/) untested/unsupported (unsure if it is even completed) |
 | Star Trek: Elite Force II | STEF2 | GetGameAPI | | ❌ | no 64-bit engine known |
