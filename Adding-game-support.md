@@ -19,8 +19,8 @@ struct JK2MP_GameSupport : public GameSupport {
 	virtual int QMMEngMsg(int msg) { return qmm_eng_msgs[msg]; }
 	virtual int QMMModMsg(int msg) { return qmm_mod_msgs[msg]; }
 
-	virtual intptr_t syscall(intptr_t, ...);
-	virtual intptr_t vmMain(intptr_t, ...);
+	virtual intptr_t syscall_args(intptr_t, intptr_t* args);
+	virtual intptr_t vmMain_args(intptr_t, intptr_t* args);
 
 	virtual const char* DefaultDLLName() { return "jk2mpgame" MOD_DLL; }
 	virtual const char* DefaultQVMName() { return "vm/jk2mpgame.qvm"; }
@@ -100,14 +100,14 @@ All games should implement:
 	
 	Typically, the implementation should just be: `return qmm_mod_msgs[msg];`
 
-* `intptr_t XYZ_syscall(intptr_t cmd, ...)`  
+* `intptr_t XYZ_syscall_args(intptr_t cmd, intptr_t* args)`  
     This is called by QMM and by plugins in order to pass calls to the engine.
 	
 	This is where plugin polyfills should be handled, if needed.
 	
 	This should directly call into the engine.
 
-* `intptr_t XYZ_vmMain(intptr_t cmd, ...)`  
+* `intptr_t XYZ_vmMain_args(intptr_t cmd, intptr_t* args)`  
     This is called by QMM and by plugins in order to pass calls to the mod.
 	
 	This should directly call into the mod.
@@ -171,6 +171,15 @@ QVM games need to implement:
 To create an object of type `XYZ_GameSupport` and export it, you can use the following macro:
 
     GEN_GAME_OBJ(XYZ);
+
+##### Already-defined functions:
+These functions are defined inline, and you do not need to implement your own:
+
+* `intptr_t XYZ_syscall(intptr_t cmd, ...)`  
+    This forwards arguments to `XYZ_syscall_args`.
+
+* `intptr_t XYZ_vmMain_args(intptr_t cmd, intptr_t* args)`  
+    This forwards arguments to `XYZ_vmMain_args`.
 
 ### `game_api.cpp`
 You also need to add some lines in `game_api.cpp`:
