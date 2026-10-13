@@ -1,6 +1,6 @@
-Each game that QMM supports (this document will use the placeholder short-code "`XYZ`") gets a `src/game_XYZ.cpp` file and a `include/game_XYZ.h` file. These are the only files in QMM that will include XYZ's SDK, and nothing else in QMM (only plugins) should include `game_XYZ.h`.
+Each game that QMM supports (this document will use the placeholder short-code "`XYZ`") gets a `src/game_XYZ.cpp` file and a `include/game_XYZ.hpp` file. These are the only files in QMM that will include XYZ's SDK, and nothing else in QMM (only plugins) should include `game_XYZ.hpp`.
 
-The `game_XYZ.h` file should define any engine (e.g. `G_PRINT`) and mod (e.g. `GAME_INIT`) constants (if they are not defined by the SDK, in particular those that QMM uses for GetGameAPI games), including any additional ones handled by QMM as polyfills.
+The `game_XYZ.hpp` file should define any engine (e.g. `G_PRINT`) and mod (e.g. `GAME_INIT`) constants (if they are not defined by the SDK, in particular those that QMM uses for GetGameAPI games), including any additional ones handled by QMM as polyfills.
 
 # `game_XYZ.cpp`
 The `game_XYZ.cpp` file defines a game support class that inherits from the pure virtual `GameSupport` base class. This game support class must implement several public members functions.
@@ -176,10 +176,10 @@ To create an object of type `XYZ_GameSupport` and export it, you can use the fol
 These functions are defined inline, and you do not need to implement your own:
 
 * `intptr_t XYZ_syscall(intptr_t cmd, ...)`  
-    This forwards arguments to `XYZ_syscall_args`.
+    This forwards variable arguments to `XYZ_syscall_args`.
 
-* `intptr_t XYZ_vmMain_args(intptr_t cmd, intptr_t* args)`  
-    This forwards arguments to `XYZ_vmMain_args`.
+* `intptr_t XYZ_vmMain(intptr_t cmd, intptr_t* args)`  
+    This forwards variable arguments to `XYZ_vmMain_args`.
 
 ### `game_api.cpp`
 You also need to add some lines in `game_api.cpp`:
