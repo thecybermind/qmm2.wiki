@@ -150,8 +150,8 @@ Each plugin receives a struct filled with helper functions that plugins might fi
 
 ```C
 typedef struct {
-    void (*pfnWriteQMMLog)(plugin_id plid, const char* text, int severity);                                    // write to the QMM log
-    char* (*pfnVarArgs)(plugin_id plid, const char* format, ...);                                              // simple vsprintf helper with rotating buffer
+    void (*pfnWriteQMMLog)(plugin_id plid, int severity, const char* fmt, ...);                                // write to the QMM log
+    const char* (*pfnVarArgs)(plugin_id plid, const char* fmt, ...);                                           // simple vsprintf helper with rotating buffer
     int (*pfnIsQVM)(plugin_id plid);                                                                           // returns 1 if the mod is QVM
     const char* (*pfnEngMsgName)(plugin_id plid, intptr_t msg);                                                // get the string name of a syscall code
     const char* (*pfnModMsgName)(plugin_id plid, intptr_t msg);                                                // get the string name of a vmMain code
@@ -184,13 +184,13 @@ Here is what each of them does:
 
 * <a name="pfnWriteQMMLog"></a>`pfnWriteQMMLog` / `QMM_WRITEQMMLOG`  
     ```C
-    void QMM_WRITEQMMLOG(const char* text, int severity);
+    void QMM_WRITEQMMLOG(int severity, const char* fmt, ...);
     ```
-    Write to the QMM logfile with the given string and log level, which is a value of these, in order of increasing importance: `QMMLOG_TRACE`, `QMMLOG_DEBUG`, `QMMLOG_INFO`, `QMMLOG_NOTICE`, `QMMLOG_WARNING`, `QMMLOG_ERROR`, or `QMMLOG_FATAL`.
+    Write to the QMM logfile with the given log level and format string. The log level can be a value of these, in order of increasing importance: `QMMLOG_TRACE`, `QMMLOG_DEBUG`, `QMMLOG_INFO`, `QMMLOG_NOTICE`, `QMMLOG_WARNING`, `QMMLOG_ERROR`, or `QMMLOG_FATAL`.
 
 * `pfnVarArgs` / `QMM_VARARGS`  
     ```C
-    char* QMM_VARARGS(const char* format, ...);
+    const char* QMM_VARARGS(const char* fmt, ...);
     ```
     Takes arguments in sprintf style using an internal rotating buffer that it returns.
 
@@ -333,7 +333,7 @@ Here is what each of them does:
 
 * <a name="pfnGetConfigString"></a>`pfnGetConfigString` / `QMM_GETCONFIGSTRING`  
     ```C
-    void (*pfnGetConfigString)(intptr_t argn, char* buf, intptr_t buflen);
+    void QMM_GETCONFIGSTRING(intptr_t argn, char* buf, intptr_t buflen);
     ```
     Gets a given configstring from the engine.
 
@@ -398,7 +398,7 @@ Here is what each of them does:
     ```
 	This returns the current loaded mod directory based on the engine-specific cvar (typically `fs_game` or `game`).
 
-        This returns the permanent value stored internally by QMM, so there are no life-time issues.
+    This returns the permanent value stored internally by QMM, so there are no life-time issues.
 
 ## plugin_vars
 Each plugin receives a struct filled with variables that plugins may use. This type is defined as:
