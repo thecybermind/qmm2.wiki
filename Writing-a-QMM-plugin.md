@@ -111,7 +111,7 @@ In addition to the `QMM_RET` macros above to assist with setting `results->resul
     ```C
     // highest result so far (only tracks results from Pre hooks)
     plugin_res high_result;
-    #define QMM_VAR_HIGH_RES()    (results->highresult)    // get the current highest QMM result value while inside a QMM_x (pre) call
+    #define QMM_VAR_HIGH_RES()    (results->high_result)    // get the current highest QMM result value while inside a QMM_x (pre) call
     ```
     This variable stores the highest result so far in the call chain (it is only updated in pre-hooks).
 
