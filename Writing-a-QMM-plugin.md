@@ -115,7 +115,7 @@ In addition to the `QMM_RET` macros above to assist with setting `results->resul
     ```
     This variable stores the highest result so far in the call chain (it is only updated in pre-hooks).
 
-    This value is rather situational, as a plugin later in the list, or even the mod/engine call itself, could modify this. It can be useful in a `_Post` callback (e.g. `QMM_syscall_Post`) to see what the original engine/mod call returned, in case you care about that rather than what a plugin might have set.
+    In pre hooks, this value is simply the highest value encountered so far. As a result, this is more useful in a `_Post` callback (e.g. `QMM_syscall_Post`) to see if the original engine/mod function was called or not. From there, you can use the next 2 variables/macros to get a possible return value.
 
 * <a name="final_return"></a>`final_return` / `QMM_VAR_FINAL_RETURN(cast)`  
     ```C
@@ -126,8 +126,8 @@ In addition to the `QMM_RET` macros above to assist with setting `results->resul
     This variable stores the currently-to-be-returned value from the call chain. Every subsequent plugin that uses `QMM_OVERRIDE` or `QMM_SUPERCEDE` results will set a new value for this variable.
 
     ```C
-    C_DLLEXPORT intptr_t QMM_vmMain_Post(intptr_t cmd, intptr_t* args) {
-        // return value from GAME_CLIENT_CONNECT is a string to show the kicked player. NULL allows connection.
+    C_DLLEXPORT intptr_t QMM_vmMain_Post(result_vars* results, intptr_t cmd, intptr_t* args) {
+        // return value from GAME_CLIENT_CONNECT in some games is a string to show the kicked player. NULL allows connection.
         if (cmd == GAME_CLIENT_CONNECT) {
             const char* kickmsg = QMM_VAR_FINAL_RETURN(const char*);
             if (!kickmsg)
@@ -683,7 +683,7 @@ void new_die_real(gentity_t* self, gentity_t* inflictor, gentity_t* attacker, in
 // function pointer for new ent->die function (default to new_die_real)
 void (*new_die)(gentity_t*, gentity_t*, gentity_t*, int, int) = new_die_real;
 
-C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
+C_DLLEXPORT intptr_t QMM_vmMain(result_vars* results, intptr_t cmd, intptr_t* args) {
     if (cmd == GAME_INIT) {
         // if QVM, register QVM func ID for new_die. don't overwrite pointer if not QVM
         if (QMM_ISQVM(PLID))
