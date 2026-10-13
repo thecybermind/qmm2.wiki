@@ -714,4 +714,43 @@ C_DLLEXPORT int QMM_QVMHandler(int func, int* args) {
 
 # Notes
 
+## Changes
 Prior versions of the QMM API used different type names that ended with `_t`. To reduce clashes with reserved symbol names, they have all been renamed to the ones shown in this document. If you are using the old types, you should see deprecation messages along with the new types.
+
+## Quake 2 differences
+Most Quake 2 games (QUAKE2, Q2R, SIN) will only pass server commands to the gamedll when run with the "sv" server command built into the engine. For example, to get the output of "qmm help" on a Quake 2 server, you will need to run:
+
+    sv qmm help
+
+This "sv" argument is passed directly to the gamedll as-is, so make sure to check for "sv" in your `GAME_CONSOLE_COMMAND` handler before jumping to the next argument for the actual command, like:
+
+    // handle stripper_dump command
+    else if (cmd == GAME_CONSOLE_COMMAND) {
+        const char* arg = QMM_ARGV2(0);
+        
+        // if command is "sv", then check the next arg
+        if (str_striequal(arg, "sv"))
+            arg = QMM_ARGV2(1);
+
+        if (str_striequal(arg, "stripper_dump") || str_striequal(arg, "/stripper_dump")) {
+            // do whatever
+        }
+    }
+
+Note that stripper_qmm also checks for the command with a leading "/" since some engines automatically prepend this to commands. This is the general best practice for generically handling server commands.
+
+Another Quake 2 game, Soldier of Fortune, does not provide any gamedll command functionality. To fake it, QMM uses the `cvarcommand_t` field of the cvars in this engine. Whenever the value of a cvar is changed that has a `cvarcommand_t` callback function pointer, it will be executed. QMM will then grab the string value of the cvar, split it into args, call QMM's vmMain(GAME_CONSOLE_COMMAND) handler and provide the args through the normal `G_ARGC`/`G_ARGC`/`G_ARGS` mechanisms. QMM provides a simple way to "register" server commands for plugins for `GAME_SOF`, where you only need to add 1 call in `GAME_INIT`:
+
+    #if defined(GAME_SOF)
+        // register cmd for SOF
+        // void G_QMM_REGISTER_CONSOLE_COMMAND(const char *cmd)
+        g_syscall(G_QMM_REGISTER_CONSOLE_COMMAND, "stripper_dump");
+    #endif
+ 
+After this, the standard `GAME_CONSOLE_COMMAND` you already have for all the other game engines will work the same. The only caveat is that arg-less commands will not work, as the cvar callback is only fired when the cvar value is changed, requiring a dummy argument to trigger, like:
+
+    stripper_dump x
+
+instead of just:
+
+    stripper_dump
