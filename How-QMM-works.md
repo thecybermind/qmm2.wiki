@@ -1,5 +1,5 @@
 # Background
-id Tech 3 games work by having a closed-source game engine (yes, most of these have since been released), generally with an open-source game logic DLL. This is how the modding community generally existed/exists for many of these games.
+idTech2 and idTech3 games work by having a closed-source game engine (yes, most of these have since been released), generally with an open-source game logic DLL. This is how the modding community generally existed/exists for many of these games.
 
 You can change the client and server game logic, compile the DLLs, put them inside a new folder like "mycoolmod", zip it up and release it. Other people can play it by putting the folder into their game directory (e.g. "C:\Program Files (x86)\Quake 3 Arena\mycoolmod\") and load "mycoolmod" as the mod to play.
 
@@ -14,7 +14,7 @@ There are 2 primary systems for mod/engine interaction:
 1. dllEntry / vmMain / syscall
 2. GetGameAPI / import+export
 
-QMM was originally written when 1 (vmMain) was the only system I knew of for Quake 3 engine-based games. 2 (GetGameAPI) was originally designed for Quake 2 and games based on that engine (including Half-life), but is used by a significant number of Quake 3 engine-based games as well (primarily ones that weren't designed to be modded, such as most single players campaigns or those with scripting-based modding).
+QMM was originally written when 1 (vmMain) was the only system I knew of for Quake 3 engine-based games. 2 (GetGameAPI) was originally designed for Quake 2 and games based on that engine (including Half-life), but is used by a significant number of Quake 3 engine-based games as well (primarily ones that weren't designed to be modded in the gamedll style, such as most single players campaigns or those with scripting-based modding).
 
 ## dllEntry / vmMain / syscall
 
@@ -96,31 +96,32 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 `dllEntry`-based games:
 | Game | Short code | Windows DLL | Linux SO | QVM file | Exe hints |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Call of Duty (Multiplayer) | CODMP | game_mp_x86.dll | game.mp.i386.so | | "codmp", "cod_" |
-| Call of Duty: United Offensive (Multiplayer) | CODUOMP | uo_game_mp_x86.dll | game.mp.uo.i386.so | | "coduo" |
+| Call of Duty (Multiplayer) | CODMP | game_mp_x86.dll | game.mp.i386.so | | "codmp", "cod_lnxded" |
+| Call of Duty: United Offensive (Multiplayer) | CODUOMP | uo_game_mp_x86.dll | game.mp.uo.i386.so | | "coduomp", "coduo_lnxded" |
 | Call of Duty v1.1 (Multiplayer) | COD11MP | game_mp_x86.dll | game.mp.i386.so | | \<none\> |
-| Jedi Knight 2: Jedi Outcast (Multiplayer) | JK2MP | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm | "jk2" |
-| Jedi Knight: Jedi Academy (Multiplayer) | JAMP | jampgamex86.dll | jampgamei386.so | | "ja" |
-| Quake 3 Arena | Q3A | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "q3ded", "quake3" |
-| Return to Castle Wolfenstein (Multiplayer) | RTCWMP | qagame_mp_x86.dll | qagame.mp.i386.so | vm/qagame.mp.qvm | "mp" |
-| Return to Castle Wolfenstein (Singleplayer) | RTCWSP | qagamex86.dll / qagame_sp_x86.dll | qagamei386.so / qagame_sp_i386.so | | "sp" |
-| Soldier of Fortune 2 (Multiplayer) | SOF2MP | sof2mp_gamex86.dll | sof2mp_gamei386.so | vm/sof2mp_game.qvm | "mp" |
-| Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "stvoy" |
+| Jedi Knight 2: Jedi Outcast (Multiplayer) | JK2MP | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm | "jk2mp", "jk2ded" |
+| Jedi Knight: Jedi Academy (Multiplayer) | JAMP | jampgamex86.dll, "ojkXXXXX.tmp" | jampgamei386.so | | "jamp", "openjk", "openjkded" |
+| Quake 3 Arena | Q3A | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "quake3", "q3ded" |
+| Return to Castle Wolfenstein (Multiplayer) | RTCWMP | qagame_mp_x86.dll | qagame.mp.i386.so | vm/qagame.mp.qvm | "wolfmp", "wolfded" |
+| Return to Castle Wolfenstein (Singleplayer) | RTCWSP | qagamex86.dll / qagame_sp_x86.dll | qagamei386.so / qagame_sp_i386.so | | "wolfsp" |
+| Soldier of Fortune 2 (Multiplayer) | SOF2MP | sof2mp_gamex86.dll | sof2mp_gamei386.so | vm/sof2mp_game.qvm | "sof2mp", "sof2ded" |
+| Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "stvoyhm" |
 | Wolfenstein: Enemy Territory | WET | qagame_mp_x86.dll | qagame.mp.i386.so | | "et" |
 
 `GetGameAPI`-based games:
 | Game | Short code | Windows DLL | Linux SO | Exe hints |
 | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Jedi Knight 2: Jedi Outcast (Singleplayer) | JK2SP | jk2gamex86.dll | jk2gamei386.so | "jk2" |
-| Jedi Knight: Jedi Academy (Singleplayer) | JASP | jagamex86.dll | jagamei386.so | "ja" |
+| Jedi Knight 2: Jedi Outcast (Singleplayer) | JK2SP | jk2gamex86.dll | jk2gamei386.so | "jk2sp", "openjo_sp" |
+| Jedi Knight: Jedi Academy (Singleplayer) | JASP | jagamex86.dll | jagamei386.so | "jasp", "openjk_sp" |
 | Medal of Honor: Allied Assault | MOHAA | gamex86.dll | gamei386.so | "mohaa" |
 | Medal of Honor: Spearhead | MOHSH | gamex86.dll | gamei386.so | "spear" |
 | Medal of Honor: Breakthrough | MOHBT | gamex86.dll | gamei386.so | "break" |
-| Quake 2 | QUAKE2 | gamex86.dll | gamei386.so | "q2", "quake2" |
+| Quake 2 | QUAKE2 | gamex86.dll | gamei386.so | "quake2", "q2ded" |
 | Quake 2: Remastered | Q2R | game_x64.dll | | "quake2ex" |
 | SiN | SIN | gamex86.dll | gamei386.so | "sin" |
+| Soldier of Fortune | SOF | gamex86.dll | | "sof" |
 | Soldier of Fortune 2 (Singleplayer) | SOF2SP | gamex86.dll | | "sof2" |
-| Star Trek: Elite Force II | STEF2 | gamex86.dll | gamei386.so | "ef" |
+| Star Trek: Elite Force II | STEF2 | gamex86.dll | gamei386.so | "ef2" |
 | Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | efgamex86.dll | efgamei386.so | "stvoy" |
 
 If the user specifies an engine in the config file, QMM will go through the appropriate table (based on which function it initially loaded from), and compare the short codes until it finds a match. If a match is found, the engine detection is over. Keep in mind: if the user selects the wrong engine, the game will likely crash shortly, as QMM trusts that the config file was made correctly.
