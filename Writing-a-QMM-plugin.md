@@ -12,17 +12,18 @@ This file provides all the various types, macros, and function signatures that w
 To start with, a plugin needs to create an instance of the `plugin_info` struct, which contains information about the plugin. It is defined as such:
 
 ```C++
+// Plugin info to pass back to QMM
 typedef struct {
-    intptr_t pifv_major;        // major plugin interface version
-    intptr_t pifv_minor;        // minor plugin interface version
-    const char* name;           // name of plugin
-    const char* version;        // version of plugin
-    const char* desc;           // description of plugin
-    const char* author;         // author of plugin
-    const char* url;            // website of plugin
-    const char* logtag;         // log tag
-    intptr_t reserved1;         // reserved
-    intptr_t reserved2;         // reserved
+    intptr_t pifv_major;    // Major plugin interface version
+    intptr_t pifv_minor;    // Minor plugin interface version
+    const char* name;       // Name of plugin (shows in "qmm list")
+    const char* version;    // Version of plugin (shows in "qmm list")
+    const char* desc;       // Description of plugin (shows in "qmm plugininfo #")
+    const char* author;     // Author of plugin (shows in "qmm plugininfo #")
+    const char* url;        // Website of plugin (shows in "qmm plugininfo #")
+    const char* logtag;     // Log tag (shows in qmm2.log)
+    intptr_t reserved1;     // Reserved
+    intptr_t reserved2;     // Reserved
 } plugin_info;
 ```
 
@@ -32,14 +33,14 @@ The [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro assumes this `plugin_info` insta
 
 ```C++
 plugin_info g_plugininfo = {
-    QMM_PIFV_MAJOR,                             // plugin interface version major
-    QMM_PIFV_MINOR,                             // plugin interface version minor
-    "Stub_QMM",                                 // name of plugin
-    STUB_QMM_VERSION,                           // version of plugin
-    "Stub/test plugin",                         // description of plugin
-    STUB_QMM_BUILDER,                           // author of plugin
-    "https://github.com/thecybermind/stub_qmm", // website of plugin
-    "STUB",                                     // log tag
+    QMM_PIFV_MAJOR,                             // Major plugin interface version
+    QMM_PIFV_MINOR,                             // Minor plugin interface version
+    "Stub_QMM",                                 // Name of plugin
+    STUB_QMM_VERSION,                           // Version of plugin
+    "Stub/test plugin",                         // Description of plugin
+    STUB_QMM_BUILDER,                           // Author of plugin
+    "https://github.com/thecybermind/stub_qmm", // Website of plugin
+    "STUB",                                     // Log tag
 };
 ```
 
@@ -49,11 +50,11 @@ Each plugin has the ability to set a "result" flag in each of the main callbacks
 The `plugin_res` enum consists of:
 
 ```C
-QMM_UNUSED = -2,        // default value, output a warning message in logs, do not use, but otherwise functions like QMM_IGNORED
-QMM_ERROR = -1,         // output an error message in logs, but otherwise functions like QMM_IGNORED
-QMM_IGNORED = 0,        // this plugin doesn't need special handling
-QMM_OVERRIDE,           // this plugin has overridden the return value
-QMM_SUPERCEDE           // this plugin has overridden the return value AND wants the original function to not be called
+QMM_UNUSED = -2,        // Do not explicitly set. This is the default value and using it will output a warning message in logs.
+QMM_ERROR = -1,         // Output an error message in logs, but otherwise functions like QMM_IGNORED.
+QMM_IGNORED = 0,        // This plugin callback doesn't need special handling.
+QMM_OVERRIDE,           // This plugin callback has overridden the return value.
+QMM_SUPERCEDE,          // This plugin callback has overridden the return value AND wants the real function to not be called.
 ```
 
 * `QMM_UNUSED`  
@@ -65,17 +66,23 @@ The plugin does not require special handling from QMM for this call.
 * `QMM_OVERRIDE`  
 The plugin would like its function return value to be used when the actual call is returned to the caller at the end of the call chain.
 * `QMM_SUPERCEDE`  
-Does what `QMM_OVERRIDE` does, plus it *blocks* the actual call from happening to the target callee.
+Does what `QMM_OVERRIDE` does, plus it *blocks* the actual call from happening to the real destination.
 
 There are macros to facilitate setting this result flag alongside a return statement, using a `result_vars` pointer passed to each callback named `results`:
 
 ```C
-#define QMM_SET_RESULT(res)         results->result = (plugin_res)(res) // set result flag to "res"
-#define QMM_RETURN(res, ret)        return (QMM_SET_RESULT(res), (ret)) // set result flag to "res" and return "ret"
-#define QMM_RET_ERROR(ret)          QMM_RETURN(QMM_ERROR, (ret))        // output an error message in logs, but otherwise functions like QMM_IGNORED, and return "ret"
-#define QMM_RET_IGNORED(ret)        QMM_RETURN(QMM_IGNORED, (ret))      // this plugin doesn't need special handling, and return "ret"
-#define QMM_RET_OVERRIDE(ret)       QMM_RETURN(QMM_OVERRIDE, (ret))     // this plugin has overridden the return value, and return "ret"
-#define QMM_RET_SUPERCEDE(ret)      QMM_RETURN(QMM_SUPERCEDE, (ret))    // this plugin has overridden the return value AND wants the original function to not be called, and return "ret"
+// Set result flag to "res"
+#define QMM_SET_RESULT(res)         results->result = (plugin_res)(res)
+// Set result flag to "res" and return "ret"
+#define QMM_RETURN(res, ret)        return (QMM_SET_RESULT(res), (ret))
+// Set result flag to QMM_ERROR (output an error message in logs, but otherwise functions like QMM_IGNORED), and return "ret"
+#define QMM_RET_ERROR(ret)          QMM_RETURN(QMM_ERROR, (ret))
+// Set result flag to QMM_IGNORED, and return "ret"
+#define QMM_RET_IGNORED(ret)        QMM_RETURN(QMM_IGNORED, (ret))
+// Set result flag to QMM_OVERRIDE (replace the return value of the real call), and return "ret"
+#define QMM_RET_OVERRIDE(ret)       QMM_RETURN(QMM_OVERRIDE, (ret))
+// Set result flag to QMM_SUPERCEDE (block the real call and replace the return value of the real call), and return "ret"
+#define QMM_RET_SUPERCEDE(ret)      QMM_RETURN(QMM_SUPERCEDE, (ret))
 ```
 
 So in order to return a value of `1` while setting the result flag to `QMM_OVERRIDE`, you could use any of the following lines:
@@ -86,7 +93,7 @@ QMM_RETURN(QMM_OVERRIDE, 1);
 QMM_RET_OVERRIDE(1);
 ```
 
-It's usually easiest to use the `QMM_RET_*` macros. The general return from most callbacks should be:
+It's usually easiest to use the `QMM_RET_*` macros. The default return from unhandled callbacks should be:
 
 ```C
 QMM_RET_IGNORED(0);
@@ -96,12 +103,16 @@ QMM_RET_IGNORED(0);
 Each primary plugin callback (`QMM_syscall`, `QMM_syscall_Post`, `QMM_vmMain`, and `QMM_vmMain_Post`) has a `result_vars` pointer argument passed to it named results.
 
 ```C
-// struct of vars for QMM plugin results
+/* Struct of vars for QMM plugin results */
 typedef struct {
-    plugin_res result;              // result variable that this callback sets
-    plugin_res high_result;         // highest result so far (only tracks results from Pre hooks)
-    intptr_t final_return;          // int that holds the current value to be returned from a function call (updated by QMM_OVERRIDE/QMM_SUPERCEDE in all hooks)
-    intptr_t real_return;           // int that holds the real mod/engine return value (if called, only available in _Post hooks)
+    // Result variable that this callback sets.
+    plugin_res result;
+    // Highest result so far (only tracks results from Pre hooks).
+    plugin_res high_result;
+    // Integer that holds the current value to be returned from a function call (updated by QMM_OVERRIDE/QMM_SUPERCEDE in all hooks).
+    intptr_t final_return;
+    // Integer that holds the real mod/engine return value (if called, only available in _Post hooks).
+    intptr_t real_return;
 } result_vars;
 ```
 
@@ -109,9 +120,8 @@ In addition to the `QMM_RET` macros above to assist with setting `results->resul
 
 * <a name="high_result"></a>`high_result` / `QMM_VAR_HIGH_RES()`  
     ```C
-    // highest result so far (only tracks results from Pre hooks)
-    plugin_res high_result;
-    #define QMM_VAR_HIGH_RES()    (results->high_result)    // get the current highest QMM result value while inside a QMM_x (pre) call
+	// Get the current highest QMM result value while inside a QMM_x (pre) call
+	#define QMM_VAR_HIGH_RES()          (results->high_result)
     ```
     This variable stores the highest result so far in the call chain (it is only updated in pre-hooks).
 
@@ -119,9 +129,8 @@ In addition to the `QMM_RET` macros above to assist with setting `results->resul
 
 * <a name="final_return"></a>`final_return` / `QMM_VAR_FINAL_RETURN(cast)`  
     ```C
-    // int that holds the current value to be returned from a function call (updated by QMM_OVERRIDE/QMM_SUPERCEDE in all hooks)
-    intptr_t final_return;
-    #define QMM_VAR_FINAL_RETURN(cast)  ((cast)(results->final_return))     // get the value to be passed to the caller (from override/supercede or original call), with given cast
+	// Get the value to be passed to the caller (from override/supercede or original call), with given cast
+	#define QMM_VAR_FINAL_RETURN(cast)  ((cast)(results->final_return))
     ```
     This variable stores the currently-to-be-returned value from the call chain. Every subsequent plugin that uses `QMM_OVERRIDE` or `QMM_SUPERCEDE` results (also the original call if not superceded) will set a new value for this variable.
 
@@ -139,9 +148,8 @@ In addition to the `QMM_RET` macros above to assist with setting `results->resul
     ```
 * <a name="real_return"></a>`real_return` / `QMM_VAR_REAL_RETURN(cast)`  
     ```C
-    // int that holds the real mod/engine return value (if called, only available in _Post hooks)
-    intptr_t real_return;
-    #define QMM_VAR_REAL_RETURN(cast)   ((cast)(results->real_return))    // get the actual return value of a real call while inside a QMM_x_Post call, with given cast
+	// Get the actual return value of a real call while inside a QMM_x_Post call, with given cast
+	#define QMM_VAR_REAL_RETURN(cast)   ((cast)(results->real_return))
     ```
     This variable stores the actual return value from the real engine/mod call, assuming it was not blocked by a `QMM_SUPERCEDE` result beforehand. This defaults to `0` in pre-hooks as well as in _Post hooks if the real call was superceded (which can be determined using `QMM_VAR_HIGH_RES()`).
 
@@ -149,30 +157,31 @@ In addition to the `QMM_RET` macros above to assist with setting `results->resul
 Each plugin receives a struct filled with helper functions that plugins might find useful. This type is defined as:
 
 ```C
+/* Prototype struct for QMM plugin utility functions */
 typedef struct {
-    void (*pfnWriteQMMLog)(plugin_id plid, int severity, const char* fmt, ...);                                // write to the QMM log
-    const char* (*pfnVarArgs)(plugin_id plid, const char* fmt, ...);                                           // simple vsprintf helper with rotating buffer
-    int (*pfnIsQVM)(plugin_id plid);                                                                           // returns 1 if the mod is QVM
-    const char* (*pfnEngMsgName)(plugin_id plid, intptr_t msg);                                                // get the string name of a syscall code
-    const char* (*pfnModMsgName)(plugin_id plid, intptr_t msg);                                                // get the string name of a vmMain code
-    intptr_t (*pfnGetIntCvar)(plugin_id plid, const char* cvar);                                               // get the int value of a cvar
-    const char* (*pfnGetStrCvar)(plugin_id plid, const char* cvar);                                            // get the str value of a cvar
-    const char* (*pfnGetGameEngine)(plugin_id plid);                                                           // return the QMM short code for the game engine
-    void (*pfnArgv)(plugin_id plid, intptr_t argn, char* buf, intptr_t buflen);                                // call G_ARGV, but can handle both engine styles
-    const char* (*pfnInfoValueForKey)(plugin_id plid, const char* userinfo, const char* key);                  // same as SDK's Info_ValueForKey
-    const char* (*pfnConfigGetStr)(plugin_id plid, const char* key);                                           // get a string config entry
-    int (*pfnConfigGetInt)(plugin_id plid, const char* key);                                                   // get an int config entry
-    int (*pfnConfigGetBool)(plugin_id plid, const char* key);                                                  // get a bool config entry
-    const char** (*pfnConfigGetArrayStr)(plugin_id plid, const char* key);                                     // get an array-of-strings config entry (array terminated with a null pointer)
-    int* (*pfnConfigGetArrayInt)(plugin_id plid, const char* key);                                             // get an array-of-ints config entry (array starts with remaining length)
-    void (*pfnGetConfigString)(plugin_id plid, intptr_t index, char* buf, intptr_t buflen);                    // call G_GET_CONFIGSTRING, but can handle both engine styles
-    int (*pfnPluginBroadcast)(plugin_id plid, const char* message, void* buf, intptr_t buflen);                // broadcast a message to plugins' QMM_PluginMessage functions
-    int (*pfnPluginSend)(plugin_id plid, plugin_id to_plid, const char* message, void* buf, intptr_t buflen);  // send a message to a specific plugin's QMM_PluginMessage function
-    int (*pfnQVMRegisterFunc)(plugin_id plid);                                                                 // register a new QVM function ID to the calling plugin (0 if unsuccessful)
-    int (*pfnQVMExecFunc)(plugin_id plid, int funcid, int argc, int* argv);                                    // exec a given QVM function function ID
-    const char* (*pfnArgv2)(plugin_id plid, intptr_t argn);                                                    // same as pfnArgv except returns value
-    const char* (*pfnGetConfigString2)(plugin_id plid, intptr_t index);                                        // same as pfnGetConfigString except returns value
-    const char* (*pfnModDir)(plugin_id plid);                                                                  // return loaded mod directory
+    void (*pfnWriteQMMLog)(plugin_id plid, int severity, const char* fmt, ...);                               // Write to the QMM log
+    const char* (*pfnVarArgs)(plugin_id plid, const char* fmt, ...);                                          // Simple vsprintf helper with rotating buffer
+    int (*pfnIsQVM)(plugin_id plid);                                                                          // Returns 1 if the mod is QVM
+    const char* (*pfnEngMsgName)(plugin_id plid, intptr_t msg);                                               // Get the string name of a syscall code
+    const char* (*pfnModMsgName)(plugin_id plid, intptr_t msg);                                               // Get the string name of a vmMain code
+    intptr_t (*pfnGetIntCvar)(plugin_id plid, const char* cvar);                                              // Get the int value of a cvar
+    const char* (*pfnGetStrCvar)(plugin_id plid, const char* cvar);                                           // Get the str value of a cvar
+    const char* (*pfnGetGameEngine)(plugin_id plid);                                                          // Return the QMM short code for the game engine
+    void (*pfnArgv)(plugin_id plid, intptr_t argn, char* buf, intptr_t buflen);                               // Call G_ARGV, but can handle both engine styles
+    const char* (*pfnInfoValueForKey)(plugin_id plid, const char* userinfo, const char* key);                 // Same as SDK's Info_ValueForKey
+    const char* (*pfnConfigGetStr)(plugin_id plid, const char* key);                                          // Get a string config entry
+    int (*pfnConfigGetInt)(plugin_id plid, const char* key);                                                  // Get an int config entry
+    int (*pfnConfigGetBool)(plugin_id plid, const char* key);                                                 // Get a bool config entry
+    const char** (*pfnConfigGetArrayStr)(plugin_id plid, const char* key);                                    // Get an array-of-strings config entry (array terminated with a null pointer)
+    int* (*pfnConfigGetArrayInt)(plugin_id plid, const char* key);                                            // Get an array-of-ints config entry (array starts with remaining length)
+    void (*pfnGetConfigString)(plugin_id plid, intptr_t index, char* buf, intptr_t buflen);                   // Call G_GET_CONFIGSTRING, but can handle both engine styles
+    int (*pfnPluginBroadcast)(plugin_id plid, const char* message, void* buf, intptr_t buflen);               // Broadcast a message to plugins' QMM_PluginMessage functions
+    int (*pfnPluginSend)(plugin_id plid, plugin_id to_plid, const char* message, void* buf, intptr_t buflen); // Send a message to a specific plugin's QMM_PluginMessage function
+    int (*pfnQVMRegisterFunc)(plugin_id plid);                                                                // Register a new QVM function ID to the calling plugin (0 if unsuccessful)
+    int (*pfnQVMExecFunc)(plugin_id plid, int funcid, int argc, int* argv);                                   // Exec a given QVM function function ID
+    const char* (*pfnArgv2)(plugin_id plid, intptr_t argn);                                                   // Same as pfnArgv except returns value
+    const char* (*pfnGetConfigString2)(plugin_id plid, intptr_t index);                                       // Same as pfnGetConfigString except returns value
+    const char* (*pfnModDir)(plugin_id plid);                                                                 // Return loaded mod directory
 } plugin_funcs;
 ```
 
@@ -413,16 +422,21 @@ typedef struct {
 Many macros assume the struct pointer is stored in a `plugin_vars*` named `g_pluginvars`:
 
 ```C
-#define GETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) + g_pluginvars->vmbase) : NULL)   // convert "ptr" from a QVM pointer to a real pointer, and cast to "cast" type
-#define SETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) - g_pluginvars->vmbase) : NULL)   // convert "ptr" from a real pointer to a QVM pointer, and cast to "cast" type
+// Convert "ptr" from a QVM pointer to a real pointer, and cast to "cast" type. Generally only needed for pointers inside objects,
+// like gent->client, as the pointers passed directly as syscall arguments (e.g. ent) are already converted by QMM.
+#define GETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) + g_pluginvars->vmbase) : NULL)
+// Convert "ptr" from a real pointer to a QVM pointer, and cast to "cast" type. This should only be used to refer to an object
+// that already exists within the QVM, but you have a real pointer to (e.g. from GETPTR()). Giving the address of a real object
+// to the QVM will likely result in a QVM run-time error due to access protection.
+#define SETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) - g_pluginvars->vmbase) : NULL)
 ```
 
 * `vmbase` / `GETPTR(ptr, cast)` and `SETPTR(ptr, cast)`  
     ```C
-    // base address of the QVM memory block (automatically added to pointer args in syscalls)
+    // Base address of the QVM memory block (automatically added to pointer args in syscalls). See GETPTR and SETPTR macros.
 	intptr_t vmbase;
-    #define GETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) + g_pluginvars->vmbase) : NULL)   // convert "ptr" from a QVM pointer to a real pointer, and cast to "cast" type
-    #define SETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) - g_pluginvars->vmbase) : NULL)   // convert "ptr" from a real pointer to a QVM pointer, and cast to "cast" type
+    #define GETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) + g_pluginvars->vmbase) : NULL)
+    #define SETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) - g_pluginvars->vmbase) : NULL)
     ```
     `vmbase` holds the base address of a QVM's data segment. Pointers in a QVM are stored as a relative offset to that, and so must be converted when accessing. QMM handles this automatically for arguments and return values in/out of the QVM, but for any other pointer, such as a `gentity_t*`'s `client` member (i.e. `ent->client`), you must convert it with one of these macros. `GETPTR` will take a QVM pointer and make a real pointer:  
 
@@ -601,10 +615,16 @@ C_DLLEXPORT intptr_t QMM_syscall(result_vars* results, intptr_t cmd, intptr_t* a
 Assuming you save the variables from `G_LOCATE_GAME_DATA` with the names in the code example above, there are some macros to facilitate accessing entities:
 
 ```C
-#define ENT_FROM_NUM(index)     ((gentity_t*)((unsigned char*)g_gents + g_gentsize * (index)))                  // get a gentity_t* by entity number
-#define NUM_FROM_ENT(ent)       ((int)((unsigned char*)(ent) - (unsigned char*)g_gents) / g_gentsize)           // get a entity number by gentity_t*
-#define CLIENT_FROM_NUM(index)  ((gclient_t*)((unsigned char*)g_clients + g_clientsize * (index)))              // get a gclient_t* by client number
-#define NUM_FROM_CLIENT(client) ((int)((unsigned char*)(client) - (unsigned char*)g_clients) / g_clientsize)    // get a client number by gclient_t*
+/* Some helpful macros assuming you've stored entity/client info in a G_LOCATE_GAME_DATA hook */
+
+// Get a gentity_t* by entity number (check g_gents for NULL first)
+#define ENT_FROM_NUM(index)     ((gentity_t*)((unsigned char*)g_gents + g_gentsize * (index)))
+// Get a entity number by gentity_t* (check g_gents for NULL and g_gentsize for 0 first)
+#define NUM_FROM_ENT(ent)       ((int)((unsigned char*)(ent) - (unsigned char*)g_gents) / g_gentsize)
+// Get a gclient_t* by client number (check g_clients for NULL first)
+#define CLIENT_FROM_NUM(index)  ((gclient_t*)((unsigned char*)g_clients + g_clientsize * (index)))
+// Get a client number by gclient_t* (check g_clients for NULL and g_clientsize for 0 first)
+#define NUM_FROM_CLIENT(client) ((int)((unsigned char*)(client) - (unsigned char*)g_clients) / g_clientsize)
 ```
 
 * `ENT_FROM_NUM(index)`  
@@ -623,10 +643,10 @@ This will return the *index*th entity as a `gentity_t*`:
     ```
 
 * `NUM_FROM_ENT(ent)`  
-If you have a gentity_t*, this will convert it into the index of the entities array.
+    If you have a gentity_t*, this will convert it into the index of the entities array.
 
 * `CLIENT_FROM_NUM(index)`  
-This will return the *index*th client as a `gclient_t*`:
+    This will return the *index*th client as a `gclient_t*`:
 
     ```C
     C_DLLEXPORT intptr_t QMM_vmMain(result_vars* results, intptr_t cmd, intptr_t* args) {
@@ -640,7 +660,7 @@ This will return the *index*th client as a `gclient_t*`:
     ```
 
 * `NUM_FROM_CLIENT(client)`  
-If you have a gclient_t*, this will convert it into the index of the clients array.
+    If you have a gclient_t*, this will convert it into the index of the clients array.
 
 ## QMM_syscall_Post
 ```C
