@@ -123,7 +123,7 @@ In addition to the `QMM_RET` macros above to assist with setting `results->resul
     intptr_t final_return;
     #define QMM_VAR_FINAL_RETURN(cast)  ((cast)(results->final_return))     // get the value to be passed to the caller (from override/supercede or original call), with given cast
     ```
-    This variable stores the currently-to-be-returned value from the call chain. Every subsequent plugin that uses `QMM_OVERRIDE` or `QMM_SUPERCEDE` results will set a new value for this variable.
+    This variable stores the currently-to-be-returned value from the call chain. Every subsequent plugin that uses `QMM_OVERRIDE` or `QMM_SUPERCEDE` results (also the original call if not superceded) will set a new value for this variable.
 
     ```C
     C_DLLEXPORT intptr_t QMM_vmMain_Post(result_vars* results, intptr_t cmd, intptr_t* args) {
