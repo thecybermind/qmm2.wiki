@@ -67,15 +67,15 @@ The plugin would like its function return value to be used when the actual call 
 * `QMM_SUPERCEDE`  
 Does what `QMM_OVERRIDE` does, plus it *blocks* the actual call from happening to the target callee.
 
-There are macros to facilitate setting this result flag alongside a return statement, with the assumption that the result flag pointer is stored in a `plugin_res*` named `g_result`:
+There are macros to facilitate setting this result flag alongside a return statement, using a `result_vars` pointer passed to each callback named `results`:
 
 ```C
-#define QMM_SET_RESULT(res)     *g_result = (plugin_res)(res)         // set result flag to "res"
-#define QMM_RETURN(res, ret)    return (QMM_SET_RESULT(res), (ret))   // set result flag to "res" and return "ret"
-#define QMM_RET_ERROR(ret)      QMM_RETURN(QMM_ERROR, (ret))          // output an error message in logs, but otherwise functions like QMM_IGNORED, and return "ret"
-#define QMM_RET_IGNORED(ret)    QMM_RETURN(QMM_IGNORED, (ret))        // this plugin doesn't need special handling, and return "ret"
-#define QMM_RET_OVERRIDE(ret)   QMM_RETURN(QMM_OVERRIDE, (ret))       // this plugin has overridden the return value, and return "ret"
-#define QMM_RET_SUPERCEDE(ret)  QMM_RETURN(QMM_SUPERCEDE, (ret))      // this plugin has overridden the return value AND wants the original function to not be called, and return "ret"
+#define QMM_SET_RESULT(res)         results->result = (plugin_res)(res) // set result flag to "res"
+#define QMM_RETURN(res, ret)        return (QMM_SET_RESULT(res), (ret)) // set result flag to "res" and return "ret"
+#define QMM_RET_ERROR(ret)          QMM_RETURN(QMM_ERROR, (ret))        // output an error message in logs, but otherwise functions like QMM_IGNORED, and return "ret"
+#define QMM_RET_IGNORED(ret)        QMM_RETURN(QMM_IGNORED, (ret))      // this plugin doesn't need special handling, and return "ret"
+#define QMM_RET_OVERRIDE(ret)       QMM_RETURN(QMM_OVERRIDE, (ret))     // this plugin has overridden the return value, and return "ret"
+#define QMM_RET_SUPERCEDE(ret)      QMM_RETURN(QMM_SUPERCEDE, (ret))    // this plugin has overridden the return value AND wants the original function to not be called, and return "ret"
 ```
 
 So in order to return a value of `1` while setting the result flag to `QMM_OVERRIDE`, you could use any of the following lines:
@@ -91,6 +91,59 @@ It's usually easiest to use the `QMM_RET_*` macros. The general return from most
 ```C
 QMM_RET_IGNORED(0);
 ```
+
+## result_vars
+Each primary plugin callback (`QMM_syscall`, `QMM_syscall_Post`, `QMM_vmMain`, and `QMM_vmMain_Post`) has a `result_vars` pointer argument passed to it named results.
+
+```C
+// struct of vars for QMM plugin results
+typedef struct {
+    plugin_res result;              // result variable that this callback sets
+    plugin_res high_result;         // highest result so far (only tracks results from Pre hooks)
+    intptr_t final_return;          // int that holds the current value to be returned from a function call (updated by QMM_OVERRIDE/QMM_SUPERCEDE in all hooks)
+    intptr_t real_return;           // int that holds the real mod/engine return value (if called, only available in _Post hooks)
+} result_vars;
+```
+
+In addition to the `QMM_RET` macros above to assist with setting `results->result`, there are helper macros to set or retrieve and cast the other values:
+
+* <a name="high_result"></a>`high_result` / `QMM_VAR_HIGH_RES()`  
+    ```C
+    // highest result so far (only tracks results from Pre hooks)
+    plugin_res high_result;
+    #define QMM_VAR_HIGH_RES()    (results->highresult)    // get the current highest QMM result value while inside a QMM_x (pre) call
+    ```
+    This variable stores the highest result so far in the call chain (it is only updated in pre-hooks).
+
+    This value is rather situational, as a plugin later in the list, or even the mod/engine call itself, could modify this. It can be useful in a `_Post` callback (e.g. `QMM_syscall_Post`) to see what the original engine/mod call returned, in case you care about that rather than what a plugin might have set.
+
+* <a name="final_return"></a>`final_return` / `QMM_VAR_FINAL_RETURN(cast)`  
+    ```C
+    // int that holds the current value to be returned from a function call (updated by QMM_OVERRIDE/QMM_SUPERCEDE in all hooks)
+    intptr_t final_return;
+    #define QMM_VAR_FINAL_RETURN(cast)  ((cast)(results->final_return))     // get the value to be passed to the caller (from override/supercede or original call), with given cast
+    ```
+    This variable stores the currently-to-be-returned value from the call chain. Every subsequent plugin that uses `QMM_OVERRIDE` or `QMM_SUPERCEDE` results will set a new value for this variable.
+
+    ```C
+    C_DLLEXPORT intptr_t QMM_vmMain_Post(intptr_t cmd, intptr_t* args) {
+        // return value from GAME_CLIENT_CONNECT is a string to show the kicked player. NULL allows connection.
+        if (cmd == GAME_CLIENT_CONNECT) {
+            const char* kickmsg = QMM_VAR_FINAL_RETURN(const char*);
+            if (!kickmsg)
+                QMM_WRITEQMMLOG(QMMLOG_INFO, "Player %d was allowed to connect\n", args[0]);
+            else
+                QMM_WRITEQMMLOG(QMMLOG_INFO, "Player %d was kicked with message: \"%s\"\n", args[0], kickmsg);
+        }
+    }
+    ```
+* <a name="real_return"></a>`real_return` / `QMM_VAR_REAL_RETURN(cast)`  
+    ```C
+    // int that holds the real mod/engine return value (if called, only available in _Post hooks)
+    intptr_t real_return;
+    #define QMM_VAR_REAL_RETURN(cast)   ((cast)(results->real_return))    // get the actual return value of a real call while inside a QMM_x_Post call, with given cast
+    ```
+    This variable stores the actual return value from the real engine/mod call, assuming it was not blocked by a `QMM_SUPERCEDE` result beforehand. This defaults to `0` in pre-hooks as well as in _Post hooks if the real call was superceded (which can be determined using `QMM_VAR_HIGH_RES()`).
 
 ## plugin_funcs
 Each plugin receives a struct filled with helper functions that plugins might find useful. This type is defined as:
@@ -119,6 +172,7 @@ typedef struct {
     int (*pfnQVMExecFunc)(plugin_id plid, int funcid, int argc, int* argv);                                    // exec a given QVM function function ID
     const char* (*pfnArgv2)(plugin_id plid, intptr_t argn);                                                    // same as pfnArgv except returns value
     const char* (*pfnGetConfigString2)(plugin_id plid, intptr_t index);                                        // same as pfnGetConfigString except returns value
+    const char* (*pfnModDir)(plugin_id plid);                                                                  // return loaded mod directory
 } plugin_funcs;
 ```
 
@@ -338,6 +392,14 @@ Here is what each of them does:
 
     Similar to `QMM_VARARGS`, this uses an internal rotating buffer for the return value.
 
+* `pfnModDir` / `QMM_GETMODDIR`  
+	```C
+	const char* QMM_GETMODDIR();
+    ```
+	This returns the current loaded mod directory based on the engine-specific cvar (typically `fs_game` or `game`).
+
+        This returns the permanent value stored internally by QMM, so there are no life-time issues.
+
 ## plugin_vars
 Each plugin receives a struct filled with variables that plugins may use. This type is defined as:
 
@@ -345,22 +407,12 @@ Each plugin receives a struct filled with variables that plugins may use. This t
 typedef struct {
     // base address of the QVM memory block (automatically added to pointer args in syscalls)
     intptr_t vmbase;
-    // pointer to an int that holds the current value to be returned from a function call (updated by QMM_OVERRIDE/QMM_SUPERCEDE in all hooks)
-    intptr_t* preturn;
-    // pointer to an int that holds the real mod/engine return value (if called, only available in _Post hooks)
-    intptr_t* porigreturn;       
-    // highest result so far (only tracks results from Pre hooks)
-    plugin_res* phighresult;
 } plugin_vars;
 ```
 
 Many macros assume the struct pointer is stored in a `plugin_vars*` named `g_pluginvars`:
 
 ```C
-#define QMM_VAR_RETURN(cast)        ((cast)*(g_pluginvars->preturn))        // get the value to be passed to the caller (from override/supercede or original call), with given cast
-#define QMM_VAR_ORIG_RETURN(cast)   ((cast)*(g_pluginvars->porigreturn))    // get the actual return value of a real call while inside a QMM_x_Post call, with given cast
-#define QMM_VAR_HIGH_RES()          (*(g_pluginvars->phighresult))          // get the current highest QMM result value while inside a QMM_x (pre) call
-
 #define GETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) + g_pluginvars->vmbase) : NULL)   // convert "ptr" from a QVM pointer to a real pointer, and cast to "cast" type
 #define SETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) - g_pluginvars->vmbase) : NULL)   // convert "ptr" from a real pointer to a QVM pointer, and cast to "cast" type
 ```
@@ -387,46 +439,6 @@ Many macros assume the struct pointer is stored in a `plugin_vars*` named `g_plu
     ```
     Note that these 2 macros work even if the mod is not a QVM, so you don't need to do any additional checks. Also note that unless you set "verifydata" to false in the qmm2.json config file, using `SETPTR` to store pointers that did not originate from the QVM will likely result in a run-time error upon access.
 
-* <a name="preturn"></a>`preturn` / `QMM_VAR_RETURN(cast)`  
-    ```C
-    // pointer to an int that holds the current value to be returned from a function call (updated by QMM_OVERRIDE/QMM_SUPERCEDE in all hooks)
-    intptr_t* preturn;
-    #define QMM_VAR_RETURN(cast)        ((cast)*(g_pluginvars->preturn))        // get the value to be passed to the caller (from override/supercede or original call), with given cast
-    ```
-    This pointer points to an `intptr_t` that holds the current value that will be returned from the current hooked call. The macro will dereference the pointer and cast to the given type.
-
-    This value is rather situational, as a plugin later in the list, or even the mod/engine call itself, could modify this. It can be useful in a `_Post` callback (e.g. `QMM_syscall_Post`) to see what the original engine/mod call returned, in case you care about that rather than what a plugin might have set.
-
-* <a name="porigreturn"></a>`porigreturn` / `QMM_VAR_ORIGRETURN(cast)`  
-    ```C
-    // pointer to an int that holds the real mod/engine return value (if called, only available in _Post hooks)
-    intptr_t* porigreturn;
-    #define QMM_VAR_ORIG_RETURN(cast)   ((cast)*(g_pluginvars->porigreturn))    // get the actual return value of a real call while inside a QMM_x_Post call, with given cast
-    ```
-    This pointer points to an `intptr_t` that holds the actual return value from the engine/mod call this hook is for. The macro will dereference the pointer and cast to the given type. 
-
-    This is available only in `_Post` callbacks (e.g. `QMM_vmMain_Post`). For example, a plugin could check the return value for `GAME_CLIENT_CONNECT` in `QMM_vmMain_Post` to see if the player was kicked or allowed to connect by the mod:
-
-    ```C
-    C_DLLEXPORT intptr_t QMM_vmMain_Post(intptr_t cmd, intptr_t* args) {
-        // return value from GAME_CLIENT_CONNECT is a string to show the kicked player. NULL allows connection.
-        if (cmd == GAME_CLIENT_CONNECT) {
-            const char* kickmsg = QMM_VAR_ORIGRETURN(const char*);
-            if (!kickmsg)
-                QMM_WRITEQMMLOG("Player %d was allowed to connect\n", args[0]), QMMLOG_INFO);
-            else
-                QMM_WRITEQMMLOG(QMM_VARARGS("Player %d was kicked with message: \"%s\"\n", args[0], kickmsg), QMMLOG_INFO);
-        }
-    }
-    ```
-* <a name="phighresult"></a>`phighresult` / `QMM_VAR_HIGH_RES()`  
-    ```C
-    // highest result so far (only tracks results from Pre hooks)
-    plugin_res* phighresult;
-    #define QMM_VAR_HIGH_RES()          (*(g_pluginvars->phighresult))          // get the current highest QMM result value while inside a QMM_x (pre) call
-    ```
-    This pointer points to a `plugin_res` that holds the highest QMM result flag that has been set so far. This is only tracked up through the Pre hooks, so a Post hook can see if the original was called. A plugin can use this, for example, to see if another plugin set `QMM_SUPERCEDE` to know that the engine/mod was not actually called (or will not be called).
-
 # Other Macros
 ## QMM_GIVE_PINFO()
 This macro is to be used inside `QMM_Query` to give QMM the plugin's plugin_info struct:
@@ -447,29 +459,30 @@ This macro stores all the values passed to `QMM_Attach`:
 ```C
 #define QMM_SAVE_VARS() do { \
             g_syscall = engfunc; \
+            g_syscall_args = engfunc_args; \
             g_vmMain = modfunc; \
-            g_result = presult; \
+            g_vmMain_args = modfunc_args; \
             g_pluginfuncs = pluginfuncs; \
             g_pluginvars = pluginvars; \
         } while(0)
 
-C_DLLEXPORT int QMM_Attach(eng_syscall engfunc, mod_vmMain modfunc, plugin_res* presult, plugin_funcs* pluginfuncs, plugin_vars* pluginvars) {
+C_DLLEXPORT int QMM_Attach(eng_syscall engfunc, eng_syscall_args engfunc_args, mod_vmMain modfunc, mod_vmMain_args modfunc_args, plugin_funcs* pluginfuncs, plugin_vars* pluginvars) {
 	QMM_SAVE_VARS();
 }
 ```
-It assumes the global variables to store the values in are named `g_syscall`, `g_vmMain`, `g_result`, `g_pluginfuncs`, and `g_pluginvars`.
+It assumes the global variables to store the values in are named `g_syscall`, `g_syscall_args`, `g_vmMain`, `g_vmMain_args`, `g_pluginfuncs`, and `g_pluginvars`.
 
 # Functions
 QMM plugins *must* export the following functions:
 
 ```C
 C_DLLEXPORT void QMM_Query(plugin_info** pinfo);
-C_DLLEXPORT int QMM_Attach(eng_syscall engfunc, mod_vmMain modfunc, plugin_res* presult, plugin_funcs* pluginfuncs, plugin_vars* pluginvars);
+C_DLLEXPORT int QMM_Attach(eng_syscall engfunc, eng_syscall_args engfunc_args, mod_vmMain modfunc, mod_vmMain_args modfunc_args, plugin_funcs* pluginfuncs, plugin_vars* pluginvars);
 C_DLLEXPORT void QMM_Detach();
-C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args);
-C_DLLEXPORT intptr_t QMM_vmMain_Post(intptr_t cmd, intptr_t* args);
-C_DLLEXPORT intptr_t QMM_syscall(intptr_t cmd, intptr_t* args);
-C_DLLEXPORT intptr_t QMM_syscall_Post(intptr_t cmd, intptr_t* args);
+C_DLLEXPORT intptr_t QMM_vmMain(result_vars* results, intptr_t cmd, intptr_t* args);
+C_DLLEXPORT intptr_t QMM_vmMain_Post(result_vars* results, intptr_t cmd, intptr_t* args);
+C_DLLEXPORT intptr_t QMM_syscall(result_vars* results, intptr_t cmd, intptr_t* args);
+C_DLLEXPORT intptr_t QMM_syscall_Post(result_vars* results, intptr_t cmd, intptr_t* args);
 ```
 
 They may optionally export the following functions if they desire the functionality:
@@ -487,19 +500,24 @@ This is the first function called in a QMM plugin. It is only to provide the plu
 ## `QMM_Attach`  
 ```C
 typedef intptr_t (*eng_syscall)(intptr_t cmd, ...);
+typedef intptr_t (*eng_syscall_args)(intptr_t cmd, intptr_t* args);
 typedef intptr_t (*mod_vmMain)(intptr_t cmd, ...);
-C_DLLEXPORT int QMM_Attach(eng_syscall engfunc, mod_vmMain modfunc, plugin_res* presult, plugin_funcs* pluginfuncs, plugin_vars* pluginvars);
+typedef intptr_t (*mod_vmMain_args)(intptr_t cmd, , intptr_t* args);
+C_DLLEXPORT int QMM_Attach(eng_syscall engfunc, eng_syscall_args engfunc_args, mod_vmMain modfunc, mod_vmMain_args modfunc_args, plugin_funcs* pluginfuncs, plugin_vars* pluginvars);
 ```
 This is the next function called. It passes all the needed pointers to the plugin:
 
 * `engfunc`  
 This is the function pointer used to call into the engine with a given `G_` value and optional arguments.
 
+* `engfunc_args`  
+This is the function pointer used to call into the engine with a given `G_` value and optional arguments packed in an `intptr_t` array.
+
 * `modfunc`  
 This is the function pointer used to call into the mod with a given `GAME_` value and optional arguments.
 
-* `presult`  
-This is the `plugin_res` pointer used to save the QMM plugin result flag. See [plugin_res](#plugin_res) for more information. 
+* `modfunc_args`  
+This is the function pointer used to call into the mod with a given `GAME_` value and optional arguments packed in an `intptr_t` array.
 
 * `pluginfuncs`  
 This is the [`plugin_funcs`](#plugin_funcs) pointer that contains all the plugin helper functions.
@@ -517,17 +535,17 @@ Provided `QMM_Attach` was called, this is the last function called in a QMM plug
 
 ## QMM_vmMain
 ```C
-C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args);
+C_DLLEXPORT intptr_t QMM_vmMain(result_vars* results, intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *before* the mod's `vmMain` is called. `cmd` is the `GAME_` message for this call and `args` is an array of arguments. The same array is passed to all plugins (including the `QMM_vmMain_Post` callback) and the mod, so you can modify an argument in-place to affect the call-chain.
 
 You should do engine-dependent initialization in a `if (cmd == GAME_INIT) {` block, like print a version message, register cvars, etc:
 
 ```C
-C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
+C_DLLEXPORT intptr_t QMM_vmMain(result_vars* results, intptr_t cmd, intptr_t* args) {
     if (cmd == GAME_INIT) {
         // init msg
-        QMM_WRITEQMMLOG("MyPlugin v1.0.0 by Kevin Masterson is loaded\n", QMMLOG_INFO);
+        QMM_WRITEQMMLOG(QMMLOG_INFO, "MyPlugin v1.0.0 by Kevin Masterson is loaded\n");
         // register cvars
         g_syscall(G_CVAR_REGISTER, nullptr, "myplugin_version", "1.0.0", CVAR_ROM | CVAR_SERVERINFO);
     }
@@ -536,29 +554,29 @@ C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
 }
 ```
 
-Note that in `GAME_INIT`, the mod has been loaded into memory but it hasn't run its own initialization code yet, so it is best not to call into the mod with `g_vmMain`.
+Note that in `GAME_INIT`, the mod has been loaded into memory but it hasn't run its own initialization code yet, so it is best not to call into the mod with `g_vmMain` or `g_vmMain_args`.
 
 From here, you can get information about the current running return value with the [`QMM_VAR_RETURN`](#preturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
 
 ## QMM_vmMain_Post
 ```C
-C_DLLEXPORT intptr_t QMM_vmMain_Post(intptr_t cmd, intptr_t* args);
+C_DLLEXPORT intptr_t QMM_vmMain_Post(result_vars* results, intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *after* the mod's `vmMain` is called. `cmd` is the `GAME_` message for this call and `args` is an array of arguments.
 
 From here, you can get information about the mod's `vmMain` return value with the [`QMM_VAR_RETURN`](#preturn), [`QMM_VAR_ORIGRETURN`](#porigreturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
 
-Note that in `GAME_SHUTDOWN`, the mod's `vmMain(GAME_SHUTDOWN)` has been called already, but the mod has not yet been unloaded from memory, so it is best not to call into the mod with `g_vmMain`.
+Note that in `GAME_SHUTDOWN`, the mod's `vmMain(GAME_SHUTDOWN)` has been called already, but the mod has not yet been unloaded from memory, so it is best not to call into the mod with `g_vmMain` or `g_vmMain_args`.
 
 ## QMM_syscall
 ```C
-C_DLLEXPORT intptr_t QMM_syscall(intptr_t cmd, intptr_t* args);
+C_DLLEXPORT intptr_t QMM_syscall(result_vars* results, intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *before* the engine's `syscall` is called. `cmd` is the `G_` message for this call and `args` is an array of arguments. The same array is passed to all plugins (including the `QMM_syscall_Post` callback) and the engine, so you can modify an argument in-place to affect the call-chain.
 
 From here, you can get information about the current running return value with the [`QMM_VAR_RETURN`](#preturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
 
-A common sight in this function is a check for `cmd == G_LOCATE_GAME_DATA`. This is the engine function games call to tell the engine where the game entity data is located. This is generally how a plugin will access this information in the future:
+A common sight in this function is a check for `cmd == G_LOCATE_GAME_DATA`. This is the engine function games call to tell the engine where the game entity data is located. _(Note some engines only provide entity data, not client data in this call)_. This is generally how a plugin will access this information in the future:
 
 ```C
 gentity_t* g_gents = nullptr;
@@ -567,7 +585,7 @@ intptr_t g_gentsize = 0;
 gclient_t* g_clients = nullptr;
 intptr_t g_clientsize = 0;
 
-C_DLLEXPORT intptr_t QMM_syscall(intptr_t cmd, intptr_t* args) {
+C_DLLEXPORT intptr_t QMM_syscall(result_vars* results, intptr_t cmd, intptr_t* args) {
     if (cmd == G_LOCATE_GAME_DATA) {
         g_gents = (gentity_t*)(args[0]);
         g_numgents = args[1];
@@ -593,7 +611,7 @@ Assuming you save the variables from `G_LOCATE_GAME_DATA` with the names in the 
 This will return the *index*th entity as a `gentity_t*`:
 
     ```C
-    C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
+    C_DLLEXPORT intptr_t QMM_vmMain(result_vars* results, intptr_t cmd, intptr_t* args) {
         if (cmd == GAME_CLIENT_BEGIN) {
             gentity_t* ent = ENT_FROM_NUM(args[0]);
             gclient_t* client = GETPTR(ent->client, gclient_t*);
@@ -611,7 +629,7 @@ If you have a gentity_t*, this will convert it into the index of the entities ar
 This will return the *index*th client as a `gclient_t*`:
 
     ```C
-    C_DLLEXPORT intptr_t QMM_vmMain(intptr_t cmd, intptr_t* args) {
+    C_DLLEXPORT intptr_t QMM_vmMain(result_vars* results, intptr_t cmd, intptr_t* args) {
         if (cmd == GAME_CLIENT_BEGIN) {
             gclient_t* client = CLIENT_FROM_NUM(args[0]);
             /* do things with this player's client pointer */
@@ -626,7 +644,7 @@ If you have a gclient_t*, this will convert it into the index of the clients arr
 
 ## QMM_syscall_Post
 ```C
-C_DLLEXPORT intptr_t QMM_syscall_Post(intptr_t cmd, intptr_t* args);
+C_DLLEXPORT intptr_t QMM_syscall_Post(result_vars* results, intptr_t cmd, intptr_t* args);
 ```
 This function is called in all plugins *after* the engine's `syscall` is called. `cmd` is the `G_` message for this call and `args` is an array of arguments.
 
