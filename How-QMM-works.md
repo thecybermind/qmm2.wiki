@@ -53,11 +53,9 @@ Each plugin exposes functions called `QMM_Query`, `QMM_Attach`, `QMM_Detach`, `Q
 - Then, `QMM_Attach` is called where QMM provides various pointers:
     - Engine's `syscall` pointer
     - Mod's `vmMain` pointer
-    - `presult` pointer, which points to a variable where a plugin can set the "QMM result" (see [QMM Result](https://github.com/thecybermind/qmm2/wiki/How-QMM-works#qmm-result))
     - Pointer to a struct of function pointers, where each function is a "helper" function provided by QMM that plugins can use
     - Pointer to a struct of variable pointers that plugins may use:
         - `vmbase`, which is the base address of the QVM memory block that should be added to pointers passed to `syscall` (or returned from `vmMain`) - this is 0 for DLL mods. The macros `GETPTR(ptr, type)` and `SETPTR(ptr, type)` can help to work with these pointers.
-        - `preturn`, which is a pointer to an int that will contain the current value to be returned from the corresponding engine/mod call
 - `QMM_Attach` has a bool return value. It should return 0 to indicate failure, and that QMM should cancel loading the plugin, or any other value to indicate success, and QMM will continue loading the plugin.
 - The final function called is `QMM_Detach`. This will only be called if `QMM_Attach` was called, and simply allows a plugin a chance to perform some cleanup if necessary.
 - The remaining hook functions are called whenever there is communication between the engine and mod:
@@ -82,7 +80,7 @@ The result values control how QMM handles the return value, and controls the fun
 In _Post function hooks, the result value allows a plugin to still alter the value to be returned:
 - QMM_OVERRIDE/QMM_SUPERCEDE - This indicates that QMM should store the return value and use it as the actual value to return to the original caller (engine or mod). Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE.
 
-There is no default result, and a plugin *must* set a result in a pre hook function before returning. _Post function hooks have no requirement to set a result before returning.
+There is no default result, and a plugin *must* set a result in a hook function before returning (usually QMM_IGNORED).
 
 For more information on writing a plugin, see [Writing a QMM plugin](https://github.com/thecybermind/qmm2/wiki/Writing-a-QMM-plugin).
 
@@ -100,7 +98,7 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 | Call of Duty: United Offensive (Multiplayer) | CODUOMP | uo_game_mp_x86.dll | game.mp.uo.i386.so | | "coduomp", "coduo_lnxded" |
 | Call of Duty v1.1 (Multiplayer) | COD11MP | game_mp_x86.dll | game.mp.i386.so | | \<none\> |
 | Jedi Knight 2: Jedi Outcast (Multiplayer) | JK2MP | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm | "jk2mp", "jk2ded" |
-| Jedi Knight: Jedi Academy (Multiplayer) | JAMP | jampgamex86.dll, "ojkXXXXX.tmp" | jampgamei386.so | | "jamp", "openjk", "openjkded" |
+| Jedi Knight: Jedi Academy (Multiplayer) | JAMP | jampgamex86.dll, "ojkXXXXX.tmp" | jampgamei386.so | | "jamp", "openjk", !"openjk_sp", "openjkded" |
 | Quake 3 Arena | Q3A | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "quake3", "q3ded" |
 | Return to Castle Wolfenstein (Multiplayer) | RTCWMP | qagame_mp_x86.dll | qagame.mp.i386.so | vm/qagame.mp.qvm | "wolfmp", "wolfded" |
 | Return to Castle Wolfenstein (Singleplayer) | RTCWSP | qagamex86.dll / qagame_sp_x86.dll | qagamei386.so / qagame_sp_i386.so | | "wolfsp" |
@@ -119,7 +117,7 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 | Quake 2 | QUAKE2 | gamex86.dll | gamei386.so | "quake2", "q2ded" |
 | Quake 2: Remastered | Q2R | game_x64.dll | | "quake2ex" |
 | SiN | SIN | gamex86.dll | gamei386.so | "sin" |
-| Soldier of Fortune | SOF | gamex86.dll | | "sof" |
+| Soldier of Fortune | SOF | gamex86.dll | | "sof", !"sof2" |
 | Soldier of Fortune 2 (Singleplayer) | SOF2SP | gamex86.dll | | "sof2" |
 | Star Trek: Elite Force II | STEF2 | gamex86.dll | gamei386.so | "ef2" |
 | Star Trek Voyager: Elite Force (Singleplayer) | STVOYSP | efgamex86.dll | efgamei386.so | "stvoy" |
@@ -130,8 +128,11 @@ If the user does not specify an engine in the config file, QMM will begin the au
 
 If no auto-detect function returns true, then auto-detection fails, and QMM will signal the engine with G_ERROR to shut down the server.
 
+# Plugin loading
+Once the game engine is known, QMM will attempt to load plugins. At this point, the mod is not yet loaded, but sometimes the initial mod entry point can call immediately into the engine, and plugins should be able to hook these calls when that time comes.
+
 # Mod Auto-detection
-Once the game engine is known, QMM will attempt load the mod file. The config file has a `mod` option where the user can specify the name of the mod DLL/SO/QVM file. The default value for this option is "auto", which will attempt to use auto-detection.
+Once plugins are loaded, QMM will attempt load the mod file. The config file has a `mod` option where the user can specify the name of the mod DLL/SO/QVM file. The default value for this option is "auto", which will attempt to use auto-detection.
 
 If the user specifies a mod filename with an absolute path, QMM will attempt to load that filename exactly, and fail if unable to. If the user specifies a mod filename with a relative path, QMM will attempt to load that filename at the following locations:
 - [qmm_dir]/[filename]
