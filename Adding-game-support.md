@@ -242,12 +242,16 @@ All games should implement:
 ##### QVM-supporting games only:
 QVM games need to implement:
 
-* `const char* DefaultQVMName()`  
+* ```C++
+    const char* DefaultQVMName()
+    ```  
     This function should return the QVM file path expected by the engine.
 	
 	The base class' implementation of this function returns `nullptr`, which signals to QMM that this game does not support QVMs.
 
-* `int QVMSyscall(uint8_t* membase, int cmd, int* args)`  
+* ```C++
+    int QVMSyscall(uint8_t* membase, int cmd, int* args)
+    ```  
     This is called by the QVM interpreter function `qvm_exec` whenever the QVM calls an engine syscall/trap.
 	
 	All pointer arguments that get read by the engine (and QMM+plugins) need to be converted to real pointers, which is simply adding the `membase` argument if the pointer is not null.
@@ -261,17 +265,25 @@ To create an object of type `XYZ_GameSupport` and export it, you can use the fol
 ##### Already-defined functions:
 These functions are defined inline, and you do not need to implement your own:
 
-* `intptr_t XYZ_syscall(intptr_t cmd, ...)`  
+* ```C++
+    intptr_t XYZ_syscall(intptr_t cmd, ...)
+    ```  
     This forwards variable arguments to `XYZ_syscall_args`.
 
-* `intptr_t XYZ_vmMain(intptr_t cmd, ...)`  
+* ```C++
+    intptr_t XYZ_vmMain(intptr_t cmd, ...)
+    ```  
     This forwards variable arguments to `XYZ_vmMain_args`.
 
 ### `game_api.cpp`
 You also need to add some lines in `game_api.cpp`:
-* `GEN_GAME_EXTS(XYZ);`  
+* ```C++
+    GEN_GAME_EXTS(XYZ);
+    ```  
     This macro forward-declares the `GameSupport*` pointer for the game's support object for use in the `api_supportedgames` list.
 
-* `GET_GAME_OBJ(XYZ),`  
+* ```C++
+    GET_GAME_OBJ(XYZ),
+    ```  
     You need to include the game's `GameSupport*` pointer in the `api_supportedgames` list to allow it to be used by QMM. You can use this macro inside the `api_supportedgames` list.
 
