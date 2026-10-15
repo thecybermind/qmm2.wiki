@@ -1,6 +1,13 @@
 Each game that QMM supports (this document will use the placeholder short-code "`XYZ`") gets a `src/game_XYZ.cpp` file and a `include/game_XYZ.hpp` file. These are the only files in QMM that will include XYZ's SDK, and nothing else in QMM (only plugins) should include `game_XYZ.hpp`.
 
-The `game_XYZ.hpp` file should define any engine (e.g. `G_PRINT`) and mod (e.g. `GAME_INIT`) constants (if they are not defined by the SDK, in particular those that QMM uses for GetGameAPI games), including any additional ones handled by QMM as polyfills.
+# `game_XYZ.hpp`
+The `game_XYZ.hpp` file should define any engine (e.g. `G_PRINT`) and mod (e.g. `GAME_INIT`) constants (if they are not defined by the SDK, in particular those that QMM uses for GetGameAPI games), including any additional ones handled by QMM as polyfills. It can also define type aliases to allow for easier code in plugins, such as:
+
+```C++
+typedef edict_t gentity_t;
+```
+
+For plugin usage, this file should generally be included alongside the game's SDK as a supplement.
 
 # `game_XYZ.cpp`
 The `game_XYZ.cpp` file defines a game support class that inherits from the pure virtual `GameSupport` base class. This game support class must implement several public members functions.
@@ -108,7 +115,7 @@ All games should implement:
 * ```C++
     void* Entry(void* arg0, void* arg1, APIType engine_api)
     ```  
-    This is called by QMM's `dllEntry`, `GetGameAPI`, and `GetModuleAPI` entry points once the game engine is determined.
+    This is called by QMM's `dllEntry`, `GetGameAPI`, `GetGameApi`, and `GetModuleAPI` entry points once the game engine is determined.
 		
 	This function allows you to store the real engine syscall pointer or import table to forward calls to it in `XYZ_syscall`.
 		
