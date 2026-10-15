@@ -42,7 +42,7 @@ Both a `qmm_import` and `qmm_export` struct are generated where each function po
 
 Also, when plugins are loaded, they are given function pointers to the real `syscall` and `vmMain` functions, so that they can get information from the engine or mod. For GetGameAPI games, stub engine-specific `syscall` and `vmMain` functions are used which simply take the `cmd` they were called with and route to the corresponding function from the original `import` and `export` structs.
 
-Finally, plugins are typically compiled with separate binaries for each supported game (unlike QMM's universal binary), so it is relatively simple to add support for GetGameAPI-based games.
+Finally, most plugins would typically be compiled with separate binaries for each supported game (unlike QMM's universal binary), so it is relatively simple to add support for GetGameAPI-based games. Depending on how simple the plugin is, however, it can be possible to use a single plugin binary for all games, choosing some API values based on the engine code given by QMM. See [NoCrash_QMM's main.c](https://github.com/thecybermind/nocrash_qmm/blob/master/src/main.c) as an example.
 
 # Plugins
 Plugins are DLLs that are specially designed to be loaded by QMM as plugins.
