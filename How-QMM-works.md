@@ -147,6 +147,6 @@ If the "auto" option is used, QMM will get the default mod DLL/SO and QVM names 
 - [qmm_dir]/qmm_[dll filename]
 - [exe_dir]/[mod_dir]/qmm_[dll filename]
 
-If any of these succeeds, the mod is loaded and QMM continues to load plugins.
+If any of these succeeds, the mod is loaded and QMM ends initialization and begins executing the mod's Init.
 
 
