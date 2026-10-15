@@ -44,7 +44,7 @@ private:
 };
 ```
 
-##### All games
+#### All games
 All games should implement:
 
 * ```C++
@@ -239,7 +239,7 @@ All games should implement:
 	
 	You can initialize this array with the `GEN_GAME_QMM_MOD_MSGS()` macro to keep it aligned with the values that QMM expects.
 
-##### QVM-supporting games only:
+#### QVM-supporting games only:
 QVM games need to implement:
 
 * ```C++
@@ -264,7 +264,7 @@ To create an object of type `XYZ_GameSupport` and export it from `game_XYZ.cpp`,
 GEN_GAME_OBJ(XYZ);
 ```
 
-##### Already-defined functions:
+#### Already-defined functions:
 These functions are defined inline, and you do not need to implement your own:
 
 * ```C++
@@ -277,7 +277,7 @@ These functions are defined inline, and you do not need to implement your own:
     ```  
     This forwards variable arguments to `XYZ_vmMain_args`.
 
-### `game_api.cpp`
+# `game_api.cpp`
 You also need to add some lines in `game_api.cpp`:
 * ```C++
     GEN_GAME_EXTS(XYZ);
