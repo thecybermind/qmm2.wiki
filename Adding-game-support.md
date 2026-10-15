@@ -8,32 +8,39 @@ The `game_XYZ.cpp` file defines a game support class that inherits from the pure
 Then, the file must contain an instantiation of the game support class, and store the address in an externally-accessible `GameSupport*` that must then be referenced in the `api_supportedgames` list in game_api.cpp.
 
 ### XYZ_GameSupport:
+This is the definition of the `JK2MP_GameSupport` class from `game_jk2mp.cpp`:
+
 ```C++
 struct JK2MP_GameSupport : public GameSupport {
-	virtual const char* EngMsgName(intptr_t msg);
-	virtual const char* ModMsgName(intptr_t msg);
-	virtual bool AutoDetect(APIType engine_api);
-	virtual void* Entry(void* syscall, void*, APIType engine_api);
-	virtual bool ModLoad(void* entry, APIType mod_api);
-	virtual void ModUnload();
-	virtual int QMMEngMsg(int msg) { return qmm_eng_msgs[msg]; }
-	virtual int QMMModMsg(int msg) { return qmm_mod_msgs[msg]; }
+    virtual const char* EngMsgName(intptr_t msg);
+    virtual const char* ModMsgName(intptr_t msg);
+    virtual bool AutoDetect(APIType engine_api);
+    virtual void* Entry(void* syscall, void*, APIType engine_api);
+    virtual bool ModLoad(void* entry, APIType mod_api);
+    virtual void ModUnload(APIType mod_api);
+    virtual int QMMEngMsg(int msg) { return qmm_eng_msgs[msg]; }
+    virtual int QMMModMsg(int msg) { return qmm_mod_msgs[msg]; }
 
-	virtual intptr_t syscall_args(intptr_t, intptr_t* args);
-	virtual intptr_t vmMain_args(intptr_t, intptr_t* args);
+    virtual intptr_t syscall_args(intptr_t, intptr_t* args);
+    virtual intptr_t vmMain_args(intptr_t, intptr_t* args);
 
-	virtual const char* DefaultDLLName() { return "jk2mpgame" MOD_DLL; }
-	virtual const char* DefaultQVMName() { return "vm/jk2mpgame.qvm"; }
-	virtual const char* DefaultModDir() { return "base"; }
-	virtual const char* ModCvar() { return "fs_game"; }
-	virtual const char* GameName() { return "Jedi Knight 2: Jedi Outcast (MP)"; }
-	virtual const char* GameCode() { return "JK2MP"; }
+    virtual const char* DefaultDLLName() { return "jk2mpgame" MOD_DLL; }
+    virtual const char* DefaultQVMName() { return "vm/jk2mpgame.qvm"; }
+    virtual const char* DefaultModDir() { return "base"; }
+    virtual const char* GameName() { return "Jedi Knight 2: Jedi Outcast (MP)"; }
+    virtual const char* GameCode() { return "JK2MP"; }
 
-	virtual int QVMSyscall(uint8_t* membase, int cmd, int* args);
+    virtual int QVMSyscall(uint8_t* membase, int cmd, int* args);
 
 private:
-	const int qmm_eng_msgs[QMM_ENGINE_MSG_COUNT] = GEN_GAME_QMM_ENG_MSGS();
-	const int qmm_mod_msgs[QMM_MOD_MSG_COUNT] = GEN_GAME_QMM_MOD_MSGS();
+    const int qmm_eng_msgs[QMM_ENGINE_MSG_COUNT] = GEN_GAME_QMM_ENG_MSGS();
+    const int qmm_mod_msgs[QMM_MOD_MSG_COUNT] = GEN_GAME_QMM_MOD_MSGS();
+
+    // a copy of the original syscall from the engine
+    eng_syscall orig_syscall = nullptr;
+
+    // a copy of the vmMain function from the mod
+    mod_vmMain orig_vmMain = nullptr;
 };
 ```
 
@@ -75,7 +82,7 @@ All games should implement:
 
 	`entry` is a pointer to the mod's entry function, depending on the API type which is given by the `mod_api` parameter.
 	
-	`mod_api` is an enum which corresponds to the API that QMM used to load the mod file. This can be `QMM_API_QVM`, `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, or `QMM_API_GETMODULEAPI`.
+	`mod_api` is an enum which corresponds to the API that QMM used to load the mod file. This can be `QMM_API_QVM`, `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC`, or `QMM_API_GETMODULEAPI`.
 	
 	If `mod_api` is `QMM_API_QVM`, then `entry` is a stub `vmMain`-like function pointer that calls into the QVM.
 
@@ -89,10 +96,12 @@ All games should implement:
 		
 	Return true to consider the mod load successful, otherwise return false to continue with the next step of the mod loading sequence.
 
-* `void XYZ_ModUnload()`  
+* `void XYZ_ModUnload(APIType mod_api)`  
     This is called just before the mod file is unloaded.
 	
 	This function allows you to clear the stored mod entry pointer from `XYZ_ModLoad` to safely check before calling into an unloaded mod, and to clean up any resources if applicable.
+
+	`mod_api` is an enum which corresponds to the API that QMM used to load the mod file. This can be `QMM_API_QVM`, `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC`, or `QMM_API_GETMODULEAPI`.
 
 * `int QMMEngMsg(int msg)`  
     This is called to get the game-specific value for an engine message that QMM uses internally.
