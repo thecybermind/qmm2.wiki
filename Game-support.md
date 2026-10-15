@@ -37,7 +37,7 @@
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Blood 2: The Chosen | ❌ | CreateServerShell? | ❌ | ❓ | [SDK?](https://github.com/videogamepreservation/blood2/) |
 | Heavy Metal: F.A.K.K. 2 | ❌ | GetGameAPI | ❓ | ❓ | [SDK](https://code.idtech.space/ritual/fakk2-sdk) |
-| Hexen 2 | ❌ | ❓ | ❓ | ❓ | [SDK](https://code.idtech.space/raven/hexen2) |
+| Hexen 2 | ❌ | ❓ | ❓ | ❓ | [SDK](https://code.idtech.space/raven/hexen2), does not appear to have a separate mod dll design |
 | Heretic 2 | ❌ | GetGameApi | ❓ | ❓ | [SDK](https://code.idtech.space/raven/heretic2-sdk) |
 | Kingpin: Life of Crime | ❌ | GetGameApi | ❌ | ❓ | [SDK](https://code.idtech.space/xatrix/kingpin-sdk) |
 
