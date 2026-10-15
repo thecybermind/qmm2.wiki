@@ -53,7 +53,7 @@ All games should implement:
 
     This function is also called after the XYZ game is loaded from being manually set in the "game" config option.
 
-* `void* Entry(void* syscall, void*, APIType engine_api)`  
+* `void* Entry(void* arg0, void* arg1, APIType engine_api)`  
     This is called by QMM's `dllEntry`, `GetGameAPI`, and `GetModuleAPI` entry points once the game engine is determined.
 		
 	This function allows you to store the real engine syscall pointer or import table to forward calls to it in `XYZ_syscall`.
