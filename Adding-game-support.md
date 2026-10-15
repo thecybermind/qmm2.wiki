@@ -56,9 +56,8 @@ All games should implement:
 
 * ```C++
     const char* EngMsgName(intptr_t msg)
-	```  
-    This is called with an engine message constant (e.g. `G_PRINT`) and you should return the string form of it. The GEN_CASE macro is useful in this function.
-
+    ```  
+    This is called with an engine message constant (e.g. `G_PRINT`) and you should return the string form of it. The GEN_CASE macro is useful in this function:
     ```C++
     const char* JK2MP_GameSupport::EngMsgName(intptr_t msg) {
         switch (msg) {
@@ -69,12 +68,11 @@ All games should implement:
                 return "unknown";
         }
     }
-	```
+    ```
 * ```C++
     const char* ModMsgName(intptr_t msg)
     ```  
-    This is called with a mod message constsant (e.g. `GAME_INIT`) and you should return the string form of it. The GEN_CASE macro is useful in this function.
-
+    This is called with a mod message constsant (e.g. `GAME_INIT`) and you should return the string form of it. The GEN_CASE macro is useful in this function:
     ```C++
     const char* JK2MP_GameSupport::ModMsgName(intptr_t msg) {
         switch (msg) {
@@ -85,17 +83,18 @@ All games should implement:
                 return "unknown";
         }
     }
-	```
-	
+    ```
+    
 * ```C++
     bool AutoDetect(APIType engine_api)
     ```  
     This is called by QMM for each game when trying to auto-detect which engine QMM is loaded in. The `engine_api` argument is a value that says what engine type QMM was loaded as (currently `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC`, or `QMM_API_GETMODULEAPI`).
-	
-	Return true if the game engine has been determined to be XYZ, false otherwise.
+    
+    Return true if the game engine has been determined to be XYZ, false otherwise.
 
     This function is also called after the XYZ game is loaded from being manually set in the "game" config option (with the return value ignored).
 
+    To see the general logic done to determine if the game matches, see the JK2MP `AutoDetect` function:
     ```C++
     // auto-detection logic for JK2MP
     bool JK2MP_GameSupport::AutoDetect(APIType engine_api) {
@@ -110,99 +109,105 @@ All games should implement:
     
         return true;
     }
-	```
-	
+    ```
+    
 * ```C++
     void* Entry(void* arg0, void* arg1, APIType engine_api)
     ```  
     This is called by QMM's `dllEntry`, `GetGameAPI`, `GetGameApi`, and `GetModuleAPI` entry points once the game engine is determined.
-		
-	This function allows you to store the real engine syscall pointer or import table to forward calls to it in `XYZ_syscall`.
-		
-	`engine_api` is an enum which corresponds to the API that the engine used to load QMM. This can be `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC` or `QMM_API_GETMODULEAPI`.
-		
-	If `engine_api` is `QMM_API_DLLENTRY`, then `arg0` is the syscall pointer passed from the engine to QMM's `dllEntry` function, while `arg1` is null.
-		
-	If `engine_api` is `QMM_API_GETGAMEAPI`, then `arg0` and `arg1` are the values passed to QMM's `GetGameAPI` function. Typically, that means `arg0` is the engine's import struct pointer, while `arg1` is undefined. In `SOF2SP`, `arg0` will be an apiversion int while `arg1` is the import pointer.
+        
+    This function allows you to store the real engine syscall pointer or import table to forward calls to it in `XYZ_syscall`.
+        
+    `engine_api` is an enum which corresponds to the API that the engine used to load QMM. This can be `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC` or `QMM_API_GETMODULEAPI`.
+        
+    If `engine_api` is `QMM_API_DLLENTRY`, then `arg0` is the syscall pointer passed from the engine to QMM's `dllEntry` function, while `arg1` is null.
+        
+    If `engine_api` is `QMM_API_GETGAMEAPI`, then `arg0` and `arg1` are the values passed to QMM's `GetGameAPI` function. Typically, that means `arg0` is the engine's import struct pointer, while `arg1` is undefined. In `SOF2SP`, `arg0` will be an apiversion int while `arg1` is the import pointer.
 
-	If `engine_api` is `QMM_API_GETGAMEAPI_LC`, then `arg0` is the engine's import struct pointer passed to QMM's `GetGameApi` function, while `arg1` is null.
+    If `engine_api` is `QMM_API_GETGAMEAPI_LC`, then `arg0` is the engine's import struct pointer passed to QMM's `GetGameApi` function, while `arg1` is null.
 
-	If `engine_api` is `QMM_API_GETMODULEAPI`, then `arg0` is an apiversion int and `arg1` is the engine's import struct pointer.
+    If `engine_api` is `QMM_API_GETMODULEAPI`, then `arg0` is an apiversion int and `arg1` is the engine's import struct pointer.
 
 * ```C++
     bool ModLoad(void* entry, APIType mod_api)
     ```  
     This is called just after a (potential) mod file is loaded.
-	
-	This function allows you to store the real `vmMain` pointer or real game export table to forward calls to the mod in `XYZ_vmMain`.
+    
+    This function allows you to store the real `vmMain` pointer or real game export table to forward calls to the mod in `XYZ_vmMain`.
 
-	`entry` is a pointer to the mod's entry function, depending on the API type which is given by the `mod_api` parameter.
-	
-	`mod_api` is an enum which corresponds to the API that QMM used to load the mod file. This can be `QMM_API_QVM`, `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC`, or `QMM_API_GETMODULEAPI`.
-	
-	If `mod_api` is `QMM_API_QVM`, then `entry` is a stub `vmMain`-like function pointer that calls into the QVM.
+    `entry` is a pointer to the mod's entry function, depending on the API type which is given by the `mod_api` parameter.
+    
+    `mod_api` is an enum which corresponds to the API that QMM used to load the mod file. This can be `QMM_API_QVM`, `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC`, or `QMM_API_GETMODULEAPI`.
+    
+    If `mod_api` is `QMM_API_QVM`, then `entry` is a stub `vmMain`-like function pointer that calls into the QVM.
 
-	If `mod_api` is `QMM_API_DLLENTRY`, then `entry` is the `vmMain` function pointer from the mod DLL.
-		
-	If `mod_api` is `QMM_API_GETGAMEAPI`, then `entry` is the `GetGameAPI` function pointer from the mod DLL.
+    If `mod_api` is `QMM_API_DLLENTRY`, then `entry` is the `vmMain` function pointer from the mod DLL.
+        
+    If `mod_api` is `QMM_API_GETGAMEAPI`, then `entry` is the `GetGameAPI` function pointer from the mod DLL.
 
-	If `mod_api` is `QMM_API_GETGAMEAPI_LC`, then `entry` is the `GetGameApi` function pointer from the mod DLL.
+    If `mod_api` is `QMM_API_GETGAMEAPI_LC`, then `entry` is the `GetGameApi` function pointer from the mod DLL.
 
-	If `mod_api` is `QMM_API_GETMODULEAPI`, then `entry` is the `GetModuleAPI` function pointer from the mod DLL.
-		
-	Return true to consider the mod load successful, otherwise return false to continue with the next step of the mod loading sequence.
+    If `mod_api` is `QMM_API_GETMODULEAPI`, then `entry` is the `GetModuleAPI` function pointer from the mod DLL.
+        
+    Return true to consider the mod load successful, otherwise return false to continue with the next step of the mod loading sequence.
 
 * ```C++
     void XYZ_ModUnload(APIType mod_api)
     ```  
     This is called just before the mod file is unloaded.
-	
-	This function allows you to clear the stored mod entry pointer from `XYZ_ModLoad` to safely check before calling into an unloaded mod, and to clean up any resources if applicable.
+    
+    This function allows you to clear the stored mod entry pointer from `XYZ_ModLoad` to safely check before calling into an unloaded mod, and to clean up any resources if applicable.
 
-	`mod_api` is an enum which corresponds to the API that QMM used to load the mod file. This can be `QMM_API_QVM`, `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC`, or `QMM_API_GETMODULEAPI`.
+    `mod_api` is an enum which corresponds to the API that QMM used to load the mod file. This can be `QMM_API_QVM`, `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC`, or `QMM_API_GETMODULEAPI`.
 
 * ```C++
     int QMMEngMsg(int msg)
     ```  
     This is called to get the game-specific value for an engine message that QMM uses internally.
-	
-	Typically, the implementation should just be: `return qmm_eng_msgs[msg];`
+    
+    Typically, the implementation should just be:
+    ```C++
+    int QMMEngMsg(int msg) { return qmm_eng_msgs[msg]; }
+    ```
 
 * ```C++
     int QMMModMsg(int msg)
     ```  
     This is called to get the game-specific value for a mod message that QMM uses internally.
-	
-	Typically, the implementation should just be: `return qmm_mod_msgs[msg];`
+    
+    Typically, the implementation should just be:
+    ```C++
+    int QMMEngMsg(int msg) { return qmm_eng_msgs[msg]; }
+    ```
 
 * ```C++
     intptr_t XYZ_syscall_args(intptr_t cmd, intptr_t* args)
     ```  
     This is called by QMM and by plugins in order to pass calls to the engine.
-	
-	This is where plugin polyfills should be handled, if needed.
-	
-	This should directly call into the engine.
+    
+    This is where plugin polyfills should be handled, if needed.
+    
+    This should directly call into the engine.
 
 * ```C++
     intptr_t XYZ_vmMain_args(intptr_t cmd, intptr_t* args)
     ```  
     This is called by QMM and by plugins in order to pass calls to the mod.
-	
-	This should directly call into the mod.
+    
+    This should directly call into the mod.
 
 * ```C++
     const char* DefaultDLLName()
     ```  
     This function should return the mod DLL name expected by the engine.
-	
-	Several macros are available to handle different names in Windows vs Linux:
-	
-	* `MOD_DLL`  
-	    This contains the DLL suffix and extension used by most games based on architecture and operating system. This can include `"x86.dll"`, `"i386.so"`, `"x86_64.dll"`, or `"x86_64.so"`.
+    
+    Several macros are available to handle different names in Windows vs Linux:
+    
+    * `MOD_DLL`  
+        This contains the DLL suffix and extension used by most games based on architecture and operating system. This can include `"x86.dll"`, `"i386.so"`, `"x86_64.dll"`, or `"x86_64.so"`.
 
     * `X64_DLL`  
-	    This contains the DLL suffix and extension used by some games based on architecture and operating system. This can include `"x86.dll"`, `"i386.so"`, `"x64.dll"`, or `"x86_64.so"`.
+        This contains the DLL suffix and extension used by some games based on architecture and operating system. This can include `"x86.dll"`, `"i386.so"`, `"x64.dll"`, or `"x86_64.so"`.
 
     * `SP_DLL`  
         This contains a substring found in many single-player game DLL names based on operating system. This can include `"_sp_"` or `".sp."`.
@@ -214,7 +219,7 @@ All games should implement:
     const char* DefaultModDir()
     ```  
     This function should return the default mod directory used by the game (e.g. `"baseq3"`, `"main"`, etc).
-	
+    
 * ```C++
     const char* ModCvar()
     ```  
@@ -236,15 +241,15 @@ All games should implement:
     const int qmm_eng_msgs[QMM_ENGINE_MSG_COUNT]
     ```  
     This array stores the game-specific values for engine messages used internally by QMM. This array is referenced by the `QMMEngMsg` member function.
-	
-	You can initialize this array with the `GEN_GAME_QMM_ENG_MSGS()` macro to keep it aligned with the values that QMM expects.
-	
+    
+    You can initialize this array with the `GEN_GAME_QMM_ENG_MSGS()` macro to keep it aligned with the values that QMM expects.
+    
 * ```C++
     const int qmm_mod_msgs[QMM_MOD_MSG_COUNT]
     ```  
     This array stores the game-specific values for mod messages used internally by QMM. This array is referenced by the `QMMModMsg` member function.
-	
-	You can initialize this array with the `GEN_GAME_QMM_MOD_MSGS()` macro to keep it aligned with the values that QMM expects.
+    
+    You can initialize this array with the `GEN_GAME_QMM_MOD_MSGS()` macro to keep it aligned with the values that QMM expects.
 
 #### QVM-supporting games only:
 QVM games need to implement:
@@ -253,17 +258,17 @@ QVM games need to implement:
     const char* DefaultQVMName()
     ```  
     This function should return the QVM file path expected by the engine.
-	
-	The base class' implementation of this function returns `nullptr`, which signals to QMM that this game does not support QVMs.
+    
+    The base class' implementation of this function returns `nullptr`, which signals to QMM that this game does not support QVMs.
 
 * ```C++
     int QVMSyscall(uint8_t* membase, int cmd, int* args)
     ```  
     This is called by the QVM interpreter function `qvm_exec` whenever the QVM calls an engine syscall/trap.
-	
-	All pointer arguments that get read by the engine (and QMM+plugins) need to be converted to real pointers, which is simply adding the `membase` argument if the pointer is not null.
-	
-	The `VMARG` and `VMPTR` macros are useful in this function. This function should adjust pointers based on the syscall and then pass to `qmm_syscall` to be handled like any other call out of the mod.
+    
+    All pointer arguments that get read by the engine (and QMM+plugins) need to be converted to real pointers, which is simply adding the `membase` argument if the pointer is not null.
+    
+    The `VMARG` and `VMPTR` macros are useful in this function. This function should adjust pointers based on the syscall and then pass to `qmm_syscall` to be handled like any other call out of the mod.
 
 To create an object of type `XYZ_GameSupport` and export it from `game_XYZ.cpp`, you can use the following macro:
 
@@ -277,12 +282,12 @@ These functions are defined inline, and you do not need to implement your own:
 * ```C++
     intptr_t XYZ_syscall(intptr_t cmd, ...)
     ```  
-    This forwards variable arguments to `XYZ_syscall_args`.
+    This just forwards variable arguments to `XYZ_syscall_args`.
 
 * ```C++
     intptr_t XYZ_vmMain(intptr_t cmd, ...)
     ```  
-    This forwards variable arguments to `XYZ_vmMain_args`.
+    This just forwards variable arguments to `XYZ_vmMain_args`.
 
 # `game_api.cpp`
 You also need to add some lines in `game_api.cpp`:
