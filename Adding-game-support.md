@@ -136,7 +136,7 @@ All games should implement:
 * `const char* DefaultModDir()`  
     This function should return the default mod directory used by the game (e.g. `"baseq3"`, `"main"`, etc).
 	
-* `const char* ModCvar()`
+* `const char* ModCvar()`  
     This function should return the cvar name the engine uses to set the mod.
 
     The base class' implementation of this function returns `"fs_game"` which is used by most Quake 3-based engines. You only need to include an implementation for this function if the game uses a different cvar.
@@ -182,7 +182,7 @@ These functions are defined inline, and you do not need to implement your own:
 * `intptr_t XYZ_syscall(intptr_t cmd, ...)`  
     This forwards variable arguments to `XYZ_syscall_args`.
 
-* `intptr_t XYZ_vmMain(intptr_t cmd, intptr_t* args)`  
+* `intptr_t XYZ_vmMain(intptr_t cmd, ...)`  
     This forwards variable arguments to `XYZ_vmMain_args`.
 
 ### `game_api.cpp`
