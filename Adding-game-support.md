@@ -258,9 +258,11 @@ QVM games need to implement:
 	
 	The `VMARG` and `VMPTR` macros are useful in this function. This function should adjust pointers based on the syscall and then pass to `qmm_syscall` to be handled like any other call out of the mod.
 
-To create an object of type `XYZ_GameSupport` and export it, you can use the following macro:
+To create an object of type `XYZ_GameSupport` and export it from `game_XYZ.cpp`, you can use the following macro:
 
-    GEN_GAME_OBJ(XYZ);
+```C++
+GEN_GAME_OBJ(XYZ);
+```
 
 ##### Already-defined functions:
 These functions are defined inline, and you do not need to implement your own:
