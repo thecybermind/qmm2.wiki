@@ -80,6 +80,8 @@ The result values control how QMM handles the return value, and controls the fun
 In _Post function hooks, the result value allows a plugin to still alter the value to be returned:
 - QMM_OVERRIDE/QMM_SUPERCEDE - This indicates that QMM should store the return value and use it as the actual value to return to the original caller (engine or mod). Plugins loaded later have priority as to which return value is used if multiple plugins set QMM_OVERRIDE or QMM_SUPERCEDE.
 
+Also, in each hook function, a plugin can get information about the current "highest result" and the current return value, as well as the real return value (available in _Post hooks).
+
 There is no default result, and a plugin *must* set a result in a hook function before returning (usually QMM_IGNORED).
 
 For more information on writing a plugin, see [Writing a QMM plugin](https://github.com/thecybermind/qmm2/wiki/Writing-a-QMM-plugin).
