@@ -50,16 +50,47 @@ All games should implement:
 * `const char* EngMsgName(intptr_t msg)`  
     This is called with an engine message constant (e.g. `G_PRINT`) and you should return the string form of it. The GEN_CASE macro is useful in this function.
 
+    ```C++
+    const char* JK2MP_GameSupport::EngMsgName(intptr_t msg) {
+        switch (msg) {
+            GEN_CASE(G_PRINT);
+            GEN_CASE(G_ERROR);
+	// ...
+	```
 * `const char* ModMsgName(intptr_t msg)`  
     This is called with a mod message constsant (e.g. `GAME_INIT`) and you should return the string form of it. The GEN_CASE macro is useful in this function.
 
+    ```C++
+    const char* JK2MP_GameSupport::ModMsgName(intptr_t msg) {
+        switch (msg) {
+            GEN_CASE(GAME_INIT);
+            GEN_CASE(GAME_SHUTDOWN);
+	// ...
+	```
+	
 * `bool AutoDetect(APIType engine_api)`  
     This is called by QMM for each game when trying to auto-detect which engine QMM is loaded in. The `engine_api` argument is a value that says what engine type QMM was loaded as (currently `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC`, or `QMM_API_GETMODULEAPI`).
 	
 	Return true if the game engine has been determined to be XYZ, false otherwise.
 
-    This function is also called after the XYZ game is loaded from being manually set in the "game" config option.
+    This function is also called after the XYZ game is loaded from being manually set in the "game" config option (with the return value ignored).
 
+    ```C++
+    // auto-detection logic for JK2MP
+    bool JK2MP_GameSupport::AutoDetect(APIType engine_api) {
+        if (engine_api != QMM_API_DLLENTRY)
+            return false;
+    
+        if (!Util::str_striequal(QMM::qmm_file, DefaultDLLName()))
+            return false;
+    
+        if (!Util::str_stristr(QMM::exe_file, "jk2mp") && !Util::str_stristr(QMM::exe_file, "jk2ded"))
+            return false;
+    
+        return true;
+    }
+	```
+	
 * `void* Entry(void* arg0, void* arg1, APIType engine_api)`  
     This is called by QMM's `dllEntry`, `GetGameAPI`, and `GetModuleAPI` entry points once the game engine is determined.
 		
