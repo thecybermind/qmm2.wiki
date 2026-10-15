@@ -47,7 +47,7 @@ All games should implement:
     This is called with a mod message constsant (e.g. `GAME_INIT`) and you should return the string form of it. The GEN_CASE macro is useful in this function.
 
 * `bool AutoDetect(APIType engine_api)`  
-    This is called by QMM for each game when trying to auto-detect which engine QMM is loaded in. The `engine_api` argument is a value that says what engine type QMM was loaded as (currently `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, or `QMM_API_GETMODULEAPI`).
+    This is called by QMM for each game when trying to auto-detect which engine QMM is loaded in. The `engine_api` argument is a value that says what engine type QMM was loaded as (currently `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC`, or `QMM_API_GETMODULEAPI`).
 	
 	Return true if the game engine has been determined to be XYZ, false otherwise.
 
@@ -58,11 +58,13 @@ All games should implement:
 		
 	This function allows you to store the real engine syscall pointer or import table to forward calls to it in `XYZ_syscall`.
 		
-	`engine_api` is an enum which corresponds to the API that the engine used to load QMM. This can be `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI` or `QMM_API_GETMODULEAPI`.
+	`engine_api` is an enum which corresponds to the API that the engine used to load QMM. This can be `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC` or `QMM_API_GETMODULEAPI`.
 		
 	If `engine_api` is `QMM_API_DLLENTRY`, then `arg0` is the syscall pointer passed from the engine to QMM's `dllEntry` function, while `arg1` is null.
 		
-	If `engine_api` is `QMM_API_GETGAMEAPI`, then `arg0` and `arg1` are the values passed to QMM's `GetGameAPI` (or `GetModuleAPI`) function. Typically, that means `arg0` is the engine's import struct pointer, while `arg1` is undefined. In `SOF2SP`, `arg0` will be an apiversion int while `arg1` is the import pointer.
+	If `engine_api` is `QMM_API_GETGAMEAPI`, then `arg0` and `arg1` are the values passed to QMM's `GetGameAPI` function. Typically, that means `arg0` is the engine's import struct pointer, while `arg1` is undefined. In `SOF2SP`, `arg0` will be an apiversion int while `arg1` is the import pointer.
+
+	If `engine_api` is `QMM_API_GETGAMEAPI_LC`, then `arg0` is the engine's import struct pointer passed to QMM's `GetGameApi` function, while `arg1` is null.
 
 	If `engine_api` is `QMM_API_GETMODULEAPI`, then `arg0` is an apiversion int and `arg1` is the engine's import struct pointer.
 
@@ -80,6 +82,8 @@ All games should implement:
 	If `mod_api` is `QMM_API_DLLENTRY`, then `entry` is the `vmMain` function pointer from the mod DLL.
 		
 	If `mod_api` is `QMM_API_GETGAMEAPI`, then `entry` is the `GetGameAPI` function pointer from the mod DLL.
+
+	If `mod_api` is `QMM_API_GETGAMEAPI_LC`, then `entry` is the `GetGameApi` function pointer from the mod DLL.
 
 	If `mod_api` is `QMM_API_GETMODULEAPI`, then `entry` is the `GetModuleAPI` function pointer from the mod DLL.
 		
