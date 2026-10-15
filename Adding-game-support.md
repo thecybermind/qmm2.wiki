@@ -47,6 +47,11 @@ private:
 ##### All games
 All games should implement:
 
+* ```C++
+    const char*
+   ```  
+    Test
+	
 * `const char* EngMsgName(intptr_t msg)`  
     This is called with an engine message constant (e.g. `G_PRINT`) and you should return the string form of it. The GEN_CASE macro is useful in this function.
 
@@ -213,10 +218,8 @@ QVM games need to implement:
 	
 	The base class' implementation of this function returns `nullptr`, which signals to QMM that this game does not support QVMs.
 
-* ```C++
-int QVMSyscall(uint8_t* membase, int cmd, int* args)
-```  
-    This is called by `qvm_exec` whenever the QVM calls an engine syscall/trap.
+* `int QVMSyscall(uint8_t* membase, int cmd, int* args)`  
+    This is called by the QVM interpreter function `qvm_exec` whenever the QVM calls an engine syscall/trap.
 	
 	All pointer arguments that get read by the engine (and QMM+plugins) need to be converted to real pointers, which is simply adding the `membase` argument if the pointer is not null.
 	
