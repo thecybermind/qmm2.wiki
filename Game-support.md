@@ -21,8 +21,8 @@
 | Star Trek: Elite Force II | STEF2 | GetGameAPI | | ❌ | no 64-bit engine known |
 | Star Wars Jedi Knight: Jedi Academy (SP) | JASP | GetGameAPI | | ✔️ | 64-bit support with [OpenJK](https://openjk.org) |
 | Star Wars Jedi Knight: Jedi Academy (MP) | JAMP | vmMain or GetGameAPI | | ✔️ | 64-bit support with [OpenJK](https://openjk.org) |
-| Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | GetGameAPI | | ❌ | [OpenJK](https://openjk.org) is not fully ready for SP yet (JK2MV?) |
-| Star Wars Jedi Knight II: Jedi Outcast (MP) | JK2MP | vmMain | ✔️ | ❌ | [OpenJK](https://openjk.org) does not play MP yet (JK2MV?) |
+| Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | GetGameAPI | | ❌ | [OpenJK](https://openjk.org) is not fully ready for SP yet (maybe [JK2MV](https://jk2mv.org/)?) |
+| Star Wars Jedi Knight II: Jedi Outcast (MP) | JK2MP | vmMain | ✔️ | ❌ | [OpenJK](https://openjk.org) does not play MP yet (maybe [JK2MV](https://jk2mv.org/)?) |
 | Wolfenstein: Enemy Territory | WET | vmMain | | ❓ | 64-bit support with [ETLegacy](https://etlegacy.com) untested/unsupported (issue #36) |
 
 ## Experimental support
