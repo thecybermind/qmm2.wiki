@@ -25,7 +25,8 @@
 | Star Wars Jedi Knight II: Jedi Outcast (MP) | JK2MP | vmMain | ✔️ | ❌ | [OpenJK](https://openjk.org) does not play MP yet (maybe [JK2MV](https://jk2mv.org/)?) |
 | Wolfenstein: Enemy Territory | WET | vmMain | | ❓ | 64-bit support with [ETLegacy](https://etlegacy.com) untested/unsupported (issue #36) |
 
-## Experimental support
+## Other games
+
 ### Have game
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
@@ -34,14 +35,16 @@
 ### Do not have game
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| | | | | | |
+| Hexen 2 | ❌ | ❓ | ❓ | ❓ | [SDK](https://code.idtech.space/raven/hexen2) |
+| Heretic 2 | ❌ | GetGameApi | ❓ | ❓ | [SDK](https://code.idtech.space/raven/heretic2-sdk) |
+| Kingpin: Life of Crime | ❌ | GetGameApi | ❌ | ❓ | [SDK](https://code.idtech.space/xatrix/kingpin-sdk) |
 
-## No support
+### No support
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | | | | | | |
 
-## No existing SDK/source
+### No existing SDK/source
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Call of Duty (SP) | CODSP | vmMain | | ❌ | gamex86.dll. no 64-bit engine known |
