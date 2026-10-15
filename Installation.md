@@ -85,7 +85,7 @@ The QMM config contains several options:
     - DEBUG - all calls into QMM except mod funcs that happen every frame (GAME_RUN_FRAME, etc)
     - INFO - information during config/mod/plugin loading and engine detection steps
     - NOTICE - information regarding final status of config/mod/plugin loading and engine detection
-    - WARNING - NoCrash code detected msgboom behavior, plugin fails to set a result flag
+    - WARNING - unable to load config file, plugin fails to set a result flag
     - ERROR - error while loading mod, plugin sets QMM_ERROR result flag
     - FATAL - unable to detect engine or load mod, error during QVM execution
     - [blank] - use default. the default for the release build is INFO and the default for the debug build is DEBUG
