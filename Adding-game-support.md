@@ -25,8 +25,8 @@ struct JK2MP_GameSupport : public GameSupport {
     virtual void* Entry(void* syscall, void*, APIType engine_api);
     virtual bool ModLoad(void* entry, APIType mod_api);
     virtual void ModUnload(APIType mod_api);
-    virtual int QMMEngMsg(int msg) { return qmm_eng_msgs[msg]; }
-    virtual int QMMModMsg(int msg) { return qmm_mod_msgs[msg]; }
+    virtual intptr_t QMMEngMsg(intptr_t msg) { return qmm_eng_msgs[msg]; }
+    virtual intptr_t QMMModMsg(intptr_t msg) { return qmm_mod_msgs[msg]; }
 
     virtual intptr_t syscall_args(intptr_t, intptr_t* args);
     virtual intptr_t vmMain_args(intptr_t, intptr_t* args);
@@ -37,11 +37,11 @@ struct JK2MP_GameSupport : public GameSupport {
     virtual const char* GameName() { return "Jedi Knight 2: Jedi Outcast (MP)"; }
     virtual const char* GameCode() { return "JK2MP"; }
 
-    virtual int QVMSyscall(uint8_t* membase, int cmd, int* args);
+    virtual intptr_t QVMSyscall(uint8_t* membase, intptr_t cmd, intptr_t* args);
 
 private:
-    const int qmm_eng_msgs[QMM_ENGINE_MSG_COUNT] = GEN_GAME_QMM_ENG_MSGS();
-    const int qmm_mod_msgs[QMM_MOD_MSG_COUNT] = GEN_GAME_QMM_MOD_MSGS();
+    const intptr_t qmm_eng_msgs[QMM_ENGINE_MSG_COUNT] = GEN_GAME_QMM_ENG_MSGS();
+    const intptr_t qmm_mod_msgs[QMM_MOD_MSG_COUNT] = GEN_GAME_QMM_MOD_MSGS();
 
     // a copy of the original syscall from the engine
     eng_syscall orig_syscall = nullptr;
@@ -161,23 +161,23 @@ All games should implement:
     `mod_api` is an enum which corresponds to the API that QMM used to load the mod file. This can be `QMM_API_QVM`, `QMM_API_DLLENTRY`, `QMM_API_GETGAMEAPI`, `QMM_API_GETGAMEAPI_LC`, or `QMM_API_GETMODULEAPI`.
 
 * ```C++
-    int QMMEngMsg(int msg)
+    intptr_t QMMEngMsg(intptr_t msg)
     ```  
     This is called to get the game-specific value for an engine message that QMM uses internally.
     
     Typically, the implementation should just be:
     ```C++
-    int QMMEngMsg(int msg) { return qmm_eng_msgs[msg]; }
+    intptr_t QMMEngMsg(intptr_t msg) { return qmm_eng_msgs[msg]; }
     ```
 
 * ```C++
-    int QMMModMsg(int msg)
+    intptr_t QMMModMsg(intptr_t msg)
     ```  
     This is called to get the game-specific value for a mod message that QMM uses internally.
     
     Typically, the implementation should just be:
     ```C++
-    int QMMEngMsg(int msg) { return qmm_eng_msgs[msg]; }
+    intptr_t QMMEngMsg(intptr_t msg) { return qmm_eng_msgs[msg]; }
     ```
 
 * ```C++
@@ -238,14 +238,14 @@ All games should implement:
     This function should return the QMM short code of the game (e.g. `"XYZ"`).
 
 * ```C++
-    const int qmm_eng_msgs[QMM_ENGINE_MSG_COUNT]
+    const intptr_t qmm_eng_msgs[QMM_ENGINE_MSG_COUNT]
     ```  
     This array stores the game-specific values for engine messages used internally by QMM. This array is referenced by the `QMMEngMsg` member function.
     
     You can initialize this array with the `GEN_GAME_QMM_ENG_MSGS()` macro to keep it aligned with the values that QMM expects.
     
 * ```C++
-    const int qmm_mod_msgs[QMM_MOD_MSG_COUNT]
+    const intptr_t qmm_mod_msgs[QMM_MOD_MSG_COUNT]
     ```  
     This array stores the game-specific values for mod messages used internally by QMM. This array is referenced by the `QMMModMsg` member function.
     
@@ -262,13 +262,13 @@ QVM games need to implement:
     The base class' implementation of this function returns `nullptr`, which signals to QMM that this game does not support QVMs.
 
 * ```C++
-    int QVMSyscall(uint8_t* membase, int cmd, int* args)
+    intptr_t QVMSyscall(uint8_t* membase, intptr_t cmd, intptr_t* args)
     ```  
     This is called by the QVM interpreter function `qvm_exec` whenever the QVM calls an engine syscall/trap.
     
     All pointer arguments that get read by the engine (and QMM+plugins) need to be converted to real pointers, which is simply adding the `membase` argument if the pointer is not null.
     
-    The `VMARG` and `VMPTR` macros are useful in this function. This function should adjust pointers based on the syscall and then pass to `qmm_syscall` to be handled like any other call out of the mod.
+    The `VMPTR` macro is helpful in this function. This function should adjust pointers in the args array based on the syscall cmd and then pass everything on to `QMM::syscall_args` to be handled like any other call out of the mod.
 
 To create an object of type `XYZ_GameSupport` and export it from `game_XYZ.cpp`, you can use the following macro:
 
