@@ -30,7 +30,7 @@
 ### Have game
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Anachronox | ❌ | ❓ | ❌ | ❓ | [SDK](https://code.idtech.space/ion-storm/anachronox-sdk) - does not appear to have mod DLL source available |
+| Anachronox | ❌ | GetGameAPI❓ | ❌ | ❓ | [SDK](https://code.idtech.space/ion-storm/anachronox-sdk) - does not appear to have mod DLL source available. gamex86.dll appears to have (in addition to GetGameAPI and "QDllEntry?") many more exported functions related to entities, similar to Half-Life mod DLLs. |
 
 ### Do not have game
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
