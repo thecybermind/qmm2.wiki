@@ -41,14 +41,14 @@
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | [American McGee's Alice](https://www.gog.com/dreamlist/game/american-mcgee-s-alice) | ❌ | ❓ | ❓ | ❓ | |
 | [Heavy Metal: F.A.K.K. 2](https://www.gog.com/dreamlist/game/heavy-metal-f-a-k-k-2) | ❌ | GetGameAPI | ❓ | ❓ | [SDK](https://code.idtech.space/ritual/fakk2-sdk) |
-| [Hexen 2](https://www.gog.com/en/game/hexen_ii) | ❌ | ❓ | ❓ | ❓ | [SDK](https://code.idtech.space/raven/hexen2), but does not appear to have a separate mod DLL design. |
+| [Hexen 2](https://www.gog.com/en/game/hexen_ii) | ❌ | ❓ | ❓ | ❓ | [SDK](https://code.idtech.space/raven/hexen2), but does not appear to have a separate game logic mod DLL design. |
 | [Heretic 2](https://www.gog.com/dreamlist/game/heretic-ii) | ❌ | GetGameApi | ❓ | ❓ | [SDK](https://code.idtech.space/raven/heretic2-sdk) |
 | [Kingpin: Life of Crime](https://www.gog.com/en/game/kingpin_life_of_crime) | ❌ | GetGameApi | ❌ | ❓ | [SDK](https://code.idtech.space/xatrix/kingpin-sdk) |
 
 ### No existing SDK/source
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| [Blood 2: The Chosen](https://www.gog.com/en/game/blood_2_the_chosen_expansion) | ❌ | CreateServerShell? | ❌ | ❓ | [SDK?](https://github.com/videogamepreservation/blood2/), but does not appear to have a separate mod DLL design. |
+| [Blood 2: The Chosen](https://www.gog.com/en/game/blood_2_the_chosen_expansion) | ❌ | CreateServerShell? | ❌ | ❓ | [SDK?](https://github.com/videogamepreservation/blood2/), but does not appear to have a separate game logic mod DLL design. |
 | [Call of Duty (SP)](https://store.steampowered.com/app/1938090/Call_of_Duty/) | CODSP | vmMain | | ❌ | Same API as CODUOSP? gamex86.dll. No 64-bit engine known. |
 | [Call of Duty: United Offensive (SP)](https://store.steampowered.com/app/2640/Call_of_Duty_United_Offensive/) | CODUOSP | vmMain | | ❌ | Same API as CODSP? uo_gamex86.dll. No 64-bit engine known. |
 
