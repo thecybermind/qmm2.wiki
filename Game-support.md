@@ -35,10 +35,11 @@
 ### Do not have game
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
+| American McGee's Alice| ❌ | ❓ | ❓ | ❓ | game is on the ["GOG Dreamlist"](https://www.gog.com/dreamlist/game/american-mcgee-s-alice) |
 | Blood 2: The Chosen | ❌ | CreateServerShell? | ❌ | ❓ | [SDK?](https://github.com/videogamepreservation/blood2/) |
-| Heavy Metal: F.A.K.K. 2 | ❌ | GetGameAPI | ❓ | ❓ | [SDK](https://code.idtech.space/ritual/fakk2-sdk) - game not available on GOG, but appears to be in the works? |
+| Heavy Metal: F.A.K.K. 2 | ❌ | GetGameAPI | ❓ | ❓ | [SDK](https://code.idtech.space/ritual/fakk2-sdk) - game is on the ["GOG Dreamlist"](https://www.gog.com/dreamlist/game/heavy-metal-f-a-k-k-2) |
 | Hexen 2 | ❌ | ❓ | ❓ | ❓ | [SDK](https://code.idtech.space/raven/hexen2) - does not appear to have a separate mod DLL design |
-| Heretic 2 | ❌ | GetGameApi | ❓ | ❓ | [SDK](https://code.idtech.space/raven/heretic2-sdk) |
+| Heretic 2 | ❌ | GetGameApi | ❓ | ❓ | [SDK](https://code.idtech.space/raven/heretic2-sdk) - game not available on GOG |
 | Kingpin: Life of Crime | ❌ | GetGameApi | ❌ | ❓ | [SDK](https://code.idtech.space/xatrix/kingpin-sdk) |
 
 ### No support
