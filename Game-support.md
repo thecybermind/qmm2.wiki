@@ -49,4 +49,4 @@
 | Call of Duty: United Offensive (SP) | CODUOSP | vmMain | | ❌ | same API as CODSP? uo_gamex86.dll. no 64-bit engine known |
 
 ## Add game support
-* [Adding game support](https://github.com/thecybermind/qmm2/wiki/Adding-game-support)
+Please see the [Adding game support](https://github.com/thecybermind/qmm2/wiki/Adding-game-support) article for information on how you can add new game support to QMM.
