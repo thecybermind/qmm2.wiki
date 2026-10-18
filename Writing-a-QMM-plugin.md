@@ -543,7 +543,7 @@ This is the [`plugin_vars`](#plugin_vars) pointer that contains all the plugin v
 
 ## QMM_Detach
 ```C
-C_DLLEXPORT int QMM_Detach();
+C_DLLEXPORT void QMM_Detach();
 ```
 Provided `QMM_Attach` was called, this is the last function called in a QMM plugin. It is provided to give a plugin a chance to perform any cleanup for resources that it may have initialized in `QMM_Attach`. This is typically empty (but must be provided).
 
