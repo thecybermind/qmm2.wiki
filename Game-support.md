@@ -26,15 +26,15 @@
 ## Experimental Support
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| [Soldier of Fortune](https://www.gog.com/en/game/soldier_of_fortune_platinum_edition) | SOF | GetGameAPI | | ❌ | No 64-bit or Linux engine known. The currently-available v1.1 SDK differs vastly from the existing 1.07f binary from GOG, and there are numerous offset/virtual issues trying to interface with entities and player inventories. |
-| [Soldier of Fortune II: Double Helix (SP)](https://www.gog.com/en/game/soldier_of_fortune_ii_double_helix_gold_edition) | SOF2SP | GetGameAPI | | ❌ | No official SDK, not all imports/exports known. No 64-bit engine known. See [qmm_sdks repo](https://github.com/thecybermind/qmm_sdks/tree/master/sof2sp) for bare-bones import/export headers. |
+| [Soldier of Fortune](https://www.gog.com/en/game/soldier_of_fortune_platinum_edition) | SOF | GetGameAPI | | ❌ | QMM loads and operates barebones with no issues. No 64-bit or Linux engine known. Plugin development may be difficult as the currently-available v1.1 SDK differs vastly from the existing 1.07f binary from GOG, and there are numerous offset/virtual-dispatch issues trying to interface with entities and player inventories. |
+| [Soldier of Fortune II: Double Helix (SP)](https://www.gog.com/en/game/soldier_of_fortune_ii_double_helix_gold_edition) | SOF2SP | GetGameAPI | | ❌ | QMM loads and operates barebones with no issues. Plugin development may be difficult as there is no official SDK, and not all imports/exports known. No 64-bit engine known. See [qmm_sdks repo](https://github.com/thecybermind/qmm_sdks/tree/master/sof2sp) for bare-bones import/export headers. |
 
 ## Other games
 
 ### I do have the game
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| [Anachronox](https://www.gog.com/en/game/anachronox) | ANA | GetGameAPI❓ | ❌ | ❓ | [SDK](https://code.idtech.space/ion-storm/anachronox-sdk) - does not appear to have mod DLL source available. gamex86.dll appears to have (in addition to GetGameAPI and "QDllEntry"?) many more exported functions related to entities, similar to Half-Life mod DLLs. See [dev_anachronox branch](https://github.com/thecybermind/qmm2/tree/dev_anachronox). |
+| [Anachronox](https://www.gog.com/en/game/anachronox) | ANA | GetGameAPI❓ | ❌ | ❓ | [SDK](https://code.idtech.space/ion-storm/anachronox-sdk), but does not appear to have mod DLL source available. gamex86.dll appears to have (in addition to GetGameAPI and "QDllEntry"?) many more exported functions related to entities, similar to Half-Life mod DLLs. See [dev_anachronox branch](https://github.com/thecybermind/qmm2/tree/dev_anachronox). |
 
 ### I do not have the game
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
