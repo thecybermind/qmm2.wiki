@@ -27,29 +27,24 @@
 
 ## Other games
 
-### Have game
+### I do have the game
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Anachronox | ❌ | GetGameAPI❓ | ❌ | ❓ | [SDK](https://code.idtech.space/ion-storm/anachronox-sdk) - does not appear to have mod DLL source available. gamex86.dll appears to have (in addition to GetGameAPI and "QDllEntry"?) many more exported functions related to entities, similar to Half-Life mod DLLs. Beginning work in [dev_anachronox](https://github.com/thecybermind/qmm2/tree/dev_anachronox) branch |
+| Anachronox | [dev_anachronox branch](https://github.com/thecybermind/qmm2/tree/dev_anachronox) | GetGameAPI❓ | ❌ | ❓ | [SDK](https://code.idtech.space/ion-storm/anachronox-sdk) - does not appear to have mod DLL source available. gamex86.dll appears to have (in addition to GetGameAPI and "QDllEntry"?) many more exported functions related to entities, similar to Half-Life mod DLLs |
 
-### Do not have game
+### I do not have the game
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | American McGee's Alice| ❌ | ❓ | ❓ | ❓ | game is on the ["GOG Dreamlist"](https://www.gog.com/dreamlist/game/american-mcgee-s-alice) |
-| Blood 2: The Chosen | ❌ | CreateServerShell? | ❌ | ❓ | [SDK?](https://github.com/videogamepreservation/blood2/) |
 | Heavy Metal: F.A.K.K. 2 | ❌ | GetGameAPI | ❓ | ❓ | [SDK](https://code.idtech.space/ritual/fakk2-sdk) - game is on the ["GOG Dreamlist"](https://www.gog.com/dreamlist/game/heavy-metal-f-a-k-k-2) |
 | Hexen 2 | ❌ | ❓ | ❓ | ❓ | [SDK](https://code.idtech.space/raven/hexen2) - does not appear to have a separate mod DLL design |
 | Heretic 2 | ❌ | GetGameApi | ❓ | ❓ | [SDK](https://code.idtech.space/raven/heretic2-sdk) - game not available on GOG |
 | Kingpin: Life of Crime | ❌ | GetGameApi | ❌ | ❓ | [SDK](https://code.idtech.space/xatrix/kingpin-sdk) |
 
-### No support
-| Game | QMM code | API type | QVM support | 64-bit support | Notes |
-| ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| | | | | | |
-
 ### No existing SDK/source
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
+| Blood 2: The Chosen | ❌ | CreateServerShell? | ❌ | ❓ | [SDK?](https://github.com/videogamepreservation/blood2/) - does not appear to have a separate mod DLL design |
 | Call of Duty (SP) | CODSP | vmMain | | ❌ | gamex86.dll. no 64-bit engine known |
 | Call of Duty: United Offensive (SP) | CODUOSP | vmMain | | ❌ | same API as CODSP? uo_gamex86.dll. no 64-bit engine known |
 
