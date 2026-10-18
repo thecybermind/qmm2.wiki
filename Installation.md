@@ -12,7 +12,7 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | Medal of Honor: Allied Assault | gamex86.dll | gamei386.so | |
 | Medal of Honor: Breakthrough | gamex86.dll | gamei386.so | |
 | Medal of Honor: Spearhead | gamex86.dll | gamei386.so | |
-| Quake 2 | gamex86.dll | gamei386.dll | |
+| Quake 2 | gamex86.dll / gamex86_64.dll | gamei386.dll | |
 | Quake 2 Remastered | game_x64.dll | | |
 | Quake 3 Arena | qagamex86.dll | qagamei386.so | qagamex86_64.dll | qagamex86_64.so | vm/qagame.qvm |
 | Return to Castle Wolfenstein (Multiplayer) | qagame_mp_x86.dll | qagame.mp.i386.so | vm/qagame.mp.qvm |
