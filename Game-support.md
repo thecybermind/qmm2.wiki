@@ -1,29 +1,29 @@
 ## Full support
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Call of Duty (MP) | CODMP | vmMain | | ❌ | v1.5+, same API as CoDUO. no 64-bit engine known |
-| Call of Duty: United Offensive (MP) | CODUOMP | vmMain | | ❌ | v1.5+, same API as CoDMP. no 64-bit engine known |
-| Call of Duty v1.1 (MP) | COD11MP | vmMain | | ❌ | older API, won't be auto-detected (set `game` to "COD11MP" in qmm2.json). no 64-bit engine known |
-| Medal of Honor: Allied Assault | MOHAA | GetGameAPI | | ❓ | 64-bit support with [OpenMoHAA](https://www.openmohaa.org/) untested/unsupported (different API) |
-| Medal of Honor: Breakthrough | MOHBT | GetGameAPI | | ❓ | 64-bit support with [OpenMoHAA](https://www.openmohaa.org/) untested/unsupported (different API) |
-| Medal of Honor: Spearhead | MOHSH | GetGameAPI | | ❓ | 64-bit support with [OpenMoHAA](https://www.openmohaa.org/) untested/unsupported (different API) |
-| Quake 2 | QUAKE2 | GetGameAPI | | ❓ | will look into Yamagi |
-| Quake 2 Remastered | Q2R | GetGameAPI | | ✔️ | engine is 64-bit Windows only (no dedicated server) |
-| Quake 3 Arena | Q3A | vmMain | ✔️ | ❓ | 64-bit support with [ioquake3](https://ioquake3.org/) untested/unsupported (issue #37) |
-| Return to Castle Wolfenstein (MP) | RTCWMP | vmMain | ✔️ | ✔️ | [ioRTCW](https://github.com/iortcw/iortcw) provides 64-bit + QVM support; QMM supports QVM even if loaded in retail engine |
-| Return to Castle Wolfenstein (SP) | RTCWSP | vmMain | | ✔️ | [ioRTCW](https://github.com/iortcw/iortcw) provides 64-bit support  |
-| SiN | SIN | GetGameAPI | | ❌ | |
-| Soldier of Fortune | SOF | GetGameAPI | | ❌ | no 64-bit or Linux engine known. the current v1.1 SDK differs vastly from the existing 1.07f binary from GOG, and there are numerous offset/virtual issues trying to interface with entities and player inventories |
-| Soldier of Fortune II: Double Helix (MP) | SOF2MP | vmMain | ✔️ | ❌ | no 64-bit engine known |
-| Soldier of Fortune II: Double Helix (SP) | SOF2SP | GetGameAPI | | ❌ | no SDK, not all imports/exports known. no 64-bit engine known |
-| Star Trek Voyager: Elite Force (SP) | STVOYSP | GetGameAPI | | ❌ | no 64-bit engine known |
-| Star Trek Voyager: Elite Force (Holomatch) | STVOYHM | vmMain | ✔️ | ❓ | 64-bit support with [efport](http://thilo.tjps.eu/efport-progress/) untested/unsupported (unsure if it is even completed) |
-| Star Trek: Elite Force II | STEF2 | GetGameAPI | | ❌ | no 64-bit engine known |
-| Star Wars Jedi Knight: Jedi Academy (SP) | JASP | GetGameAPI | | ✔️ | 64-bit support with [OpenJK](https://openjk.org) |
-| Star Wars Jedi Knight: Jedi Academy (MP) | JAMP | vmMain or GetGameAPI | | ✔️ | 64-bit support with [OpenJK](https://openjk.org) |
-| Star Wars Jedi Knight II: Jedi Outcast (SP) | JK2SP | GetGameAPI | | ❌ | [OpenJK](https://openjk.org) is not fully ready for SP yet (maybe [JK2MV](https://jk2mv.org/)?) |
-| Star Wars Jedi Knight II: Jedi Outcast (MP) | JK2MP | vmMain | ✔️ | ❌ | [OpenJK](https://openjk.org) does not play MP yet (maybe [JK2MV](https://jk2mv.org/)?) |
-| Wolfenstein: Enemy Territory | WET | vmMain | | ❓ | 64-bit support with [ETLegacy](https://etlegacy.com) untested/unsupported (issue #36) |
+| [Call of Duty (MP)](https://store.steampowered.com/app/1938090/Call_of_Duty/) | CODMP | vmMain | | ❌ | v1.5+, same API as CoDUO. no 64-bit engine known |
+| [Call of Duty: United Offensive (MP)](https://store.steampowered.com/app/2640/Call_of_Duty_United_Offensive/) | CODUOMP | vmMain | | ❌ | v1.5+, same API as CoDMP. no 64-bit engine known |
+| [Call of Duty v1.1 (MP)](https://store.steampowered.com/app/1938090/Call_of_Duty/) | COD11MP | vmMain | | ❌ | older API, won't be auto-detected (set `game` to "COD11MP" in qmm2.json). no 64-bit engine known |
+| [Medal of Honor: Allied Assault](https://www.gog.com/en/game/medal_of_honor_allied_assault_war_chest) | MOHAA | GetGameAPI | | ❓ | 64-bit support with [OpenMoHAA](https://www.openmohaa.org/) untested/unsupported (different API) |
+| [Medal of Honor: Breakthrough](https://www.gog.com/en/game/medal_of_honor_allied_assault_war_chest) | MOHBT | GetGameAPI | | ❓ | 64-bit support with [OpenMoHAA](https://www.openmohaa.org/) untested/unsupported (different API) |
+| [Medal of Honor: Spearhead](https://www.gog.com/en/game/medal_of_honor_allied_assault_war_chest) | MOHSH | GetGameAPI | | ❓ | 64-bit support with [OpenMoHAA](https://www.openmohaa.org/) untested/unsupported (different API) |
+| [Quake 2](https://www.gog.com/en/game/quake_ii_quad_damage) | QUAKE2 | GetGameAPI | | ❓ | will look into Yamagi |
+| [Quake 2 Remastered](https://store.steampowered.com/app/2320/Quake_II/) | Q2R | GetGameAPI | | ✔️ | engine is 64-bit Windows only (no dedicated server) |
+| [Quake 3 Arena](https://store.steampowered.com/app/2200/Quake_III_Arena/) | Q3A | vmMain | ✔️ | ❓ | 64-bit support with [ioquake3](https://ioquake3.org/) untested/unsupported (issue #37) |
+| [Return to Castle Wolfenstein (MP)](https://store.steampowered.com/app/9010/Return_to_Castle_Wolfenstein/) | RTCWMP | vmMain | ✔️ | ✔️ | [ioRTCW](https://github.com/iortcw/iortcw) provides 64-bit + QVM support; QMM supports QVM even if loaded in retail engine |
+| [Return to Castle Wolfenstein (SP)](https://store.steampowered.com/app/9010/Return_to_Castle_Wolfenstein/) | RTCWSP | vmMain | | ✔️ | [ioRTCW](https://github.com/iortcw/iortcw) provides 64-bit support  |
+| [SiN](https://www.gog.com/en/game/sin_gold) | SIN | GetGameAPI | | ❌ | |
+| [Soldier of Fortune](https://www.gog.com/en/game/soldier_of_fortune_platinum_edition) | SOF | GetGameAPI | | ❌ | no 64-bit or Linux engine known. the current v1.1 SDK differs vastly from the existing 1.07f binary from GOG, and there are numerous offset/virtual issues trying to interface with entities and player inventories |
+| [Soldier of Fortune II: Double Helix (MP)](https://www.gog.com/en/game/soldier_of_fortune_ii_double_helix_gold_edition) | SOF2MP | vmMain | ✔️ | ❌ | no 64-bit engine known |
+| [Soldier of Fortune II: Double Helix (SP)](https://www.gog.com/en/game/soldier_of_fortune_ii_double_helix_gold_edition) | SOF2SP | GetGameAPI | | ❌ | no SDK, not all imports/exports known. no 64-bit engine known |
+| [Star Trek Voyager: Elite Force (SP)](https://www.gog.com/en/game/star_trek_voyager_elite_force) | STVOYSP | GetGameAPI | | ❌ | no 64-bit engine known |
+| [Star Trek Voyager: Elite Force (Holomatch)](https://www.gog.com/en/game/star_trek_voyager_elite_force) | STVOYHM | vmMain | ✔️ | ❓ | 64-bit support with [efport](http://thilo.tjps.eu/efport-progress/) untested/unsupported (unsure if it is even completed) |
+| [Star Trek: Elite Force II](https://www.gog.com/en/game/star_trek_elite_force_ii) | STEF2 | GetGameAPI | | ❌ | no 64-bit engine known |
+| [Star Wars Jedi Knight: Jedi Academy (SP)](https://store.steampowered.com/app/6020/STAR_WARS_Jedi_Knight__Jedi_Academy/) | JASP | GetGameAPI | | ✔️ | 64-bit support with [OpenJK](https://openjk.org) |
+| [Star Wars Jedi Knight: Jedi Academy (MP)](https://store.steampowered.com/app/6020/STAR_WARS_Jedi_Knight__Jedi_Academy/) | JAMP | vmMain or GetGameAPI | | ✔️ | 64-bit support with [OpenJK](https://openjk.org) |
+| [Star Wars Jedi Knight II: Jedi Outcast (SP)](https://store.steampowered.com/app/6030/STAR_WARS_Jedi_Knight_II__Jedi_Outcast/) | JK2SP | GetGameAPI | | ❌ | [OpenJK](https://openjk.org) is not fully ready for SP yet (maybe [JK2MV](https://jk2mv.org/)?) |
+| [Star Wars Jedi Knight II: Jedi Outcast (MP)](https://store.steampowered.com/app/6030/STAR_WARS_Jedi_Knight_II__Jedi_Outcast/) | JK2MP | vmMain | ✔️ | ❌ | [OpenJK](https://openjk.org) does not play MP yet (maybe [JK2MV](https://jk2mv.org/)?) |
+| [Wolfenstein: Enemy Territory](https://store.steampowered.com/app/1873030/Wolfenstein_Enemy_Territory/) | WET | vmMain | | ❓ | 64-bit support with [ETLegacy](https://etlegacy.com) untested/unsupported (issue #36) |
 
 ## Other games
 
