@@ -154,7 +154,9 @@ In addition to the `QMM_RET` macros above to assist with setting `results->resul
     This variable stores the actual return value from the real engine/mod call, assuming it was not blocked by a `QMM_SUPERCEDE` result beforehand. This defaults to `0` in pre-hooks as well as in _Post hooks if the real call was superceded (which can be determined using `QMM_VAR_HIGH_RES()`).
 
 ## plugin_funcs
-Each plugin receives a struct filled with helper functions that plugins might find useful. This type is defined as:
+A plugin also needs to create an instance of the `plugin_funcs` struct, which will receive a list of helper function pointers from QMM. The [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro assumes this `plugin_funcs` instance is called `g_pluginfuncs`.
+
+This type is defined as:
 
 ```C
 /* Prototype struct for QMM plugin utility functions */
@@ -249,10 +251,10 @@ Here is what each of them does:
     ```
     Gets an argument to a server or client command from the engine.
 
-    Similar to calling `g_syscall(G_ARGV, argn, buf, buflen)` in some engines, except it also handles engine types that return the value directly by copying that return value into the given buffer, similar to:
+    Similar to calling `QMM_SYSCALL(G_ARGV, argn, buf, buflen)` in some engines, except it also handles engine types that return the value directly by copying that return value into the given buffer, similar to:
     ```C
     char arg0[MAX_STRING_CHARS];
-    strncpy(arg0, (const char*)g_syscall(G_ARGV, 0), sizeof(arg0));
+    strncpy(arg0, (const char*)QMM_SYSCALL(G_ARGV, 0), sizeof(arg0));
     arg0[sizeof(arg0) - 1] = '\0';
     ```
 
@@ -346,10 +348,10 @@ Here is what each of them does:
     ```
     Gets a given configstring from the engine.
 
-    Similar to calling `g_syscall(G_GET_CONFIGSTRING, index, buf, buflen)` in some engines, except it also handles engine types that return the value directly by copying that return value into the given buffer, similar to:
+    Similar to calling `QMM_SYSCALL(G_GET_CONFIGSTRING, index, buf, buflen)` in some engines, except it also handles engine types that return the value directly by copying that return value into the given buffer, similar to:
     ```C
     char configstring0[MAX_INFO_STRING];
-    strncpy(configstring0, (const char*)g_syscall(G_GET_CONFIGSTRING, 0), sizeof(configstring0));
+    strncpy(configstring0, (const char*)QMM_SYSCALL(G_GET_CONFIGSTRING, 0), sizeof(configstring0));
     configstring0[sizeof(configstring0) - 1] = '\0';
     ```
 
@@ -410,33 +412,52 @@ Here is what each of them does:
     This returns the permanent value stored internally by QMM, so there are no life-time issues.
 
 ## plugin_vars
-Each plugin receives a struct filled with variables that plugins may use. This type is defined as:
+A plugin also needs to create an instance of the `plugin_vars` struct, which will receive a list of helper variables from QMM. The [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro assumes this `plugin_vars` instance is called `g_pluginvars`.
+
+This type is defined as:
 
 ```C
 typedef struct {
-    // base address of the QVM memory block (automatically added to pointer args in syscalls)
+    // Base address of the QVM memory block (automatically added to pointer args in syscalls). See GETPTR and SETPTR macros.
     intptr_t vmbase;
+    // This is the function pointer used to call into the engine with a given G_ value and optional arguments. 
+    eng_syscall syscall;
+    // This is the function pointer used to call into the engine with a given G_ value and optional arguments packed in an intptr_t array.
+    eng_syscall_args syscall_args;
+    // This is the function pointer used to call into the mod with a given GAME_ value and optional arguments.
+    mod_vmMain vMmain;
+    // This is the function pointer used to call into the mod with a given GAME_ value and optional arguments packed in an intptr_t array.
+    mod_vmMain_args vmMain_args;
 } plugin_vars;
 ```
 
-Many macros assume the struct pointer is stored in a `plugin_vars*` named `g_pluginvars`:
+Many macros assume the struct pointer is stored in a `plugin_vars` named `g_pluginvars`:
 
 ```C
 // Convert "ptr" from a QVM pointer to a real pointer, and cast to "cast" type. Generally only needed for pointers inside objects,
 // like gent->client, as the pointers passed directly as syscall arguments (e.g. ent) are already converted by QMM.
-#define GETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) + g_pluginvars->vmbase) : NULL)
+#define GETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) + g_pluginvars.vmbase) : NULL)
 // Convert "ptr" from a real pointer to a QVM pointer, and cast to "cast" type. This should only be used to refer to an object
 // that already exists within the QVM, but you have a real pointer to (e.g. from GETPTR()). Giving the address of a real object
 // to the QVM will likely result in a QVM run-time error due to access protection.
-#define SETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) - g_pluginvars->vmbase) : NULL)
+#define SETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) - g_pluginvars.vmbase) : NULL)
+
+// Call the engine with varargs
+#define QMM_SYSCALL         (g_pluginvars.syscall)
+// Call the engine with intptr_t array of args
+#define QMM_SYSCALL_ARGS    (g_pluginvars.syscall_args)
+// Call the mod with varargs
+#define QMM_VMMAIN          (g_pluginvars.vmMain)
+// Call the mod with intptr_t array of args
+#define QMM_VMMAIN_ARGS     (g_pluginvars.vmMain_args)
 ```
 
-* `vmbase` / `GETPTR(ptr, cast)` and `SETPTR(ptr, cast)`  
+* `GETPTR(ptr, cast)` and `SETPTR(ptr, cast)`  
     ```C
     // Base address of the QVM memory block (automatically added to pointer args in syscalls). See GETPTR and SETPTR macros.
 	intptr_t vmbase;
-    #define GETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) + g_pluginvars->vmbase) : NULL)
-    #define SETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) - g_pluginvars->vmbase) : NULL)
+    #define GETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) + g_pluginvars.vmbase) : NULL)
+    #define SETPTR(ptr, cast)     ((ptr) ? (cast)((intptr_t)(ptr) - g_pluginvars.vmbase) : NULL)
     ```
     `vmbase` holds the base address of a QVM's data segment. Pointers in a QVM are stored as a relative offset to that, and so must be converted when accessing. QMM handles this automatically for arguments and return values in/out of the QVM, but for any other pointer, such as a `gentity_t*`'s `client` member (i.e. `ent->client`), you must convert it with one of these macros. `GETPTR` will take a QVM pointer and make a real pointer:  
 
@@ -453,45 +474,55 @@ Many macros assume the struct pointer is stored in a `plugin_vars*` named `g_plu
     ```
     Note that these 2 macros work even if the mod is not a QVM, so you don't need to do any additional checks. Also note that unless you set "verifydata" to false in the qmm2.json config file, using `SETPTR` to store pointers that did not originate from the QVM will likely result in a run-time error upon access.
 
+* `QMM_SYSCALL`  
+    ```C
+	#define QMM_SYSCALL         (g_pluginvars.syscall)
+	```
+	This is how a plugin will call directly into the engine with varargs arguments.
+	
+* `QMM_SYSCALL_ARGS`  
+    ```C
+	#define QMM_SYSCALL_ARGS    (g_pluginvars.syscall_args)
+	```
+	This is how a plugin will call directly into the engine with an `intptr_t` array of arguments (like are passed to the hook functions themselves).
+	
+* `QMM_VMMAIN`  
+    ```C
+	#define QMM_VMMAIN          (g_pluginvars.vmMain)
+	```
+	This is how a plugin will call directly into the mod with varargs arguments.
+	
+* `QMM_VMMAIN_ARGS`  
+    ```C
+	#define QMM_VMMAIN_ARGS     (g_pluginvars.vmMain_args)
+	```
+	This is how a plugin will call directly into the mod with an `intptr_t` array of arguments (like are passed to the hook functions themselves).
+	
 # Other Macros
 ## QMM_GIVE_PINFO()
-This macro is to be used inside `QMM_Query` to give QMM the plugin's plugin_info struct:
+This macro is to be used inside `QMM_Query` to give QMM the plugin's struct pointers:
 
 ```C
-#define QMM_GIVE_PINFO() *pinfo = &g_plugininfo
+// Pass pointers to QMM in QMM_Query
+#define QMM_GIVE_PINFO() do { \
+            *plugininfo = &g_plugininfo; \
+            *pluginfuncs = &g_pluginfuncs; \
+            *pluginvars = &g_pluginvars; \
+        } while (0)
 
-C_DLLEXPORT void QMM_Query(plugin_info** pinfo) {
-	// give QMM our plugin info struct
-	QMM_GIVE_PINFO();
+C_DLLEXPORT void QMM_Query(plugin_info** plugininfo, plugin_funcs** pluginfuncs, plugin_vars** pluginvars) {
+    // Give QMM our struct pointers
+    QMM_GIVE_PINFO();
 }
 ```
-It assumes the struct is named `g_plugininfo`.
-
-## QMM_SAVE_VARS()
-This macro stores all the values passed to `QMM_Attach`:
-
-```C
-#define QMM_SAVE_VARS() do { \
-            g_syscall = engfunc; \
-            g_syscall_args = engfunc_args; \
-            g_vmMain = modfunc; \
-            g_vmMain_args = modfunc_args; \
-            g_pluginfuncs = pluginfuncs; \
-            g_pluginvars = pluginvars; \
-        } while(0)
-
-C_DLLEXPORT int QMM_Attach(eng_syscall engfunc, eng_syscall_args engfunc_args, mod_vmMain modfunc, mod_vmMain_args modfunc_args, plugin_funcs* pluginfuncs, plugin_vars* pluginvars) {
-	QMM_SAVE_VARS();
-}
-```
-It assumes the global variables to store the values in are named `g_syscall`, `g_syscall_args`, `g_vmMain`, `g_vmMain_args`, `g_pluginfuncs`, and `g_pluginvars`.
+It assumes the global structs is named `g_plugininfo`, `g_pluginfuncs`, and `g_pluginvars`.
 
 # Functions
 QMM plugins *must* export the following functions:
 
 ```C
-C_DLLEXPORT void QMM_Query(plugin_info** pinfo);
-C_DLLEXPORT int QMM_Attach(eng_syscall engfunc, eng_syscall_args engfunc_args, mod_vmMain modfunc, mod_vmMain_args modfunc_args, plugin_funcs* pluginfuncs, plugin_vars* pluginvars);
+C_DLLEXPORT void QMM_Query(plugin_info** plugininfo, plugin_funcs** pluginfuncs, plugin_vars** pluginvars);
+C_DLLEXPORT int QMM_Attach();
 C_DLLEXPORT void QMM_Detach();
 C_DLLEXPORT intptr_t QMM_vmMain(result_vars* results, intptr_t cmd, intptr_t* args);
 C_DLLEXPORT intptr_t QMM_vmMain_Post(result_vars* results, intptr_t cmd, intptr_t* args);
@@ -507,39 +538,15 @@ C_DLLEXPORT int QMM_QVMHandler(int func, int* args);
 
 ## `QMM_Query`  
 ```C
-C_DLLEXPORT void QMM_Query(plugin_info** pinfo);
+C_DLLEXPORT void QMM_Query(plugin_info** plugininfo, plugin_funcs** pluginfuncs, plugin_vars** pluginvars);
 ```
-This is the first function called in a QMM plugin. It is only to provide the plugin information to QMM, especially the plugin interface version (PIFV) variables which it immediately checks for compatibility. This should pretty much only call the [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro and nothing else.
+This is the first function called in a QMM plugin. It is only to provide plugin pointers and information to QMM, especially the plugin interface version (PIFV) variables which it immediately checks for compatibility. This function should pretty much only call the [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro and nothing else.
 
 ## `QMM_Attach`  
 ```C
-typedef intptr_t (*eng_syscall)(intptr_t cmd, ...);
-typedef intptr_t (*eng_syscall_args)(intptr_t cmd, intptr_t* args);
-typedef intptr_t (*mod_vmMain)(intptr_t cmd, ...);
-typedef intptr_t (*mod_vmMain_args)(intptr_t cmd, , intptr_t* args);
-C_DLLEXPORT int QMM_Attach(eng_syscall engfunc, eng_syscall_args engfunc_args, mod_vmMain modfunc, mod_vmMain_args modfunc_args, plugin_funcs* pluginfuncs, plugin_vars* pluginvars);
+C_DLLEXPORT int QMM_Attach();
 ```
-This is the next function called. It passes all the needed pointers to the plugin:
-
-* `engfunc`  
-This is the function pointer used to call into the engine with a given `G_` value and optional arguments.
-
-* `engfunc_args`  
-This is the function pointer used to call into the engine with a given `G_` value and optional arguments packed in an `intptr_t` array.
-
-* `modfunc`  
-This is the function pointer used to call into the mod with a given `GAME_` value and optional arguments.
-
-* `modfunc_args`  
-This is the function pointer used to call into the mod with a given `GAME_` value and optional arguments packed in an `intptr_t` array.
-
-* `pluginfuncs`  
-This is the [`plugin_funcs`](#plugin_funcs) pointer that contains all the plugin helper functions.
-
-* `pluginvars`  
-This is the [`plugin_vars`](#plugin_vars) pointer that contains all the plugin variables.
-
-`QMM_Attach` should at least call the [`QMM_SAVE_VARS()`](#qmm_save_vars) macro. You can also do any initialization here that does not depend on the mod being loaded, like loading other libraries, or initializing a system resource.
+This is the next function called. It allows for initialization with a matching de-initialization call later (`QMM_Detach`). You can use QMM helper functions here, and some calls into the engine with `QMM_SYSCALL` may work as well depending on the game.
 
 ## QMM_Detach
 ```C
@@ -561,16 +568,16 @@ C_DLLEXPORT intptr_t QMM_vmMain(result_vars* results, intptr_t cmd, intptr_t* ar
         // init msg
         QMM_WRITEQMMLOG(QMMLOG_INFO, "MyPlugin v1.0.0 by Kevin Masterson is loaded\n");
         // register cvars
-        g_syscall(G_CVAR_REGISTER, nullptr, "myplugin_version", "1.0.0", CVAR_ROM | CVAR_SERVERINFO);
+        QMM_SYSCALL(G_CVAR_REGISTER, nullptr, "myplugin_version", "1.0.0", CVAR_ROM | CVAR_SERVERINFO);
     }
 
     QMM_RET_IGNORED(0);
 }
 ```
 
-Note that in `GAME_INIT`, the mod has been loaded into memory but it hasn't run its own initialization code yet, so it is best not to call into the mod with `g_vmMain` or `g_vmMain_args`.
+Note that in `GAME_INIT`, the mod has been loaded into memory but it hasn't run its own initialization code yet, so it is best not to call into the mod with `QMM_VMMAIN` or `QMM_VMMAIN_ARGS`.
 
-From here, you can get information about the current running return value with the [`QMM_VAR_RETURN`](#preturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
+From here, you can get information about the current running return value with the [`QMM_VAR_FINAL_RETURN`](#final_return), and [`QMM_VAR_HIGH_RES`](#high_result) macros.
 
 ## QMM_vmMain_Post
 ```C
@@ -578,9 +585,9 @@ C_DLLEXPORT intptr_t QMM_vmMain_Post(result_vars* results, intptr_t cmd, intptr_
 ```
 This function is called in all plugins *after* the mod's `vmMain` is called. `cmd` is the `GAME_` message for this call and `args` is an array of arguments.
 
-From here, you can get information about the mod's `vmMain` return value with the [`QMM_VAR_RETURN`](#preturn), [`QMM_VAR_ORIGRETURN`](#porigreturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
+From here, you can get information about the mod's `vmMain` return value with the [`QMM_VAR_FINAL_RETURN`](#final_return), [`QMM_VAR_REAL_RETURN`](#real_return), and [`QMM_VAR_HIGH_RES`](#high_result) macros.
 
-Note that in `GAME_SHUTDOWN`, the mod's `vmMain(GAME_SHUTDOWN)` has been called already, but the mod has not yet been unloaded from memory, so it is best not to call into the mod with `g_vmMain` or `g_vmMain_args`.
+Note that in `GAME_SHUTDOWN`, the mod's `vmMain(GAME_SHUTDOWN)` has been called already, but the mod has not yet been unloaded from memory, so it is best not to call into the mod with `QMM_VMMAIN` or `QMM_VMMAIN_ARGS`.
 
 ## QMM_syscall
 ```C
@@ -588,7 +595,7 @@ C_DLLEXPORT intptr_t QMM_syscall(result_vars* results, intptr_t cmd, intptr_t* a
 ```
 This function is called in all plugins *before* the engine's `syscall` is called. `cmd` is the `G_` message for this call and `args` is an array of arguments. The same array is passed to all plugins (including the `QMM_syscall_Post` callback) and the engine, so you can modify an argument in-place to affect the call-chain.
 
-From here, you can get information about the current running return value with the [`QMM_VAR_RETURN`](#preturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
+From here, you can get information about the current running return value with the [`QMM_VAR_FINAL_RETURN`](#final_return), and [`QMM_VAR_HIGH_RES`](#high_result) macros.
 
 A common sight in this function is a check for `cmd == G_LOCATE_GAME_DATA`. This is the engine function games call to tell the engine where the game entity data is located. _(Note some engines only provide entity data, not client data in this call)_. This is generally how a plugin will access this information in the future:
 
@@ -668,7 +675,7 @@ C_DLLEXPORT intptr_t QMM_syscall_Post(result_vars* results, intptr_t cmd, intptr
 ```
 This function is called in all plugins *after* the engine's `syscall` is called. `cmd` is the `G_` message for this call and `args` is an array of arguments.
 
-From here, you can get information about the engine's `syscall` return value with the [`QMM_VAR_RETURN`](#preturn), [`QMM_VAR_ORIGRETURN`](#porigreturn), and [`QMM_VAR_HIGH_RES`](#phighresult) macros.
+From here, you can get information about the engine's `syscall` return value with the [`QMM_VAR_FINAL_RETURN`](#final_return), [`QMM_VAR_REAL_RETURN`](#real_return), and [`QMM_VAR_HIGH_RES`](#high_result) macros.
 
 ## QMM_PluginMessage
 ```C
@@ -735,7 +742,7 @@ C_DLLEXPORT int QMM_QVMHandler(int func, int* args) {
 # Notes
 
 ## Changes
-Prior versions of the QMM API used different type names that ended with `_t`. To reduce clashes with reserved symbol names, they have all been renamed to the ones shown in this document. If you are using the old types, you should see deprecation messages along with the new types.
+Prior versions of the QMM API used different type names that ended with `_t`. To reduce clashes with reserved symbol names, they have all been renamed to the ones shown in this document.
 
 ## Quake 2 differences
 Most Quake 2 games (QUAKE2, Q2R, SIN) will only pass server commands to the gamedll when run with the "sv" server command built into the engine. For example, to get the output of "qmm help" on a Quake 2 server, you will need to run:
@@ -764,7 +771,7 @@ Another Quake 2 game, Soldier of Fortune, does not provide any gamedll command f
     #if defined(GAME_SOF)
         // register cmd for SOF
         // void G_QMM_REGISTER_CONSOLE_COMMAND(const char *cmd)
-        g_syscall(G_QMM_REGISTER_CONSOLE_COMMAND, "stripper_dump");
+        QMM_SYSCALL(G_QMM_REGISTER_CONSOLE_COMMAND, "stripper_dump");
     #endif
  
 After this, the standard `GAME_CONSOLE_COMMAND` you already have for all the other game engines will work the same. The only caveat is that arg-less commands will not work, as the cvar callback is only fired when the cvar value is changed, requiring a dummy argument to trigger, like:
