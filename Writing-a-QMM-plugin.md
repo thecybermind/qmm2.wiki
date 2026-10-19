@@ -29,7 +29,7 @@ typedef struct {
 
 The `pifv_major` and `pifv_minor` fields should be set to the corresponding macros `QMM_PIFV_MAJOR` and `QMM_PIFV_MINOR`. The other string fields can be whatever you wish. The `name` and `version` fields are output in the plugin list seen by in-game server command `qmm list`. The `logtag` field is seen in the QMM log file when the plugin uses the [QMM-provided logging function](#pfnWriteQMMLog).
 
-The [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro assumes this `plugin_info` instance is called `g_plugininfo`, and the [stub plugin](https://github.com/thecybermind/stub_qmm/) defines it as such:
+The [`QMM_GIVE_PTRS()`](#qmm_give_ptrs) macro assumes this `plugin_info` instance is called `g_plugininfo`, and the [stub plugin](https://github.com/thecybermind/stub_qmm/) defines it as such:
 
 ```C++
 plugin_info g_plugininfo = {
@@ -154,7 +154,7 @@ In addition to the `QMM_RET` macros above to assist with setting `results->resul
     This variable stores the actual return value from the real engine/mod call, assuming it was not blocked by a `QMM_SUPERCEDE` result beforehand. This defaults to `0` in pre-hooks as well as in _Post hooks if the real call was superceded (which can be determined using `QMM_VAR_HIGH_RES()`).
 
 ## plugin_funcs
-A plugin also needs to create an instance of the `plugin_funcs` struct, which will receive a list of helper function pointers from QMM. The [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro assumes this `plugin_funcs` instance is called `g_pluginfuncs`.
+A plugin also needs to create an instance of the `plugin_funcs` struct, which will receive a list of helper function pointers from QMM. The [`QMM_GIVE_PTRS()`](#qmm_give_ptrs) macro assumes this `plugin_funcs` instance is called `g_pluginfuncs`.
 
 This type is defined as:
 
@@ -412,7 +412,7 @@ Here is what each of them does:
     This returns the permanent value stored internally by QMM, so there are no life-time issues.
 
 ## plugin_vars
-A plugin also needs to create an instance of the `plugin_vars` struct, which will receive a list of helper variables from QMM. The [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro assumes this `plugin_vars` instance is called `g_pluginvars`.
+A plugin also needs to create an instance of the `plugin_vars` struct, which will receive a list of helper variables from QMM. The [`QMM_GIVE_PTRS()`](#qmm_give_ptrs) macro assumes this `plugin_vars` instance is called `g_pluginvars`.
 
 This type is defined as:
 
@@ -499,12 +499,12 @@ Many macros assume the struct pointer is stored in a `plugin_vars` named `g_plug
 	This is how a plugin will call directly into the mod with an `intptr_t` array of arguments (like are passed to the hook functions themselves).
 	
 # Other Macros
-## QMM_GIVE_PINFO()
+## QMM_GIVE_PTRS()
 This macro is to be used inside `QMM_Query` to give QMM the plugin's struct pointers:
 
 ```C
 // Pass pointers to QMM in QMM_Query
-#define QMM_GIVE_PINFO() do { \
+#define QMM_GIVE_PTRS() do { \
             *plugininfo = &g_plugininfo; \
             *pluginfuncs = &g_pluginfuncs; \
             *pluginvars = &g_pluginvars; \
@@ -512,7 +512,7 @@ This macro is to be used inside `QMM_Query` to give QMM the plugin's struct poin
 
 C_DLLEXPORT void QMM_Query(plugin_info** plugininfo, plugin_funcs** pluginfuncs, plugin_vars** pluginvars) {
     // Give QMM our struct pointers
-    QMM_GIVE_PINFO();
+    QMM_GIVE_PTRS();
 }
 ```
 It assumes the global structs is named `g_plugininfo`, `g_pluginfuncs`, and `g_pluginvars`.
@@ -540,7 +540,7 @@ C_DLLEXPORT int QMM_QVMHandler(int func, int* args);
 ```C
 C_DLLEXPORT void QMM_Query(plugin_info** plugininfo, plugin_funcs** pluginfuncs, plugin_vars** pluginvars);
 ```
-This is the first function called in a QMM plugin. It is only to provide plugin pointers and information to QMM, especially the plugin interface version (PIFV) variables which it immediately checks for compatibility. This function should pretty much only call the [`QMM_GIVE_PINFO()`](#qmm_give_pinfo) macro and nothing else.
+This is the first function called in a QMM plugin. It is only to provide plugin pointers and information to QMM, especially the plugin interface version (PIFV) variables which it immediately checks for compatibility. This function should pretty much only call the [`QMM_GIVE_PTRS()`](#qmm_give_ptrs) macro and nothing else.
 
 ## `QMM_Attach`  
 ```C
