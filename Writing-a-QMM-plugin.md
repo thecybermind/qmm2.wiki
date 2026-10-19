@@ -548,6 +548,8 @@ C_DLLEXPORT int QMM_Attach();
 ```
 This is the next function called. It allows for initialization with a matching de-initialization call later (`QMM_Detach`). You can use QMM helper functions here, and some calls into the engine with `QMM_SYSCALL` may work as well depending on the game.
 
+The return from this function is treated as a boolean. Return `0` to signal load failure to QMM, or any other value to signal load success.  
+
 ## QMM_Detach
 ```C
 C_DLLEXPORT void QMM_Detach();
