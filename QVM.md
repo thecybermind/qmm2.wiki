@@ -20,9 +20,9 @@ Other games that use QVM that are not supported by QMM:
 ## File Format
 The format of the QVM file itself is relative simple. It starts with a header that looks like:
 
-| Field | Size (bytes) | Meaning  |
+| Field | Size (bytes) | Meaning |
 | --- | --- | --- |
-| magic | 4 | 0x44 0x14 0x72 0x12 |
+| magic | 4 | `0x44 0x14 0x72 0x12` |
 | instructioncount | 4 | number of instructions in code segment |
 | codeoffset | 4 | offset into file where code segment starts |
 | codelength | 4 | length of code segment in file |
@@ -30,6 +30,16 @@ The format of the QVM file itself is relative simple. It starts with a header th
 | datalen | 4 | length of the initialized-data part of the data segment |
 | litlen | 4 | length of the literal-data part of the data segment (this is for string literals) |
 | bsslen | 4 | amount of uninitialized-data space required when the QVM is loaded into memory, including the stack (this is not stored in the file) |
+
+\* The ioRTCW project has created a new revision, with a separate magic number and an extra header field at the end:
+
+| Field | Size (bytes) | Meaning |
+| --- | --- | --- |
+| magic | 4 | `0x45 0x14 0x72 0x12` |
+| <unchanged> | <unchanged> | <unchanged> |
+| jtrglen | 4 | Jump target table length, used for JIT optimization of jumps |
+
+For QMM's purposes, the new magic number is accepted, and the extra header field is ignored.
 
 The code segment contains sequential 1-byte opcodes and their associated parameters, with no padding. The following opcodes contain parameters, which are the bytes immediately following the opcode:
 
