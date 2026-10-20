@@ -31,15 +31,15 @@ The format of the QVM file itself is relative simple. It starts with a header th
 | litlen | 4 | length of the literal-data part of the data segment (this is for string literals) |
 | bsslen | 4 | amount of uninitialized-data space required when the QVM is loaded into memory, including the stack (this is not stored in the file) |
 
-\* The ioRTCW project has created a new revision, with a separate magic number and an extra header field at the end:
-
-| Field | Size (bytes) | Meaning |
-| --- | --- | --- |
-| magic | 4 | `0x45 0x14 0x72 0x12` |
-| ... | ... | ... |
-| jtrglen | 4 | Jump target table length, used for JIT optimization of jumps |
-
-For QMM's purposes, the new magic number is accepted, and the extra header field (along with the data it references) is ignored.
+> Note: The ioRTCW project has created a new revision ("QVM2"), with a separate magic number and an extra header field at the end:  
+>
+>    | Field | Size (bytes) | Meaning |
+>    | --- | --- | --- |
+>    | magic | 4 | `0x45 0x14 0x72 0x12` |
+>    | ... | ... | ... |
+>    | jtrglen | 4 | Jump target table length, used for JIT optimization of jumps |
+>
+> For QMM's purposes, the new magic number is accepted, but the extra header field (along with the data it references) is ignored.
 
 The code segment contains sequential 1-byte opcodes and their associated parameters, with no padding. The following opcodes contain parameters, which are the bytes immediately following the opcode:
 
