@@ -95,7 +95,7 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 | Call of Duty v1.1 (Multiplayer) | COD11MP | game_mp_x86.dll | game.mp.i386.so | | \<none\> |
 | Jedi Knight 2: Jedi Outcast (Multiplayer) | JK2MP | jk2mpgamex86.dll | jk2mpgamei386.so | vm/jk2mpgame.qvm | "jk2mp", "jk2ded" |
 | Jedi Knight: Jedi Academy (Multiplayer) | JAMP | jampgamex86.dll, "ojkXXXXX.tmp" | jampgamei386.so | | "jamp", "openjk", !"openjk_sp", "openjkded" |
-| Quake 3 Arena | Q3A | qagamex86.dll | qagamei386.so | vm/qagame.qvm | "quake3", "q3ded" |
+| Quake 3 Arena | Q3A | qagamex86.dll / qagamex86_64.dll | qagamei386.so /  qagamex86_64.so | vm/qagame.qvm | "quake3", "q3ded" |
 | Return to Castle Wolfenstein (Multiplayer) | RTCWMP | qagame_mp_x86.dll | qagame.mp.i386.so | vm/qagame.mp.qvm | "wolfmp", "wolfded" |
 | Return to Castle Wolfenstein (Singleplayer) | RTCWSP | qagamex86.dll / qagame_sp_x86.dll | qagamei386.so / qagame_sp_i386.so | | "wolfsp" |
 | Soldier of Fortune 2 (Multiplayer) | SOF2MP | sof2mp_gamex86.dll | sof2mp_gamei386.so | vm/sof2mp_game.qvm | "sof2mp", "sof2ded" |
