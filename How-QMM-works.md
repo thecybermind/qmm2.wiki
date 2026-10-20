@@ -49,14 +49,8 @@ Plugins are DLLs that are specially designed to be loaded by QMM as plugins.
 
 ## Overview
 Each plugin exposes functions called `QMM_Query`, `QMM_Attach`, `QMM_Detach`, `QMM_vmMain`, `QMM_vmMain_Post`, `QMM_syscall`, and `QMM_syscall_Post`.
-- The first function called is `QMM_Query`, where a plugin returns a struct of information (name, description, version, plugin interface version, etc) back to QMM, which decides to continue loading the plugin or not based on the interface version.
-- Then, `QMM_Attach` is called where QMM provides various pointers:
-    - Engine's `syscall` pointer
-    - Mod's `vmMain` pointer
-    - Pointer to a struct of function pointers, where each function is a "helper" function provided by QMM that plugins can use
-    - Pointer to a struct of variable pointers that plugins may use:
-        - `vmbase`, which is the base address of the QVM memory block that should be added to pointers passed to `syscall` (or returned from `vmMain`) - this is 0 for DLL mods. The macros `GETPTR(ptr, type)` and `SETPTR(ptr, type)` can help to work with these pointers.
-- `QMM_Attach` has a bool return value. It should return 0 to indicate failure, and that QMM should cancel loading the plugin, or any other value to indicate success, and QMM will continue loading the plugin.
+- The first function called is `QMM_Query`, where a plugin returns a struct of information (name, description, version, plugin interface version, etc) back to QMM, which decides to continue loading the plugin or not based on the interface version. The plugin also passes QMM structs to be later filled with helpful function pointers and variables.
+- Then, `QMM_Attach` is called as an initialization function. This function has a bool return value: it should return 0 to indicate failure, and that QMM should cancel loading the plugin, or any other value to indicate success, and QMM will continue loading the plugin. Starting from this function (and into all the future hook calls), the plugin has access to helper functions provided by QMM for getting engine information, writing to a central log, etc. as well as function pointers to call directly into the engine or mod.
 - The final function called is `QMM_Detach`. This will only be called if `QMM_Attach` was called, and simply allows a plugin a chance to perform some cleanup if necessary.
 - The remaining hook functions are called whenever there is communication between the engine and mod:
     - `QMM_vmMain` - called in each plugin BEFORE the mod's `vmMain` is called by the engine
@@ -126,12 +120,12 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 
 If the user specifies an engine in the config file, QMM will go through the appropriate table (based on which function it initially loaded from), and compare the short codes until it finds a match. If a match is found, the engine detection is over. Keep in mind: if the user selects the wrong engine, the game will likely crash shortly, as QMM trusts that the config file was made correctly.
 
-If the user does not specify an engine in the config file, QMM will begin the auto-detection by going through the appropriate table (based on which function it initially loaded from), and call an "auto-detect" function in each game's support file which compares the QMM DLL/SO name and the server binary filename and return true if it thinks that it is the current game.
+If the user does not specify an engine in the config file, QMM will begin the auto-detection by going through the appropriate table (based on which function it initially loaded from), and call an "auto-detect" function in each game's support file which compares the initial method QMM was loaded with, the QMM DLL/SO name and the server binary filename and return true if it thinks that it is the current game.
 
-If no auto-detect function returns true, then auto-detection fails, and QMM will signal the engine with G_ERROR to shut down the server.
+If no auto-detect function returns true, then auto-detection fails, and QMM will signal the engine with Error/G_ERROR to shut down the server.
 
 # Plugin loading
-Once the game engine is known, QMM will attempt to load plugins. At this point, the mod is not yet loaded, but sometimes the initial mod entry point can call immediately into the engine, and plugins should be able to hook these calls when that time comes.
+Once the game engine is known, QMM will attempt to load plugins. At this point, the mod is not yet loaded, but sometimes the initial mod entry point can call immediately into the engine, and plugins should be able to hook these calls if/when that time comes.
 
 # Mod Auto-detection
 Once plugins are loaded, QMM will attempt load the mod file. The config file has a `mod` option where the user can specify the name of the mod DLL/SO/QVM file. The default value for this option is "auto", which will attempt to use auto-detection.
@@ -147,6 +141,6 @@ If the "auto" option is used, QMM will get the default mod DLL/SO and QVM names 
 - [qmm_dir]/qmm_[dll filename]
 - [exe_dir]/[mod_dir]/qmm_[dll filename]
 
-If any of these succeeds, the mod is loaded and QMM ends initialization and begins executing the mod's Init.
+If any of these succeeds, the mod is loaded and QMM ends initialization and begins executing the mod's Init (after being routed to plugins as usual).
 
 
