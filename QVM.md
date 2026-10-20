@@ -36,10 +36,10 @@ The format of the QVM file itself is relative simple. It starts with a header th
 | Field | Size (bytes) | Meaning |
 | --- | --- | --- |
 | magic | 4 | `0x45 0x14 0x72 0x12` |
-| <unchanged> | <unchanged> | <unchanged> |
+| ... | ... | ... |
 | jtrglen | 4 | Jump target table length, used for JIT optimization of jumps |
 
-For QMM's purposes, the new magic number is accepted, and the extra header field is ignored.
+For QMM's purposes, the new magic number is accepted, and the extra header field (along with the data it references) is ignored.
 
 The code segment contains sequential 1-byte opcodes and their associated parameters, with no padding. The following opcodes contain parameters, which are the bytes immediately following the opcode:
 
