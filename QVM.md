@@ -12,7 +12,7 @@ Currently, the only QVM-enabled engines that QMM supports are:
 - Jedi Knight 2: Jedi Outcast (Multiplayer)
 - Star Trek Voyager: Elite Force (Multiplayer)
 - Soldier of Fortune II: Double Helix (Multiplayer)
-- Return to Castle Wolfenstein (Multiplayer) (engine support exists in ioRTCW, and QMM will load an ioRTCW-compatible .qvm even if running under the original engine)
+- Return to Castle Wolfenstein (Multiplayer) - engine support exists in ioRTCW, and QMM will load an ioRTCW-compatible .qvm even if QMM is running under the original engine
 
 Other games that use QVM that are not supported by QMM:
 - I don't know
