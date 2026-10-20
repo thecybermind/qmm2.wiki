@@ -40,10 +40,6 @@ In order for the general QMM hooking flow (plugin, original, plugin post) to con
 
 Both a `qmm_import` and `qmm_export` struct are generated where each function pointer is a lambda which calls the main `syscall` or `vmMain` handler function with a custom enum for each engine that corresponds to the function call, similar to the existing `G_x` and `GAME_x` macros used by `vmMain` games. This way, plugins don't have to have two very different methods for handling calls, and most of the existing QMM code is used without much change.
 
-Also, when plugins are loaded, they are given function pointers to the real `syscall` and `vmMain` functions, so that they can get information from the engine or mod. For GetGameAPI games, stub engine-specific `syscall` and `vmMain` functions are used which simply take the `cmd` they were called with and route to the corresponding function from the original `import` and `export` structs.
-
-Finally, most plugins would typically be compiled with separate binaries for each supported game (unlike QMM's universal binary), so it is relatively simple to add support for GetGameAPI-based games. Depending on how simple the plugin is, however, it can be possible to use a single plugin binary for all games, choosing some API values based on the engine code given by QMM. See [NoCrash_QMM's main.c](https://github.com/thecybermind/nocrash_qmm/blob/master/src/main.c) as an example.
-
 # Plugins
 Plugins are DLLs that are specially designed to be loaded by QMM as plugins.
 
@@ -77,6 +73,12 @@ In _Post function hooks, the result value allows a plugin to still alter the val
 Also, in each hook function, a plugin can get information about the current "highest result" and the current return value, as well as the real return value (available in _Post hooks).
 
 There is no default result, and a plugin *must* set a result in a hook function before returning (usually QMM_IGNORED).
+
+To handle supporting multiple games, most plugins would typically be compiled with separate binaries for each supported game (unlike QMM's universal binary) but based on largely the same code, so it is relatively simple to work with new games. See [Stripper's main.cpp](https://github.com/thecybermind/stripper_qmm/blob/master/src/main.cpp) as an example.
+
+Also, depending on how simple the plugin is, it can be possible to use a single plugin binary for all games, choosing some API values based on the engine code given by QMM. See [NoCrash's main.c](https://github.com/thecybermind/nocrash_qmm/blob/master/src/main.c) as an example.
+
+Finally, another style of plugin is with generic hook functions that call game-specific functions in separate conditionally-compiled source files. See [RocketMod's main.cpp](https://github.com/thecybermind/rocketmod_qmm/tree/master/src/main.cpp) and [game_q3a.cpp](https://github.com/thecybermind/rocketmod_qmm/blob/master/src/game_q3a.cpp) for an example.
 
 For more information on writing a plugin, see [Writing a QMM plugin](https://github.com/thecybermind/qmm2/wiki/Writing-a-QMM-plugin).
 
