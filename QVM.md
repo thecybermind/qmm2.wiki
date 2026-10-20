@@ -1,7 +1,7 @@
 # QVM
 A QVM file is a mod file designed to run in the *Q*uake *V*irtual *M*achine.
 
-It is a binary format that is created by the id-provided [q3asm assembler](https://code.idtech.space/id/quake3/src/branch/master/q3asm), after being compiled into bytecode by the [lcc compiler](https://drh.github.io/lcc/).
+It is a binary format that is created by the id-provided [q3asm assembler](https://code.idtech.space/id/quake3/src/branch/master/q3asm), after being compiled into bytecode by the [lcc compiler](https://drh.github.io/lcc/) ([id repo](http://code.idtech.space/id/quake3/src/branch/master/lcc)).
 
 A QVM mod can only access memory inside the virtual machine, and can only utilize external functions that are specifically provided by the game engine, and as such, QVM mods are considered "safe" to run.
 
