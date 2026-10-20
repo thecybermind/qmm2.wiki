@@ -110,7 +110,7 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 | Medal of Honor: Allied Assault | MOHAA | gamex86.dll | gamei386.so | "mohaa" |
 | Medal of Honor: Spearhead | MOHSH | gamex86.dll | gamei386.so | "spear" |
 | Medal of Honor: Breakthrough | MOHBT | gamex86.dll | gamei386.so | "break" |
-| Quake 2 | QUAKE2 | gamex86.dll | gamei386.so | "quake2", "q2ded" |
+| Quake 2 | QUAKE2 | gamex86.dll | gamei386.so | "quake2", "q2ded", "q2rtx" |
 | Quake 2: Remastered | Q2R | game_x64.dll | | "quake2ex" |
 | SiN | SIN | gamex86.dll | gamei386.so | "sin" |
 | Soldier of Fortune | SOF | gamex86.dll | | "sof", !"sof2" |
