@@ -35,15 +35,15 @@
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | [Anachronox](https://www.gog.com/en/game/anachronox) | ANA | GetGameAPI❓ | ❌ | ❓ | [SDK](https://code.idtech.space/ion-storm/anachronox-sdk), but does not appear to have mod DLL source available. gamex86.dll appears to have (in addition to GetGameAPI and "QDllEntry"?) many more exported functions related to entities, similar to Half-Life mod DLLs. See [dev_anachronox branch](https://github.com/thecybermind/qmm2/tree/dev_anachronox). |
+| [Kingpin: Life of Crime](https://www.gog.com/en/game/kingpin_life_of_crime) | KINGPIN | GetGameApi | ❌ | ❓ | [SDK](https://code.idtech.space/xatrix/kingpin-sdk) |
+| [Hexen 2](https://www.gog.com/en/game/hexen_ii) | ❌ | ❓ | ❓ | ❓ | [SDK](https://code.idtech.space/raven/hexen2), but does not appear to have a separate game logic mod DLL design. |
 
 ### I do not have the game
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| [American McGee's Alice](https://www.gog.com/dreamlist/game/american-mcgee-s-alice) | ❌ | ❓ | ❓ | ❓ | |
-| [Heavy Metal: F.A.K.K. 2](https://www.gog.com/dreamlist/game/heavy-metal-f-a-k-k-2) | ❌ | GetGameAPI | ❓ | ❓ | [SDK](https://code.idtech.space/ritual/fakk2-sdk) |
-| [Hexen 2](https://www.gog.com/en/game/hexen_ii) | ❌ | ❓ | ❓ | ❓ | [SDK](https://code.idtech.space/raven/hexen2), but does not appear to have a separate game logic mod DLL design. |
-| [Heretic 2](https://www.gog.com/dreamlist/game/heretic-ii) | ❌ | GetGameApi | ❓ | ❓ | [SDK](https://code.idtech.space/raven/heretic2-sdk) |
-| [Kingpin: Life of Crime](https://www.gog.com/en/game/kingpin_life_of_crime) | ❌ | GetGameApi | ❌ | ❓ | [SDK](https://code.idtech.space/xatrix/kingpin-sdk) |
+| [American McGee's Alice](https://www.gog.com/dreamlist/game/american-mcgee-s-alice) (GOG Dreamlist) | ❌ | ❓ | ❓ | ❓ | |
+| [Heavy Metal: F.A.K.K. 2](https://www.gog.com/dreamlist/game/heavy-metal-f-a-k-k-2) (GOG Dreamlist) | ❌ | GetGameAPI | ❓ | ❓ | [SDK](https://code.idtech.space/ritual/fakk2-sdk) |
+| [Heretic 2](https://www.gog.com/dreamlist/game/heretic-ii) (GOG Dreamlist) | ❌ | GetGameApi | ❓ | ❓ | [SDK](https://code.idtech.space/raven/heretic2-sdk) |
 
 ### No existing SDK/source
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
