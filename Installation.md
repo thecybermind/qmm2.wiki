@@ -57,6 +57,7 @@ The QMM config contains several options:
     - JASP = Jedi Knight: Jedi Academy (Singleplayer)
     - JK2MP = Jedi Knight II: Jedi Outcast (Multiplayer)
     - JK2SP = Jedi Knight II: Jedi Outcast (Singleplayer)
+	- KINGPIN = Kingpin: Life of Crime
     - MOHAA = Medal of Honor: Allied Assault
     - MOHBT = Medal of Honor: Breakthrough
     - MOHSH = Medal of Honor: Spearhead

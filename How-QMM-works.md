@@ -109,6 +109,7 @@ Then, QMM loads the config file. This config file has a `game` option where the 
 | ----------- | ----------- | ----------- | ----------- | ----------- |
 | Jedi Knight 2: Jedi Outcast (Singleplayer) | JK2SP | jk2gamex86.dll | jk2gamei386.so | "jk2sp", "openjo_sp" |
 | Jedi Knight: Jedi Academy (Singleplayer) | JASP | jagamex86.dll | jagamei386.so | "jasp", "openjk_sp" |
+| Kingpin: Life of Crime | KINGPIN | gamex86.dll | | "kingpin" |
 | Medal of Honor: Allied Assault | MOHAA | gamex86.dll | gamei386.so | "mohaa" |
 | Medal of Honor: Spearhead | MOHSH | gamex86.dll | gamei386.so | "spear" |
 | Medal of Honor: Breakthrough | MOHBT | gamex86.dll | gamei386.so | "break" |
