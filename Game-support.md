@@ -43,7 +43,7 @@
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | [American McGee's Alice](https://www.gog.com/dreamlist/game/american-mcgee-s-alice) (GOG Dreamlist) | ❌ | ❓ | ❓ | ❓ | |
 | [Heavy Metal: F.A.K.K. 2](https://www.gog.com/dreamlist/game/heavy-metal-f-a-k-k-2) (GOG Dreamlist) | ❌ | GetGameAPI | ❓ | ❓ | [SDK](https://code.idtech.space/ritual/fakk2-sdk) |
-| [Heretic 2](https://www.gog.com/dreamlist/game/heretic-ii) (GOG Dreamlist) | ❌ | GetGameApi | ❓ | ❓ | [SDK](https://code.idtech.space/raven/heretic2-sdk) |
+| [Heretic 2](https://www.gog.com/dreamlist/game/heretic-ii) (GOG Dreamlist) | ❌ | GetGameApi | ❓ | ❓ | [SDK](https://code.idtech.space/raven/heretic2-sdk). Look into [Heretic2R](https://github.com/m-x-d/Heretic2R) source port? |
 
 ### No existing SDK/source
 | Game | QMM code | API type | QVM support | 64-bit support | Notes |
