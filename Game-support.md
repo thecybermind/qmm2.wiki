@@ -4,7 +4,7 @@
 | [Call of Duty (MP)](https://store.steampowered.com/app/1938090/Call_of_Duty/) | CODMP | vmMain | | ❌ | v1.5+, same API as CoDUO. No 64-bit engine known. |
 | [Call of Duty: United Offensive (MP)](https://store.steampowered.com/app/2640/Call_of_Duty_United_Offensive/) | CODUOMP | vmMain | | ❌ | v1.5+, same API as CoDMP. No 64-bit engine known. |
 | [Call of Duty v1.1 (MP)](https://store.steampowered.com/app/1938090/Call_of_Duty/) | COD11MP | vmMain | | ❌ | Older API, won't be auto-detected (set `game` to "COD11MP" in qmm2.json). No 64-bit engine known. |
-| [Kingpin: Life of Crime](https://www.gog.com/en/game/kingpin_life_of_crime) | KINGPIN | GetGameApi | ❌ | ❌ | No 64-bit engine known. |
+| [Kingpin: Life of Crime](https://www.gog.com/en/game/kingpin_life_of_crime) | KINGPIN | GetGameApi | | ❌ | No 64-bit engine known. |
 | [Medal of Honor: Allied Assault](https://www.gog.com/en/game/medal_of_honor_allied_assault_war_chest) | MOHAA | GetGameAPI | | ❓ | 64-bit support with [OpenMoHAA](https://www.openmohaa.org/) untested/unsupported (different API). |
 | [Medal of Honor: Breakthrough](https://www.gog.com/en/game/medal_of_honor_allied_assault_war_chest) | MOHBT | GetGameAPI | | ❓ | 64-bit support with [OpenMoHAA](https://www.openmohaa.org/) untested/unsupported (different API). |
 | [Medal of Honor: Spearhead](https://www.gog.com/en/game/medal_of_honor_allied_assault_war_chest) | MOHSH | GetGameAPI | | ❓ | 64-bit support with [OpenMoHAA](https://www.openmohaa.org/) untested/unsupported (different API). |
