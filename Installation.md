@@ -9,6 +9,7 @@ Each game uses a different filename for the mod. Refer to this list when you are
 | --- | --- | --- | --- |
 | Call of Duty (MP) | game_mp_x86.dll | game.mp.i386.so | |
 | Call of Duty: United Offensive (MP) | uo_game_mp_x86.dll | game.mp.uo.i386.so | |
+| Kingpin: Life of Crime | gamex86.dll | | |
 | Medal of Honor: Allied Assault | gamex86.dll | gamei386.so | |
 | Medal of Honor: Breakthrough | gamex86.dll | gamei386.so | |
 | Medal of Honor: Spearhead | gamex86.dll | gamei386.so | |
